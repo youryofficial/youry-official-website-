@@ -212,6 +212,19 @@
     }
     @media(max-width:390px){.nav-links a:nth-child(2){display:none}.btn{width:100%}.player{grid-template-columns:54px 1fr auto}.round-play{width:52px;height:52px}.progress{grid-column:1/-1}.merch-grid{grid-template-columns:1fr}.product,.product.product-visual{min-height:270px;grid-column:auto}.product.wear-product{min-height:420px}.contact-row{grid-template-columns:1fr auto}.contact-row span:first-child{grid-column:1/-1}.arrow{grid-row:2;grid-column:2}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track,.enter-pulse{animation:none}.enter{transition:none}.smoke-particle{animation:smoke-soft .7s ease-out var(--delay) forwards}.smoke-ember{display:none}}
+    .subscribe-section{text-align:center}
+    .subscribe-form{display:flex;gap:10px;justify-content:center;max-width:480px;margin:30px auto 0;flex-wrap:wrap}
+    .subscribe-form input[type=email]{flex:1;min-width:220px;padding:15px 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+    .subscribe-form input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
+    .subscribe-form button{padding:15px 28px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;transition:opacity .2s}
+    .subscribe-form button:hover{opacity:.85}
+    .subscribe-form button:disabled{opacity:.5;cursor:default}
+    .subscribe-msg{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
+    .like-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid currentColor;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:inherit;transition:transform .15s}
+    .like-btn:hover{transform:scale(1.05)}
+    .like-btn.liked{pointer-events:none;opacity:.7}
+    .like-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+    .like-btn.liked svg{fill:currentColor}
   </style>
 </head>
 <body>
@@ -511,7 +524,18 @@
     </section>
   </main>
 
-  <footer><span>© 2026 Salute My Product</span><span>Philadelphia, PA</span></footer>
+  <section class="subscribe-section" id="subscribe" aria-labelledby="subscribeTitle">
+    <p class="eyebrow">Stay connected</p>
+    <h2 id="subscribeTitle">Get the <span class="outline">drops</span></h2>
+    <p class="story" style="margin:18px auto 0;max-width:520px;text-align:center">New music, merch, and shows — straight to your inbox. No spam, just Youry.</p>
+    <form class="subscribe-form" id="subscribeForm">
+      <input type="email" id="subscribeEmail" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit" id="subscribeBtn">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" id="subscribeMsg" role="status"></p>
+  </section>
+
+  <footer><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/asset-033.mp3" type="audio/mpeg"></audio>
@@ -852,6 +876,62 @@
         if(document.hidden){ambientAudio.pause();tapAudio.pause();if(activeTrackKey){tracks[activeTrackKey].media.pause();setTrackUI(activeTrackKey,false)}}
       });
       updateCause();
+    })();
+
+    (function(){
+      // Like button
+      var likeBtn = document.getElementById('likeBtn');
+      var likeCount = document.getElementById('likeCount');
+      if (likeBtn) {
+        // Load current count
+        fetch('/api/likes').then(function(r){ return r.json(); }).then(function(d){
+          likeCount.textContent = d.likes || 0;
+        }).catch(function(){});
+        
+        likeBtn.addEventListener('click', function(){
+          fetch('/api/likes', { method: 'POST' }).then(function(r){ return r.json(); }).then(function(d){
+            likeCount.textContent = d.likes || 0;
+            if (!d.already) {
+              likeBtn.classList.add('liked');
+            }
+          }).catch(function(){});
+        });
+      }
+      
+      // Subscribe form
+      var form = document.getElementById('subscribeForm');
+      var emailInput = document.getElementById('subscribeEmail');
+      var msg = document.getElementById('subscribeMsg');
+      var btn = document.getElementById('subscribeBtn');
+      if (form) {
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          if (!email || !email.includes('@')) {
+            msg.textContent = 'Please enter a valid email.';
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = '...';
+          fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+          }).then(function(r){ return r.json(); }).then(function(d){
+            if (d.success) {
+              msg.textContent = 'You\'re in. Welcome to the family.';
+              emailInput.value = '';
+            } else {
+              msg.textContent = d.error || 'Something went wrong. Try again.';
+            }
+          }).catch(function(){
+            msg.textContent = 'Something went wrong. Try again.';
+          }).finally(function(){
+            btn.disabled = false;
+            btn.textContent = 'Subscribe';
+          });
+        });
+      }
     })();
 
     (function(){
