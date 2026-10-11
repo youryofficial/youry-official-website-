@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Youry">
-  <link rel="manifest" href="assets/asset-001.bin">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/asset-002.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/asset-003.png">
+  <link rel="manifest" href="assets/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/youry-icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/youry-apple-touch-icon.png">
   <title>Youry — Salute My Product</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,8 +88,8 @@
     .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
     .release{min-height:340px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:25px;overflow:hidden;background:var(--paper);transition:background .25s,color .25s}
     .release:hover{background:var(--ink);color:var(--paper)}
-    .release.featured{min-height:560px;grid-row:span 2;background:#070b0f;color:#fff;background-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.03) 65%),url("assets/asset-004.jpg");background-size:cover;background-position:center}
-    .release.featured:hover{background-image:linear-gradient(to top,rgba(0,0,0,.76),rgba(0,0,0,.03) 65%),url("assets/asset-005.jpg")}
+    .release.featured{min-height:560px;grid-row:span 2;background:#070b0f;color:#fff;background-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.03) 65%),url("assets/if-i-fall-cover.jpg");background-size:cover;background-position:center}
+    .release.featured:hover{background-image:linear-gradient(to top,rgba(0,0,0,.76),rgba(0,0,0,.03) 65%),url("assets/if-i-fall-cover.jpg")}
     .release.cover-release{min-height:430px;background-color:#080808;color:#fff;background-image:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.12) 68%),var(--cover);background-size:cover;background-position:center}
     .release.cover-release:hover{background-image:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.04) 68%),var(--cover)}
     .release.cover-release .release-meta{opacity:.8}
@@ -168,6 +168,16 @@
     .product-detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:25px 0;border-bottom:1px solid var(--line)}
     .product-detail-price{font-family:"Archivo",sans-serif;font-size:30px;font-weight:800}
     .product-detail-badge{border:1px solid var(--ink);padding:7px 9px;font-size:9px;text-transform:uppercase;letter-spacing:.18em}
+    .variant-picker{padding:25px 0;border-bottom:1px solid var(--line)}
+    .variant-picker[hidden]{display:none}
+    .variant-label{display:block;margin-bottom:14px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.28em}
+    .variant-label strong{color:var(--ink);font-weight:700}
+    .variant-options{display:flex;flex-wrap:wrap;gap:12px}
+    .variant-swatch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;border:1px solid var(--line);background:transparent;cursor:pointer;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.13em;transition:border-color .2s,background .2s,color .2s}
+    .variant-swatch::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--swatch);border:1px solid rgba(127,127,127,.55);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--paper) 65%,transparent)}
+    .variant-swatch:hover,.variant-swatch[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+    .variant-swatch[aria-pressed="true"]::after{content:"✓";font-size:12px}
+    .product-variants-note{display:block;margin-top:10px;color:inherit;font-size:9px;text-transform:uppercase;letter-spacing:.18em;opacity:.68}
     .product-detail-lede{margin:30px 0 0;font-family:"Archivo",sans-serif;font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.08;letter-spacing:-.03em}
     .product-story{margin-top:40px}
     .product-story-row{display:grid;grid-template-columns:145px 1fr;gap:25px;padding:25px 0;border-top:1px solid var(--line)}
@@ -212,19 +222,6 @@
     }
     @media(max-width:390px){.nav-links a:nth-child(2){display:none}.btn{width:100%}.player{grid-template-columns:54px 1fr auto}.round-play{width:52px;height:52px}.progress{grid-column:1/-1}.merch-grid{grid-template-columns:1fr}.product,.product.product-visual{min-height:270px;grid-column:auto}.product.wear-product{min-height:420px}.contact-row{grid-template-columns:1fr auto}.contact-row span:first-child{grid-column:1/-1}.arrow{grid-row:2;grid-column:2}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track,.enter-pulse{animation:none}.enter{transition:none}.smoke-particle{animation:smoke-soft .7s ease-out var(--delay) forwards}.smoke-ember{display:none}}
-    .subscribe-section{text-align:center}
-    .subscribe-form{display:flex;gap:10px;justify-content:center;max-width:480px;margin:30px auto 0;flex-wrap:wrap}
-    .subscribe-form input[type=email]{flex:1;min-width:220px;padding:15px 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
-    .subscribe-form input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
-    .subscribe-form button{padding:15px 28px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;transition:opacity .2s}
-    .subscribe-form button:hover{opacity:.85}
-    .subscribe-form button:disabled{opacity:.5;cursor:default}
-    .subscribe-msg{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
-    .like-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid currentColor;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:inherit;transition:transform .15s}
-    .like-btn:hover{transform:scale(1.05)}
-    .like-btn.liked{pointer-events:none;opacity:.7}
-    .like-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
-    .like-btn.liked svg{fill:currentColor}
   </style>
 </head>
 <body>
@@ -253,7 +250,7 @@
 
   <main id="homePage" class="page-view">
     <section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/asset-006.jpg" aria-hidden="true"><source src="assets/asset-007.mp4" type="video/mp4"></video>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/love-dont-fade-poster.jpg" aria-hidden="true"><source src="assets/love-dont-fade.mp4" type="video/mp4"></video>
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="origin">Salute My Product · Philadelphia</p>
@@ -293,8 +290,8 @@
       <div class="catalog">
         <article class="release featured"><span class="release-num">02 · New release</span><div><h3 class="release-name">If I Fall</h3><p class="release-meta">Friday, Oct 16, 2026</p></div><button class="release-action track-button" data-track="ifall" aria-label="Play If I Fall"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="rings"><span class="release-num">03</span><div><h3 class="release-name">Share The Love</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="share" aria-label="Play Share The Love"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-008.jpg')"><span class="release-num">04 · Website exclusive</span><div><h3 class="release-name">You Wonder</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="wonderfull" aria-label="Play You Wonder"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-009.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/you-wonder-cover.jpg')"><span class="release-num">04 · Website exclusive</span><div><h3 class="release-name">You Wonder</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="wonderfull" aria-label="Play You Wonder"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/last-warning-cover.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
       </div>
       <div class="catalog-link-row"><a class="btn catalog-link tap-sound" href="#catalog">Browse Full Music Catalog →</a></div>
     </section>
@@ -331,7 +328,7 @@
 
     <section id="videos">
       <header class="section-head"><div><p class="eyebrow">Featured film</p><h2>Love Don't <span class="outline">Fade</span></h2></div><span class="section-no">04</span></header>
-      <div class="video-wrap"><video id="film" controls playsinline preload="metadata" poster="assets/asset-010.jpg"><source src="assets/asset-011.mp4" type="video/mp4">Your browser does not support this video.</video></div>
+      <div class="video-wrap"><video id="film" controls playsinline preload="metadata" poster="assets/love-dont-fade-poster.jpg"><source src="assets/love-dont-fade.mp4" type="video/mp4">Your browser does not support this video.</video></div>
       <div class="film-caption"><h3>Love Don't Fade</h3><p>A full-length visual from Youry — framed by motion, open sky and the resolve to keep love alive.</p></div>
     </section>
 
@@ -353,14 +350,14 @@
         <article class="release" data-tone="rings"><span class="release-num">01</span><div><h3 class="release-name">Cause I Care</h3><p class="release-meta">The promise song</p></div><button class="release-action track-button" data-track="cause" aria-label="Play Cause I Care"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="rings"><span class="release-num">02</span><div><h3 class="release-name">Share The Love</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="share" aria-label="Play Share The Love"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release featured"><span class="release-num">03 · New release</span><div><h3 class="release-name">If I Fall</h3><p class="release-meta">Friday, Oct 16, 2026</p></div><button class="release-action track-button" data-track="ifall" aria-label="Play If I Fall"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-012.jpg')"><span class="release-num">04 · Website exclusive</span><div><h3 class="release-name">You Wonder</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="wonderfull" aria-label="Play You Wonder"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-013.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-014.jpg')"><span class="release-num">06 · Website exclusive</span><div><h3 class="release-name">HOME</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="home" aria-label="Play HOME"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-015.jpg')"><span class="release-num">07 · Website exclusive</span><div><h3 class="release-name">Just Dance</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="justdance" aria-label="Play Just Dance"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-016.jpg')"><span class="release-num">08 · Website exclusive</span><div><h3 class="release-name">Onn It</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="onnit" aria-label="Play Onn It"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-017.jpg')"><span class="release-num">09 · Website exclusive</span><div><h3 class="release-name">Don't Leave</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="dontleave" aria-label="Play Don't Leave"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-018.jpg')"><span class="release-num">10 · Website exclusive</span><div><h3 class="release-name">CODE</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="code" aria-label="Play CODE"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('assets/asset-019.jpg')"><span class="release-num">11 · Website exclusive</span><div><h3 class="release-name">Peace Of Mind</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="peace" aria-label="Play Peace Of Mind"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/you-wonder-cover.jpg')"><span class="release-num">04 · Website exclusive</span><div><h3 class="release-name">You Wonder</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="wonderfull" aria-label="Play You Wonder"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/last-warning-cover.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/home-cover.jpg')"><span class="release-num">06 · Website exclusive</span><div><h3 class="release-name">HOME</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="home" aria-label="Play HOME"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/just-dance-cover.jpg')"><span class="release-num">07 · Website exclusive</span><div><h3 class="release-name">Just Dance</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="justdance" aria-label="Play Just Dance"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/onn-it-cover.jpg')"><span class="release-num">08 · Website exclusive</span><div><h3 class="release-name">Onn It</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="onnit" aria-label="Play Onn It"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/dont-leave-cover.jpg')"><span class="release-num">09 · Website exclusive</span><div><h3 class="release-name">Don't Leave</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="dontleave" aria-label="Play Don't Leave"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/code-cover.jpg')"><span class="release-num">10 · Website exclusive</span><div><h3 class="release-name">CODE</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="code" aria-label="Play CODE"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('assets/peace-of-mind-cover.jpg')"><span class="release-num">11 · Website exclusive</span><div><h3 class="release-name">Peace Of Mind</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="peace" aria-label="Play Peace Of Mind"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="rings"><span class="release-num">12</span><div><h3 class="release-name">Catch A Fool</h3><p class="release-meta">Single</p></div><button class="release-action" disabled aria-label="Catch A Fool audio not available on this page" title="Audio not available on this page"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="bars"><span class="release-num">13</span><div><h3 class="release-name">Doing Me</h3><p class="release-meta">Single</p></div><button class="release-action" disabled aria-label="Doing Me audio not available on this page" title="Audio not available on this page"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
       </div>
@@ -370,9 +367,9 @@
   <main id="shopPage" class="page-view catalog-page" hidden>
     <section aria-labelledby="shopTitle">
       <a class="catalog-back tap-sound" href="#merch"><span>←</span> Back to featured merch</a>
-      <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">20</span></header>
+      <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="merch-intro">
-        <p>Explore all twenty pieces from Salute My Product — signature record tees, the full SHUSH collection and the new Wear The Music™ collection. Trademark pending.</p>
+        <p>Explore the Salute My Product collection — signature record tees, the full SHUSH collection and Wear The Music™ pieces grouped by style, with every available color inside. Trademark pending.</p>
         <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Shop Store ↗</a>
       </div>
       <div class="merch-grid">
@@ -417,75 +414,33 @@
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-ski-mask">
-          <div class="product-photo"><img src="assets/asset-020.webp" alt="Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth"></div>
+          <div class="product-photo"><img src="assets/shush-ski-mask.webp" alt="Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth"></div>
           <div class="product-top"><span class="product-num">09</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Ski Mask</h3><p class="product-desc">The crying eyes and zipper mouth turn silence into armor.</p></div>
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-duffle">
-          <div class="product-photo"><img src="assets/asset-021.webp" alt="Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece"></div>
+          <div class="product-photo"><img src="assets/shush-duffle-limited.webp" alt="Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece"></div>
           <div class="product-top"><span class="product-num">10</span><span class="product-status">Only 10 Made</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3><p class="product-desc">A collector piece built to carry the weight of the movement.</p></div>
           <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-black">
-          <div class="product-photo"><img src="assets/asset-022.webp" alt="Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side"></div>
-          <div class="product-top"><span class="product-num">11</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Black</h3><p class="product-desc">Midnight restraint, engraved skulls and a quiet flash of gems.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fitted">
+          <div class="product-photo"><img src="assets/shush-fitted-hat-black-limited.webp" alt="Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side"></div>
+          <div class="product-top"><span class="product-num">11</span><span class="product-status">4 Colors · Only 10 Each</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat</h3><p class="product-desc">Choose Black, Dark Grey, White or Forest Green.<span class="product-variants-note">Tap to choose a color</span></p></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-dark-grey">
-          <div class="product-photo"><img src="assets/asset-023.webp" alt="Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">12</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Dark Grey</h3><p class="product-desc">Tone-on-tone detail for the ones whose strength speaks quietly.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-white">
-          <div class="product-photo"><img src="assets/asset-024.webp" alt="White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">13</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — White</h3><p class="product-desc">Every mark stands exposed — pain transformed into presence.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-forest-green">
-          <div class="product-photo"><img src="assets/asset-025.webp" alt="Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side"></div>
-          <div class="product-top"><span class="product-num">14</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Forest Green</h3><p class="product-desc">Grounded color, engraved history and three restrained side gems.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-tee-black">
-          <div class="product-photo"><img src="assets/asset-026.webp" alt="Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">15</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Black (Engraved)</h3><p class="product-desc">For the ones who carry every lyric quietly until the light reveals it.</p></div>
+        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-tee">
+          <div class="product-photo"><img src="assets/wear-the-music-tee-black-engraved.webp" alt="Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
+          <div class="product-top"><span class="product-num">12</span><span class="product-status">3 Colors · Trademark Pending</span></div>
+          <div class="product-copy"><h3 class="product-name">Wear The Music Tee</h3><p class="product-desc">Choose Black, Dark Green or White.<span class="product-variants-note">Tap to choose a color</span></p></div>
           <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual dark-green tap-sound wear-product" href="#product-wear-music-tee-dark-green">
-          <div class="product-photo"><img src="assets/asset-027.webp" alt="Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">16</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Dark Green</h3><p class="product-desc">Grounded color for fans who live the feeling long after the song ends.</p></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual white tap-sound wear-product" href="#product-wear-music-tee-white">
-          <div class="product-photo"><img src="assets/asset-028.webp" alt="White T-shirt with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">17</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — White</h3><p class="product-desc">A clear declaration that music is not background — it becomes part of you.</p></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-hoodie-black">
-          <div class="product-photo"><img src="assets/asset-029.webp" alt="Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">18</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Black (Engraved)</h3><p class="product-desc">A deeper layer for the records that became armor through the hardest nights.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual dark-green tap-sound wear-product" href="#product-wear-music-hoodie-dark-green">
-          <div class="product-photo"><img src="assets/asset-030.webp" alt="Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">19</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Dark Green</h3><p class="product-desc">Built for the people who let the music root itself in how they move.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual white tap-sound wear-product" href="#product-wear-music-hoodie-white">
-          <div class="product-photo"><img src="assets/asset-031.webp" alt="White hoodie with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">20</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — White</h3><p class="product-desc">Wear the songs that found you, held you and helped you feel less alone.</p></div>
+        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-hoodie">
+          <div class="product-photo"><img src="assets/wear-the-music-hoodie-black-engraved.webp" alt="Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
+          <div class="product-top"><span class="product-num">13</span><span class="product-status">3 Colors · Trademark Pending</span></div>
+          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie</h3><p class="product-desc">Choose Black, Dark Green or White.<span class="product-variants-note">Tap to choose a color</span></p></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
       </div>
@@ -497,7 +452,7 @@
       <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to full merch catalog</a>
       <div class="product-detail-layout">
         <figure class="product-detail-media" id="detailMedia">
-          <img id="detailImage" src="assets/asset-032.webp" alt="">
+          <img id="detailImage" src="assets/shush-duffle-limited.webp" alt="">
           <div class="product-detail-art" id="detailArt" aria-hidden="true"></div>
           <figcaption class="product-detail-caption" id="detailCaption"></figcaption>
         </figure>
@@ -507,6 +462,10 @@
           <div class="product-detail-meta">
             <strong class="product-detail-price" id="detailPrice"></strong>
             <span class="product-detail-badge" id="detailBadge" hidden></span>
+          </div>
+          <div class="variant-picker" id="variantPicker" hidden>
+            <span class="variant-label">Color: <strong id="variantName"></strong></span>
+            <div class="variant-options" id="variantOptions" role="group" aria-label="Choose a color"></div>
           </div>
           <p class="product-detail-lede" id="detailLede"></p>
           <div class="product-story">
@@ -524,34 +483,23 @@
     </section>
   </main>
 
-  <section class="subscribe-section" id="subscribe" aria-labelledby="subscribeTitle">
-    <p class="eyebrow">Stay connected</p>
-    <h2 id="subscribeTitle">Get the <span class="outline">drops</span></h2>
-    <p class="story" style="margin:18px auto 0;max-width:520px;text-align:center">New music, merch, and shows — straight to your inbox. No spam, just Youry.</p>
-    <form class="subscribe-form" id="subscribeForm">
-      <input type="email" id="subscribeEmail" placeholder="your@email.com" required aria-label="Email address">
-      <button type="submit" id="subscribeBtn">Subscribe</button>
-    </form>
-    <p class="subscribe-msg" id="subscribeMsg" role="status"></p>
-  </section>
-
-  <footer><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
+  <footer><span>© 2026 Salute My Product</span><span>Philadelphia, PA</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/asset-033.mp3" type="audio/mpeg"></audio>
-  <audio id="tapAudio" preload="auto" playsinline><source src="assets/asset-034.mp3" type="audio/mpeg"></audio>
-  <audio id="trackCause" preload="metadata" playsinline><source src="assets/asset-035.mp3" type="audio/mpeg"></audio>
-  <audio id="trackIfall" preload="metadata" playsinline><source src="assets/asset-036.mp3" type="audio/mpeg"></audio>
-  <audio id="trackShare" preload="metadata" playsinline><source src="assets/asset-037.mp3" type="audio/mpeg"></audio>
-  <audio id="trackWonder" preload="metadata" playsinline><source src="assets/asset-038.mp3" type="audio/mpeg"></audio>
-  <audio id="trackHome" preload="metadata" playsinline><source src="assets/asset-039.mp3" type="audio/mpeg"></audio>
-  <audio id="trackWonderFull" preload="metadata" playsinline><source src="assets/asset-040.mp3" type="audio/mpeg"></audio>
-  <audio id="trackLastWarning" preload="metadata" playsinline><source src="assets/asset-041.mp3" type="audio/mpeg"></audio>
-  <audio id="trackJustDance" preload="metadata" playsinline><source src="assets/asset-042.mp3" type="audio/mpeg"></audio>
-  <audio id="trackOnnIt" preload="metadata" playsinline><source src="assets/asset-043.mp3" type="audio/mpeg"></audio>
-  <audio id="trackDontLeave" preload="metadata" playsinline><source src="assets/asset-044.mp3" type="audio/mpeg"></audio>
-  <audio id="trackCode" preload="metadata" playsinline><source src="assets/asset-045.mp3" type="audio/mpeg"></audio>
-  <audio id="trackPeace" preload="metadata" playsinline><source src="assets/asset-046.mp3" type="audio/mpeg"></audio>
+  <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
+  <audio id="tapAudio" preload="auto" playsinline><source src="assets/if-i-fall-tap.mp3" type="audio/mpeg"></audio>
+  <audio id="trackCause" preload="metadata" playsinline><source src="assets/cause-i-care.mp3" type="audio/mpeg"></audio>
+  <audio id="trackIfall" preload="metadata" playsinline><source src="assets/if-i-fall.mp3" type="audio/mpeg"></audio>
+  <audio id="trackShare" preload="metadata" playsinline><source src="assets/share-the-love.mp3" type="audio/mpeg"></audio>
+  <audio id="trackWonder" preload="metadata" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
+  <audio id="trackHome" preload="metadata" playsinline><source src="assets/home.mp3" type="audio/mpeg"></audio>
+  <audio id="trackWonderFull" preload="metadata" playsinline><source src="assets/you-wonder.mp3" type="audio/mpeg"></audio>
+  <audio id="trackLastWarning" preload="metadata" playsinline><source src="assets/last-warning.mp3" type="audio/mpeg"></audio>
+  <audio id="trackJustDance" preload="metadata" playsinline><source src="assets/just-dance.mp3" type="audio/mpeg"></audio>
+  <audio id="trackOnnIt" preload="metadata" playsinline><source src="assets/onn-it.mp3" type="audio/mpeg"></audio>
+  <audio id="trackDontLeave" preload="metadata" playsinline><source src="assets/dont-leave.mp3" type="audio/mpeg"></audio>
+  <audio id="trackCode" preload="metadata" playsinline><source src="assets/code.mp3" type="audio/mpeg"></audio>
+  <audio id="trackPeace" preload="metadata" playsinline><source src="assets/peace-of-mind.mp3" type="audio/mpeg"></audio>
 
   <script>
     (function(){
@@ -559,6 +507,7 @@
       var soundToggle=document.getElementById('soundToggle'),causePlay=document.getElementById('causePlay'),causeTime=document.getElementById('causeTime'),causeProgress=document.getElementById('causeProgress'),causeFill=document.getElementById('causeFill');
       var film=document.getElementById('film'),toast=document.getElementById('toast'),homePage=document.getElementById('homePage'),catalogPage=document.getElementById('catalogPage'),shopPage=document.getElementById('shopPage'),productPage=document.getElementById('productPage'),activeTrackKey='',ambientWanted=true,toastTimer;
       var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire');
+      var variantPicker=document.getElementById('variantPicker'),variantName=document.getElementById('variantName'),variantOptions=document.getElementById('variantOptions'),activeProductGroup='';
       var detailHeadings=[document.getElementById('detailHeadingOne'),document.getElementById('detailHeadingTwo'),document.getElementById('detailHeadingThree'),document.getElementById('detailHeadingFour')],detailStories=[document.getElementById('detailStoryOne'),document.getElementById('detailStoryTwo'),document.getElementById('detailStoryThree'),document.getElementById('detailStoryFour')];
       var tracks={
         cause:{name:'Cause I Care',media:document.getElementById('trackCause'),duration:145.685},
@@ -616,73 +565,102 @@
           story:['“Share The Love” looks at conflict and division, then chooses another direction. Youry’s message is direct: if people still know right from wrong, there is still a way back to one another.','The graffiti treatment gives that hope urgency. It feels like a message left where everybody can see it — raw, public and unwilling to be ignored.','A clean white unisex staple base gives the expressive artwork room to hit, with an easy premium feel made for regular rotation.','Salute My Product begins with music but reaches toward community. This tee lets the buyer carry that bridge: art with a message, style with responsibility and love with volume.']
         },
         'shush-ski-mask':{
-          title:'SHUSH Ski Mask',price:'$45',kicker:'SHUSH Collection · Black',image:'assets/asset-047.webp',alt:'Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth',caption:'Full-face SHUSH skull · Precision-aligned eyes · Zipper mouth',lede:'Wear the face of everything you survived but never had the words to explain.',badge:'',art:'',
+          title:'SHUSH Ski Mask',price:'$45',kicker:'SHUSH Collection · Black',image:'assets/shush-ski-mask.webp',alt:'Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth',caption:'Full-face SHUSH skull · Precision-aligned eyes · Zipper mouth',lede:'Wear the face of everything you survived but never had the words to explain.',badge:'',art:'',
           headings:['What the skull says','Why the mask','Crafted to transform','Part of the movement'],
           story:['The dripping SHUSH letters are pressure spilling past the edges. The crying eyes make pain visible instead of pretending it never happened. The zipper mouth represents the moments you had to stay silent to survive — and the moment you reclaim the choice to speak.','A mask usually hides identity. This one reveals it. The full-face skull turns the wearer into the symbol, creating an immediate piece of performance, streetwear and emotional armor.','The premium close-fitting construction is built around precise graphic placement: eyes aligned with the wearer, the skull flowing across the face and the zipper mouth landing as the design’s final statement.','This is more than merch from a song or artist. It is a piece of the Salute My Product movement — built from pressure, self-ownership and the belief that what tried to silence you can become your signature.']
         },
         'shush-duffle':{
-          title:'SHUSH Duffle Bag',price:'$400',kicker:'SHUSH Limited Edition · Black',image:'assets/asset-048.webp',alt:'Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece',caption:'Engraved all-over skull pattern · White SHUSH centerpiece · Only 10 made',lede:'Not a bag with a logo on it — a collector piece built to carry the weight of the entire vision.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Duffle Bag',price:'$400',kicker:'SHUSH Limited Edition · Black',image:'assets/shush-duffle-limited.webp',alt:'Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece',caption:'Engraved all-over skull pattern · White SHUSH centerpiece · Only 10 made',lede:'Not a bag with a logo on it — a collector piece built to carry the weight of the entire vision.',badge:'Only 10 Made',art:'',
           headings:['What the skull says','Crafted from every angle','Why only ten','Own the movement'],
           story:['The SHUSH skull is what pressure looks like when it becomes power. Dripping letters hold emotion that could not stay contained, crying eyes honor pain without shame, and the zipper mouth remembers every truth that had to wait for its moment.','The all-over engraved pattern rewards a closer look, while the bold white centerpiece makes the symbol unmistakable. Premium materials, a structured silhouette and substantial carry details give the piece the presence its story deserves.','Only ten are being made because this was never designed to become anonymous mass merch. The small run protects its rarity, keeps the edition intentional and makes each owner part of the first circle that carried SHUSH into the world.','You are carrying more than what fits inside. You are carrying Salute My Product — the music, the independence and the plan to build a path for Philadelphia artists who have talent but have never been given a door.']
         },
         'shush-fitted-black':{
-          title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Limited Edition · Black',image:'assets/asset-049.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems · Only 10 made',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Limited Edition · Black',image:'assets/shush-fitted-hat-black-limited.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems · Only 10 made',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'Only 10 Made',art:'',
           headings:['What the skull says','Crafted in the shadows','Why only ten','Own the movement'],
           story:['Dripping letters show pressure escaping the shape it was given. Crying eyes refuse to deny what hurt. The zipper mouth holds the tension between being silenced and choosing your own moment to speak.','A premium structured fitted silhouette carries an engraved all-over skull pattern beneath the white SHUSH centerpiece. A few subtle gems sit on the side — not covering the design, just catching light when the angle is right.','The run stops at ten to protect what makes this piece personal. It is deliberately scarce: a first-edition artifact for the people who recognized the vision before the rest of the world did.','Wearing it puts you inside the Salute My Product story — independent music, uncompromised style and a label being built to create a real way forward for exceptional Philadelphia artists.']
         },
         'shush-fitted-dark-grey':{
-          title:'SHUSH Fitted Hat — Dark Grey',price:'$75',kicker:'SHUSH Limited Edition · Dark Grey',image:'assets/asset-050.webp',alt:'Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Tone-on-tone engraved skull pattern · Black centerpiece · Only 10 made',lede:'For the person whose details do not announce themselves — they reveal themselves.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — Dark Grey',price:'$75',kicker:'SHUSH Limited Edition · Dark Grey',image:'assets/shush-fitted-hat-dark-grey-limited.webp',alt:'Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Tone-on-tone engraved skull pattern · Black centerpiece · Only 10 made',lede:'For the person whose details do not announce themselves — they reveal themselves.',badge:'Only 10 Made',art:'',
           headings:['What the skull says','Tone-on-tone craft','Why only ten','Own the movement'],
           story:['The SHUSH face turns internal pressure into visual language: letters that drip, eyes that cry and a mouth zipped around the truths that survival once demanded you keep inside.','Dark grey and black let the craftsmanship speak slowly. The engraved all-over skull pattern shifts with light across a premium structured fitted silhouette, while the dark centerpiece keeps the expression controlled and exact.','Only ten exist because subtle work loses meaning when it is pushed into mass production. The limited run preserves the intimacy of the design and gives each owner a genuine place in its beginning.','This hat belongs to the larger Salute My Product mission — turning music into a self-owned world and using that world to create opportunity for Philadelphia talent that deserves to be heard.']
         },
         'shush-fitted-white':{
-          title:'SHUSH Fitted Hat — White',price:'$75',kicker:'SHUSH Limited Edition · White',image:'assets/asset-051.webp',alt:'White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Black engraved skull pattern · Black centerpiece · Only 10 made',lede:'Nothing hidden. Every line of the story is exposed in black and white.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — White',price:'$75',kicker:'SHUSH Limited Edition · White',image:'assets/shush-fitted-hat-white-limited.webp',alt:'White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Black engraved skull pattern · Black centerpiece · Only 10 made',lede:'Nothing hidden. Every line of the story is exposed in black and white.',badge:'Only 10 Made',art:'',
           headings:['What the skull says','Contrast with purpose','Why only ten','Own the movement'],
           story:['The dripping letters capture emotion too real to stay neat. The crying eyes make room for grief. The zipper mouth stands for every time you were told to hold it in — and the strength it takes to decide that your voice belongs to you.','Against crisp white, the engraved black skull pattern becomes impossible to overlook. The premium structured fitted form and black centerpiece sharpen that contrast into a piece that reads from across the room.','Making only ten keeps the edition as direct as the design. It is not meant to disappear into a warehouse; it is meant to belong to a small group who understand the meaning and carry it with intention.','Each hat is a piece of the Salute My Product build: an artist creating his own machine, protecting his vision and preparing to open a path for the next voices coming out of Philadelphia.']
         },
         'shush-fitted-forest-green':{
-          title:'SHUSH Fitted Hat — Forest Green',price:'$75',kicker:'SHUSH Limited Edition · Forest Green',image:'assets/asset-052.webp',alt:'Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · Black centerpiece · Subtle side gems · Only 10 made',lede:'Rooted, rare and alive — a grounded colorway with a quiet flash at the edge.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — Forest Green',price:'$75',kicker:'SHUSH Limited Edition · Forest Green',image:'assets/shush-fitted-hat-forest-green-limited.webp',alt:'Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · Black centerpiece · Subtle side gems · Only 10 made',lede:'Rooted, rare and alive — a grounded colorway with a quiet flash at the edge.',badge:'Only 10 Made',art:'',
           headings:['What the skull says','Craft with restraint','Why only ten','Own the movement'],
           story:['The SHUSH skull carries pressure in every feature: letters melting beyond control, eyes honest enough to cry and a zipper mouth that remembers what it cost to stay quiet. It turns pain into a mark of endurance.','Forest green gives the engraved all-over pattern depth, while the black centerpiece anchors the face. A few subtle gems placed on the side add movement and light without overpowering the premium structured fitted silhouette.','Only ten are being made so the colorway remains a moment, not a mass-produced repeat. The limited run makes ownership personal — ten people carrying an early chapter of SHUSH forward.','This is Salute My Product in physical form: music, independence, Philadelphia ambition and the belief that a movement can begin with one artist refusing to wait for permission.']
         },
         'wear-music-tee-black':{
-          title:'Wear The Music Tee — Black (Engraved)',price:'$40',kicker:'Wear The Music™ Collection · Black',image:'assets/asset-053.webp',alt:'Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'For the ones who carry every lyric quietly until the light reveals it.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Tee — Black (Engraved)',price:'$40',kicker:'Wear The Music™ Collection · Black',image:'assets/wear-the-music-tee-black-engraved.webp',alt:'Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'For the ones who carry every lyric quietly until the light reveals it.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Hidden in the detail','Made to live in','Trademark status'],
           story:['Wear The Music is for the fans who do more than press play. The records become memory, courage and identity — something lived deeply enough to carry into the world.','The embossed black-on-black lettering stays restrained until light moves across it. A small orange Salute My Product mark breaks through like the feeling inside a song that refuses to stay buried.','The tee turns the collection’s message into an everyday uniform: music close to the body, ready for studio nights, city days and every moment in between.','Wear The Music™ is a trademark-pending phrase from Salute My Product, created to name a community that does not just listen to the music — it lives it and wears it.']
         },
         'wear-music-tee-dark-green':{
-          title:'Wear The Music Tee — Dark Green',price:'$40',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/asset-054.webp',alt:'Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Grounded color for fans who live the feeling long after the song ends.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Tee — Dark Green',price:'$40',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/wear-the-music-tee-dark-green.webp',alt:'Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Grounded color for fans who live the feeling long after the song ends.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Color with meaning','Made to live in','Trademark status'],
           story:['A song can steady you, remind you who you are and stay with you long after the speakers go quiet. Wear The Music gives that private connection a visible form.','Deep forest green grounds the piece while the white statement rises cleanly from it. The black Salute My Product line underneath ties the message back to the independent movement that made it.','Built as an everyday tee, it belongs wherever the music follows you — through work, creation, recovery and the moments when a lyric says what you could not.','Wear The Music™ is a trademark-pending phrase from Salute My Product, made for people who do not just listen to the music — they live it and wear it.']
         },
         'wear-music-tee-white':{
-          title:'Wear The Music Tee — White',price:'$40',kicker:'Wear The Music™ Collection · White',image:'assets/asset-055.webp',alt:'White T-shirt with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'A clear declaration that music is not background — it becomes part of you.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Tee — White',price:'$40',kicker:'Wear The Music™ Collection · White',image:'assets/wear-the-music-tee-white.webp',alt:'White T-shirt with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'A clear declaration that music is not background — it becomes part of you.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Clear by design','Made to live in','Trademark status'],
           story:['This collection begins with a simple truth: the right song does not end when the track stops. It enters your story, shapes how you move and becomes something you carry.','Black Wear The Music lettering lands boldly on white, with orange Salute My Product text adding the pulse beneath it. The contrast makes the message impossible to miss.','The clean tee silhouette lets the words lead. It is an everyday piece for fans who want their connection to the music seen as clearly as they feel it.','Wear The Music™ is a trademark-pending phrase from Salute My Product, built around fans who do not just listen to the music — they live it and wear it.']
         },
         'wear-music-hoodie-black':{
-          title:'Wear The Music Hoodie — Black (Engraved)',price:'$75',kicker:'Wear The Music™ Collection · Black',image:'assets/asset-056.webp',alt:'Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'A deeper layer for the records that became armor through the hardest nights.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Hoodie — Black (Engraved)',price:'$75',kicker:'Wear The Music™ Collection · Black',image:'assets/wear-the-music-hoodie-black-engraved.webp',alt:'Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'A deeper layer for the records that became armor through the hardest nights.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Quiet strength','Made to carry weight','Trademark status'],
           story:['Some music entertains. Some music holds you together. Wear The Music is for the songs that became protection, truth and company when you needed them most.','The engraved black-on-black words emerge with the light instead of shouting for attention. A small orange Salute My Product mark carries the spark underneath the restraint.','The hoodie gives the idea physical weight and warmth. It is a layer for late sessions, cold streets and the private moments when music feels like the only thing that understands.','Wear The Music™ is a trademark-pending phrase from Salute My Product, naming the bond of fans who do not just listen to the music — they live it and wear it.']
         },
         'wear-music-hoodie-dark-green':{
-          title:'Wear The Music Hoodie — Dark Green',price:'$75',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/asset-057.webp',alt:'Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Built for the people who let the music root itself in how they move.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Hoodie — Dark Green',price:'$75',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/wear-the-music-hoodie-dark-green.webp',alt:'Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Built for the people who let the music root itself in how they move.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Rooted in feeling','Made to carry weight','Trademark status'],
           story:['The music that matters becomes part of your foundation. It travels through heartbreak, rebuilding and every new beginning, giving you something solid to stand on.','Forest green brings that grounded feeling to the surface. White Wear The Music lettering carries the message clearly, while black Salute My Product text keeps it connected to its source.','As a hoodie, the collection’s idea becomes a protective layer — warmth for long nights and a visible sign that the songs you love live inside your everyday life.','Wear The Music™ is a trademark-pending phrase from Salute My Product, for the community that does not just listen to the music — it lives it and wears it.']
         },
         'wear-music-hoodie-white':{
-          title:'Wear The Music Hoodie — White',price:'$75',kicker:'Wear The Music™ Collection · White',image:'assets/asset-058.webp',alt:'White hoodie with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'Wear the songs that found you, held you and helped you feel less alone.',badge:'Trademark Pending',art:'',
+          title:'Wear The Music Hoodie — White',price:'$75',kicker:'Wear The Music™ Collection · White',image:'assets/wear-the-music-hoodie-white.webp',alt:'White hoodie with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'Wear the songs that found you, held you and helped you feel less alone.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Open and unmistakable','Made to carry weight','Trademark status'],
           story:['Wear The Music is a statement of belonging. It honors the records that arrived at the right moment, gave language to what hurt and reminded you that somebody else felt it too.','The black lettering reads with full clarity on white, while the orange Salute My Product signature brings warmth beneath the declaration. Nothing about the connection is hidden.','The hoodie wraps that meaning into an everyday layer — a piece for fans who carry music through every season and want the world to see what moves them.','Wear The Music™ is a trademark-pending phrase from Salute My Product, created for people who do not just listen to the music — they live it and wear it.']
         }
       };
+      var productGroups={
+        'shush-fitted':{
+          label:'SHUSH Fitted Hat',
+          variants:[
+            {key:'shush-fitted-black',name:'Black',color:'#080808'},
+            {key:'shush-fitted-dark-grey',name:'Dark Grey',color:'#4a4a48'},
+            {key:'shush-fitted-white',name:'White',color:'#f4f4f0'},
+            {key:'shush-fitted-forest-green',name:'Forest Green',color:'#183d2d'}
+          ]
+        },
+        'wear-music-tee':{
+          label:'Wear The Music Tee',
+          variants:[
+            {key:'wear-music-tee-black',name:'Black',color:'#080808'},
+            {key:'wear-music-tee-dark-green',name:'Dark Green',color:'#183d2d'},
+            {key:'wear-music-tee-white',name:'White',color:'#f4f4f0'}
+          ]
+        },
+        'wear-music-hoodie':{
+          label:'Wear The Music Hoodie',
+          variants:[
+            {key:'wear-music-hoodie-black',name:'Black',color:'#080808'},
+            {key:'wear-music-hoodie-dark-green',name:'Dark Green',color:'#183d2d'},
+            {key:'wear-music-hoodie-white',name:'White',color:'#f4f4f0'}
+          ]
+        }
+      };
+      var variantToGroup={};
+      Object.keys(productGroups).forEach(function(groupKey){
+        productGroups[groupKey].variants.forEach(function(variant){variantToGroup[variant.key]=groupKey});
+      });
       var smokeSeed=0,lastPointerSmoke=0;
       var smokeTargetSelector='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[role="button"],[role="link"],[role="slider"],[tabindex]:not([tabindex="-1"]),video[controls],audio[controls]';
       ambientAudio.volume=.15;tapAudio.volume=.5;
       Object.keys(tracks).forEach(function(key){tracks[key].media.volume=.88});
-      function renderProductDetail(key){
-        var product=productDetails[key];
-        if(!product)return false;
+      function paintProduct(product){
         detailTitle.textContent=product.title;
         detailPrice.textContent=product.price;
         detailKicker.textContent=product.kicker;
@@ -696,6 +674,38 @@
         for(var i=0;i<4;i++){detailHeadings[i].textContent=product.headings[i];detailStories[i].textContent=product.story[i]}
         detailInquire.href='mailto:salutemyproduct@gmail.com?subject='+encodeURIComponent('Product inquiry: '+product.title);
         document.title=product.title+' — Youry';
+      }
+      function selectVariant(groupKey,variantKey){
+        var group=productGroups[groupKey],variant=null;
+        if(!group)return false;
+        for(var i=0;i<group.variants.length;i++){if(group.variants[i].key===variantKey){variant=group.variants[i];break}}
+        if(!variant)variant=group.variants[0];
+        paintProduct(productDetails[variant.key]);
+        variantName.textContent=variant.name;
+        variantOptions.querySelectorAll('.variant-swatch').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.variant===variant.key))});
+        return true;
+      }
+      function renderProductDetail(key){
+        var groupKey=productGroups[key]?key:(variantToGroup[key]||'');
+        if(groupKey){
+          var group=productGroups[groupKey],initialKey=variantToGroup[key]?key:group.variants[0].key;
+          activeProductGroup=groupKey;
+          variantOptions.replaceChildren();
+          group.variants.forEach(function(variant){
+            var button=document.createElement('button');
+            button.type='button';button.className='variant-swatch';button.dataset.variant=variant.key;
+            button.style.setProperty('--swatch',variant.color);button.textContent=variant.name;
+            button.setAttribute('aria-label','Choose '+variant.name);
+            button.addEventListener('click',function(){playTap();selectVariant(groupKey,variant.key)});
+            variantOptions.appendChild(button);
+          });
+          variantPicker.hidden=false;
+          return selectVariant(groupKey,initialKey);
+        }
+        var product=productDetails[key];
+        if(!product)return false;
+        activeProductGroup='';variantPicker.hidden=true;variantOptions.replaceChildren();
+        paintProduct(product);
         return true;
       }
       function showPageForHash(){
@@ -879,66 +889,10 @@
     })();
 
     (function(){
-      // Like button
-      var likeBtn = document.getElementById('likeBtn');
-      var likeCount = document.getElementById('likeCount');
-      if (likeBtn) {
-        // Load current count
-        fetch('/api/likes').then(function(r){ return r.json(); }).then(function(d){
-          likeCount.textContent = d.likes || 0;
-        }).catch(function(){});
-        
-        likeBtn.addEventListener('click', function(){
-          fetch('/api/likes', { method: 'POST' }).then(function(r){ return r.json(); }).then(function(d){
-            likeCount.textContent = d.likes || 0;
-            if (!d.already) {
-              likeBtn.classList.add('liked');
-            }
-          }).catch(function(){});
-        });
-      }
-      
-      // Subscribe form
-      var form = document.getElementById('subscribeForm');
-      var emailInput = document.getElementById('subscribeEmail');
-      var msg = document.getElementById('subscribeMsg');
-      var btn = document.getElementById('subscribeBtn');
-      if (form) {
-        form.addEventListener('submit', function(e){
-          e.preventDefault();
-          var email = emailInput.value.trim();
-          if (!email || !email.includes('@')) {
-            msg.textContent = 'Please enter a valid email.';
-            return;
-          }
-          btn.disabled = true;
-          btn.textContent = '...';
-          fetch('/api/subscribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email })
-          }).then(function(r){ return r.json(); }).then(function(d){
-            if (d.success) {
-              msg.textContent = 'You\'re in. Welcome to the family.';
-              emailInput.value = '';
-            } else {
-              msg.textContent = d.error || 'Something went wrong. Try again.';
-            }
-          }).catch(function(){
-            msg.textContent = 'Something went wrong. Try again.';
-          }).finally(function(){
-            btn.disabled = false;
-            btn.textContent = 'Subscribe';
-          });
-        });
-      }
-    })();
-
-    (function(){
       if(!('serviceWorker' in navigator))return;
       window.addEventListener('load',function(){
-        navigator.serviceWorker.register('assets/asset-059.js',{scope:'./',updateViaCache:'none'}).catch(function(){
-          return navigator.serviceWorker.register('assets/asset-060.js');
+        navigator.serviceWorker.register('assets/service-worker.js',{scope:'./',updateViaCache:'none'}).catch(function(){
+          return navigator.serviceWorker.register('assets/service-worker.js');
         }).catch(function(){});
       });
     })();
