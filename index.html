@@ -222,6 +222,19 @@
     }
     @media(max-width:390px){.nav-links a:nth-child(2){display:none}.btn{width:100%}.player{grid-template-columns:54px 1fr auto}.round-play{width:52px;height:52px}.progress{grid-column:1/-1}.merch-grid{grid-template-columns:1fr}.product,.product.product-visual{min-height:270px;grid-column:auto}.product.wear-product{min-height:420px}.contact-row{grid-template-columns:1fr auto}.contact-row span:first-child{grid-column:1/-1}.arrow{grid-row:2;grid-column:2}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track,.enter-pulse{animation:none}.enter{transition:none}.smoke-particle{animation:smoke-soft .7s ease-out var(--delay) forwards}.smoke-ember{display:none}}
+    .subscribe-section{text-align:center}
+    .subscribe-form{display:flex;gap:10px;justify-content:center;max-width:480px;margin:30px auto 0;flex-wrap:wrap}
+    .subscribe-form input[type=email]{flex:1;min-width:220px;padding:15px 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+    .subscribe-form input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
+    .subscribe-form button{padding:15px 28px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;transition:opacity .2s}
+    .subscribe-form button:hover{opacity:.85}
+    .subscribe-form button:disabled{opacity:.5;cursor:default}
+    .subscribe-msg{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
+    .like-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid currentColor;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:inherit;transition:transform .15s}
+    .like-btn:hover{transform:scale(1.05)}
+    .like-btn.liked{pointer-events:none;opacity:.7}
+    .like-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+    .like-btn.liked svg{fill:currentColor}
   </style>
 </head>
 <body>
@@ -427,7 +440,7 @@
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fitted">
           <div class="product-photo"><img src="assets/shush-fitted-hat-black-limited.webp" alt="Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side"></div>
-          <div class="product-top"><span class="product-num">11</span><span class="product-status">4 Colors · Only 10 Each</span></div>
+          <div class="product-top"><span class="product-num">11</span><span class="product-status">4 Colors</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat</h3><p class="product-desc">Choose Black, Dark Grey, White or Forest Green.<span class="product-variants-note">Tap to choose a color</span></p></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
@@ -483,7 +496,18 @@
     </section>
   </main>
 
-  <footer><span>© 2026 Salute My Product</span><span>Philadelphia, PA</span></footer>
+  <section class="subscribe-section" id="subscribe" aria-labelledby="subscribeTitle">
+    <p class="eyebrow">Stay connected</p>
+    <h2 id="subscribeTitle">Get the <span class="outline">drops</span></h2>
+    <p class="story" style="margin:18px auto 0;max-width:520px;text-align:center">New music, merch, and shows — straight to your inbox. No spam, just Youry.</p>
+    <form class="subscribe-form" id="subscribeForm">
+      <input type="email" id="subscribeEmail" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit" id="subscribeBtn">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" id="subscribeMsg" role="status"></p>
+  </section>
+
+  <footer><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
@@ -575,17 +599,17 @@
           story:['The SHUSH skull is what pressure looks like when it becomes power. Dripping letters hold emotion that could not stay contained, crying eyes honor pain without shame, and the zipper mouth remembers every truth that had to wait for its moment.','The all-over engraved pattern rewards a closer look, while the bold white centerpiece makes the symbol unmistakable. Premium materials, a structured silhouette and substantial carry details give the piece the presence its story deserves.','Only ten are being made because this was never designed to become anonymous mass merch. The small run protects its rarity, keeps the edition intentional and makes each owner part of the first circle that carried SHUSH into the world.','You are carrying more than what fits inside. You are carrying Salute My Product — the music, the independence and the plan to build a path for Philadelphia artists who have talent but have never been given a door.']
         },
         'shush-fitted-black':{
-          title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Limited Edition · Black',image:'assets/shush-fitted-hat-black-limited.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems · Only 10 made',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Fitted Hat · Black',image:'assets/shush-fitted-hat-black-limited.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'',art:'',
           headings:['What the skull says','Crafted in the shadows','Why only ten','Own the movement'],
           story:['Dripping letters show pressure escaping the shape it was given. Crying eyes refuse to deny what hurt. The zipper mouth holds the tension between being silenced and choosing your own moment to speak.','A premium structured fitted silhouette carries an engraved all-over skull pattern beneath the white SHUSH centerpiece. A few subtle gems sit on the side — not covering the design, just catching light when the angle is right.','The run stops at ten to protect what makes this piece personal. It is deliberately scarce: a first-edition artifact for the people who recognized the vision before the rest of the world did.','Wearing it puts you inside the Salute My Product story — independent music, uncompromised style and a label being built to create a real way forward for exceptional Philadelphia artists.']
         },
         'shush-fitted-dark-grey':{
-          title:'SHUSH Fitted Hat — Dark Grey',price:'$75',kicker:'SHUSH Limited Edition · Dark Grey',image:'assets/shush-fitted-hat-dark-grey-limited.webp',alt:'Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Tone-on-tone engraved skull pattern · Black centerpiece · Only 10 made',lede:'For the person whose details do not announce themselves — they reveal themselves.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — Dark Grey',price:'$75',kicker:'SHUSH Fitted Hat · Dark Grey',image:'assets/shush-fitted-hat-dark-grey-limited.webp',alt:'Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Tone-on-tone engraved skull pattern · Black centerpiece',lede:'For the person whose details do not announce themselves — they reveal themselves.',badge:'',art:'',
           headings:['What the skull says','Tone-on-tone craft','Why only ten','Own the movement'],
           story:['The SHUSH face turns internal pressure into visual language: letters that drip, eyes that cry and a mouth zipped around the truths that survival once demanded you keep inside.','Dark grey and black let the craftsmanship speak slowly. The engraved all-over skull pattern shifts with light across a premium structured fitted silhouette, while the dark centerpiece keeps the expression controlled and exact.','Only ten exist because subtle work loses meaning when it is pushed into mass production. The limited run preserves the intimacy of the design and gives each owner a genuine place in its beginning.','This hat belongs to the larger Salute My Product mission — turning music into a self-owned world and using that world to create opportunity for Philadelphia talent that deserves to be heard.']
         },
         'shush-fitted-white':{
-          title:'SHUSH Fitted Hat — White',price:'$75',kicker:'SHUSH Limited Edition · White',image:'assets/shush-fitted-hat-white-limited.webp',alt:'White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Black engraved skull pattern · Black centerpiece · Only 10 made',lede:'Nothing hidden. Every line of the story is exposed in black and white.',badge:'Only 10 Made',art:'',
+          title:'SHUSH Fitted Hat — White',price:'$75',kicker:'SHUSH Fitted Hat · White',image:'assets/shush-fitted-hat-white-limited.webp',alt:'White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Black engraved skull pattern · Black centerpiece',lede:'Nothing hidden. Every line of the story is exposed in black and white.',badge:'',art:'',
           headings:['What the skull says','Contrast with purpose','Why only ten','Own the movement'],
           story:['The dripping letters capture emotion too real to stay neat. The crying eyes make room for grief. The zipper mouth stands for every time you were told to hold it in — and the strength it takes to decide that your voice belongs to you.','Against crisp white, the engraved black skull pattern becomes impossible to overlook. The premium structured fitted form and black centerpiece sharpen that contrast into a piece that reads from across the room.','Making only ten keeps the edition as direct as the design. It is not meant to disappear into a warehouse; it is meant to belong to a small group who understand the meaning and carry it with intention.','Each hat is a piece of the Salute My Product build: an artist creating his own machine, protecting his vision and preparing to open a path for the next voices coming out of Philadelphia.']
         },
@@ -888,6 +912,61 @@
       updateCause();
     })();
 
+    (function(){
+      // Like button
+      var likeBtn = document.getElementById('likeBtn');
+      var likeCount = document.getElementById('likeCount');
+      if (likeBtn) {
+        // Load current count
+        fetch('/api/likes').then(function(r){ return r.json(); }).then(function(d){
+          likeCount.textContent = d.likes || 0;
+        }).catch(function(){});
+        
+        likeBtn.addEventListener('click', function(){
+          fetch('/api/likes', { method: 'POST' }).then(function(r){ return r.json(); }).then(function(d){
+            likeCount.textContent = d.likes || 0;
+            if (!d.already) {
+              likeBtn.classList.add('liked');
+            }
+          }).catch(function(){});
+        });
+      }
+      
+      // Subscribe form
+      var form = document.getElementById('subscribeForm');
+      var emailInput = document.getElementById('subscribeEmail');
+      var msg = document.getElementById('subscribeMsg');
+      var btn = document.getElementById('subscribeBtn');
+      if (form) {
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          var email = emailInput.value.trim();
+          if (!email || !email.includes('@')) {
+            msg.textContent = 'Please enter a valid email.';
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = '...';
+          fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+          }).then(function(r){ return r.json(); }).then(function(d){
+            if (d.success) {
+              msg.textContent = 'You\'re in. Welcome to the family.';
+              emailInput.value = '';
+            } else {
+              msg.textContent = d.error || 'Something went wrong. Try again.';
+            }
+          }).catch(function(){
+            msg.textContent = 'Something went wrong. Try again.';
+          }).finally(function(){
+            btn.disabled = false;
+            btn.textContent = 'Subscribe';
+          });
+        });
+      }
+    })();
     (function(){
       if(!('serviceWorker' in navigator))return;
       window.addEventListener('load',function(){
