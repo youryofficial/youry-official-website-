@@ -93,6 +93,9 @@
     .release.cover-release{min-height:430px;background-color:#080808;color:#fff;background-image:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.12) 68%),var(--cover);background-size:cover;background-position:center}
     .release.cover-release:hover{background-image:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.04) 68%),var(--cover)}
     .release.cover-release .release-meta{opacity:.8}
+    .release-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#080808}
+    .release-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.12) 68%)}
+    .release.cover-release>:not(.release-video):not(.release-shade){position:relative;z-index:2}
     .release-num{font-size:10px;letter-spacing:.25em;opacity:.65}
     .release-name{margin:0;font-family:"Archivo",sans-serif;font-weight:850;text-transform:uppercase;font-size:clamp(25px,3.4vw,52px);line-height:.91;letter-spacing:-.045em}
     .release-meta{margin:8px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.67}
@@ -371,8 +374,10 @@
         <article class="release cover-release" style="--cover:url('dont-leave-cover.jpg')"><span class="release-num">09 · Website exclusive</span><div><h3 class="release-name">Don't Leave</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="dontleave" aria-label="Play Don't Leave"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release cover-release" style="--cover:url('code-cover.jpg')"><span class="release-num">10 · Website exclusive</span><div><h3 class="release-name">CODE</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="code" aria-label="Play CODE"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release cover-release" style="--cover:url('peace-of-mind-cover.jpg')"><span class="release-num">11 · Website exclusive</span><div><h3 class="release-name">Peace Of Mind</h3><p class="release-meta">Website exclusive</p></div><button class="release-action track-button" data-track="peace" aria-label="Play Peace Of Mind"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release" data-tone="rings"><span class="release-num">12</span><div><h3 class="release-name">Catch A Fool</h3><p class="release-meta">Single</p></div><button class="release-action" disabled aria-label="Catch A Fool audio not available on this page" title="Audio not available on this page"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release" data-tone="bars"><span class="release-num">13</span><div><h3 class="release-name">Doing Me</h3><p class="release-meta">Single</p></div><button class="release-action" disabled aria-label="Doing Me audio not available on this page" title="Audio not available on this page"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('catch-a-fool-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="catch-a-fool-cover.jpg"><source src="catch-a-fool-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">12</span><div><h3 class="release-name">Catch A Fool</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="catchfool" aria-label="Play Catch A Fool"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('doing-me-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="doing-me-cover.jpg"><source src="doing-me-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">13</span><div><h3 class="release-name">Doing Me</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="doingme" aria-label="Play Doing Me"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('deally-bop-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="deally-bop-cover.jpg"><source src="deally-bop-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">14 · Coming soon</span><div><h3 class="release-name">Deally Bop</h3><p class="release-meta">Friday, Oct 23, 2026</p></div><button class="release-action track-button" data-track="deally" aria-label="Play Deally Bop"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('resentment-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="resentment-cover.jpg"><source src="resentment-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">15</span><div><h3 class="release-name">Resentment</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="resentment" aria-label="Play Resentment"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
       </div>
     </section>
   </main>
@@ -524,6 +529,10 @@
   <audio id="trackDontLeave" preload="metadata" playsinline><source src="dont-leave.mp3" type="audio/mpeg"></audio>
   <audio id="trackCode" preload="metadata" playsinline><source src="code.mp3" type="audio/mpeg"></audio>
   <audio id="trackPeace" preload="metadata" playsinline><source src="peace-of-mind.mp3" type="audio/mpeg"></audio>
+  <audio id="trackDeally" preload="metadata" playsinline><source src="deally-bop.mp3" type="audio/mpeg"></audio>
+  <audio id="trackDoingMe" preload="metadata" playsinline><source src="doing-me.mp3" type="audio/mpeg"></audio>
+  <audio id="trackCatch" preload="metadata" playsinline><source src="catch-a-fool.mp3" type="audio/mpeg"></audio>
+  <audio id="trackResentment" preload="metadata" playsinline><source src="resentment.mp3" type="audio/mpeg"></audio>
 
   <script>
     (function(){
@@ -536,16 +545,20 @@
       var tracks={
         cause:{name:'Cause I Care',media:document.getElementById('trackCause'),duration:145.685},
         ifall:{name:'If I Fall',media:document.getElementById('trackIfall'),duration:161.973},
-        share:{name:'Share The Love',media:document.getElementById('trackShare'),duration:228.78},
+        share:{name:'Share The Love',media:document.getElementById('trackShare'),duration:232.072},
         wonder:{name:'You Wonder preview',media:document.getElementById('trackWonder'),duration:30},
         home:{name:'HOME',media:document.getElementById('trackHome'),duration:193.254},
         wonderfull:{name:'You Wonder',media:document.getElementById('trackWonderFull'),duration:158.791},
         lastwarning:{name:'Last Warning',media:document.getElementById('trackLastWarning'),duration:176.837},
-        justdance:{name:'Just Dance',media:document.getElementById('trackJustDance'),duration:174.704},
+        justdance:{name:'Just Dance',media:document.getElementById('trackJustDance'),duration:194.064},
         onnit:{name:'Onn It',media:document.getElementById('trackOnnIt'),duration:213.984},
         dontleave:{name:"Don't Leave",media:document.getElementById('trackDontLeave'),duration:184},
         code:{name:'CODE',media:document.getElementById('trackCode'),duration:146.077},
-        peace:{name:'Peace Of Mind',media:document.getElementById('trackPeace'),duration:111.517}
+        peace:{name:'Peace Of Mind',media:document.getElementById('trackPeace'),duration:111.517},
+        deally:{name:'Deally Bop',media:document.getElementById('trackDeally'),duration:120.183},
+        doingme:{name:'Doing Me',media:document.getElementById('trackDoingMe'),duration:168.072},
+        catchfool:{name:'Catch A Fool',media:document.getElementById('trackCatch'),duration:182.857},
+        resentment:{name:'Resentment',media:document.getElementById('trackResentment'),duration:160.549}
       };
       var productDetails={
         'cause-luxury':{
