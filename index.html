@@ -42,6 +42,8 @@
     .nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}
     .nav-links a{text-decoration:none;text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.22em;opacity:.76}
     .nav-links a:hover{opacity:1}
+    .nav-links a.nav-shop{opacity:1;background:#fff;color:#000;border:1px solid #fff;padding:9px 18px;font-weight:800}
+    .nav-links a.nav-shop:hover{background:transparent;color:#fff}
     .sound-toggle{position:fixed;right:18px;bottom:18px;z-index:45;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);background:#050505;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.26)}
     .sound-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
     .sound-toggle[data-muted="true"] .wave{display:none}
@@ -124,6 +126,13 @@
     .shop-btn{border-color:var(--ink);background:var(--ink);color:var(--paper);white-space:nowrap}
     .shop-btn:hover{background:transparent;color:var(--ink)}
     .merch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .pack-strip{margin-top:38px}
+    .pack-head h3{font-size:clamp(20px,3vw,28px);margin:0 0 6px}
+    .pack-head p{max-width:640px;margin:0 0 16px;opacity:.85}
+    .pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .pack-grid figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0a0a}
+    .pack-grid img{width:100%;display:block}
+    .pack-grid figcaption{font-size:12.5px;padding:8px 10px;color:#f2f2f2}
     .product{position:relative;min-height:340px;padding:23px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;overflow:hidden;background:var(--paper);transition:background .25s,color .25s}
     .product:hover{background:var(--ink);color:var(--paper)}
     .product.product-visual{grid-column:span 2;min-height:500px;background:#080808;color:#fff}
@@ -210,6 +219,14 @@
     @keyframes smoke-rise{0%{opacity:0;transform:translate(-50%,-42%) scale(.18)}12%{opacity:.9}65%{opacity:.42}100%{opacity:0;transform:translate(calc(-50% + var(--drift-x)),calc(-50% + var(--rise))) scale(1.45) rotate(var(--turn))}}
     @keyframes ember-rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--drift-x)),calc(-50% + var(--rise))) scale(.05)}}
     @keyframes smoke-soft{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:.72}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+    .cause-shop{margin-top:30px;border:1px solid var(--line);padding:20px}
+    .cause-shop-title{margin:0 0 14px;font-size:10px;text-transform:uppercase;letter-spacing:.35em;color:var(--muted)}
+    .cause-shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cause-shop-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid var(--line);text-decoration:none;transition:background .25s,color .25s}
+    .cause-shop-card:hover{background:var(--ink);color:var(--paper)}
+    .cause-shop-name{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.15}
+    .cause-shop .price{font-size:18px}
+    @media(max-width:760px){.cause-shop-grid{grid-template-columns:1fr}}
     @media(max-width:760px){
       nav{padding:17px 18px}.logo{font-size:12px}.nav-links{gap:14px}.nav-links a{font-size:9px;letter-spacing:.13em}
       .hero-copy{padding-inline:14px}.tagline{max-width:330px}.scroll-mark{display:none}
@@ -254,9 +271,8 @@
     <a class="logo tap-sound" href="#top">YOURY</a>
     <div class="nav-links">
       <a class="tap-sound" href="#catalog">Music</a>
-      <a class="tap-sound" href="#videos">Videos</a>
-      <a class="tap-sound" href="#merch">Merch</a>
-      <a class="tap-sound" href="#booking">Booking</a>
+      <a class="tap-sound" href="#cause">About</a>
+      <a class="nav-shop tap-sound" href="#shop">Shop</a>
     </div>
   </nav>
 
@@ -273,8 +289,8 @@
         <h1>YO<span class="outline">URY</span></h1>
         <p class="tagline">For anyone who's ever felt alone</p>
         <div class="hero-actions">
-          <a class="btn primary tap-sound" href="#cause">Listen to Cause I Care</a>
-          <a class="btn secondary tap-sound" href="#videos">Watch the film</a>
+          <a class="btn primary tap-sound" href="#merch">Shop Merch</a>
+          <a class="btn secondary tap-sound" href="#cause">Listen</a>
         </div>
       </div>
       <span class="scroll-mark">Scroll</span>
@@ -296,6 +312,13 @@
             <div><span class="track-title">Cause I Care</span><span class="track-sub">Youry · Single</span></div>
             <span class="time" id="causeTime">0:00 / 2:25</span>
             <div class="progress" id="causeProgress" role="slider" aria-label="Cause I Care playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="progress-fill" id="causeFill"></span></div>
+          </div>
+          <div class="cause-shop">
+            <p class="cause-shop-title">Shop Cause I Care</p>
+            <div class="cause-shop-grid">
+              <a class="cause-shop-card tap-sound" href="#product-cause-luxury"><span class="cause-shop-name">Cause I Care — Luxury</span><strong class="price">$24.99</strong><span class="product-arrow">→</span></a>
+              <a class="cause-shop-card tap-sound" href="#product-cause-heart"><span class="cause-shop-name">Cause I Care — Heart</span><strong class="price">$24.99</strong><span class="product-arrow">→</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -343,17 +366,82 @@
           <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
+        <a class="product product-visual tap-sound" href="#product-shush-duffle">
+          <div class="product-photo"><img src="shush-duffle-limited.webp" alt="Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece"></div>
+          <div class="product-top"><span class="product-num">05</span><span class="product-status">Only 10 Made</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3></div>
+          <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product white tap-sound" href="#product-cause-luxury">
+          <div class="product-top"><span class="product-num">06</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
+          <div class="product-copy"><h3 class="product-name">Cause I Care — Luxury</h3></div>
+          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product white tap-sound" href="#product-cause-heart">
+          <div class="product-top"><span class="product-num">07</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
+          <div class="product-copy"><h3 class="product-name">Cause I Care — Heart</h3></div>
+          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product black tap-sound" href="#product-shush-hoodie">
+          <div class="product-top"><span class="product-num">08</span><span class="product-color">Black</span></div><span class="product-type" aria-hidden="true">Hoodie</span>
+          <div class="product-copy"><h3 class="product-name">SHUSH — Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">$49.99</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="drop">
+      <header class="section-head"><div><p class="eyebrow">SHUSH · The first drop</p><h2>The <span class="outline">Drop</span></h2></div><span class="section-no">04</span></header>
+      <div class="merch-intro">
+        <p>Limited pieces, made in small batches — each one arrives in the zippered keepsake case with a numbered collector card. The drop opens to the list first.</p>
+        <a class="btn shop-btn tap-sound" href="#subscribe">Join the Drop List →</a>
+      </div>
+      <div class="merch-grid">
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket">
+          <div class="product-photo"><img src="fur-bucket-black-gems.webp" alt="Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">01</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-boxers-case">
+          <div class="product-photo"><img src="shush-boxers-case.webp" alt="Three pairs of SHUSH classic loose-fit boxers in black, charcoal and white inside the matte black zippered keepsake case with a numbered limited-edition collector card"></div>
+          <div class="product-top"><span class="product-num">02</span><span class="product-status">3-Pack · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Classic Boxers — 3-Pack</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts">
+          <div class="product-photo"><img src="shush-shorts-sunset.webp" alt="Women's tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
+          <div class="product-top"><span class="product-num">03</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket">
+          <div class="product-photo"><img src="shush-fur-jacket-black.webp" alt="Women's cropped black faux-fur jacket, back view, with a large round orange SHUSH emblem patch — dripping letters, crying eyes and a zipper — centered on the back"></div>
+          <div class="product-top"><span class="product-num">04</span><span class="product-status">3 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+      <div class="pack-strip">
+        <div class="pack-head"><h3>The Unboxing</h3><p>Every piece in the drop arrives in the zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.</p></div>
+        <div class="pack-grid">
+          <figure><img src="shush-case-closed.webp" alt="The matte black zippered SHUSH keepsake case, closed, with the orange dripping logo and crying eyes on the lid"><figcaption>The keepsake case</figcaption></figure>
+          <figure><img src="shush-case-hat.webp" alt="Black faux-fur SHUSH bucket hat with an amber gem drop inside its black keepsake box with cracking-print lining and a numbered collector card"><figcaption>The hat, boxed — card 042/100</figcaption></figure>
+          <figure><img src="shush-boxers-case.webp" alt="Three pairs of SHUSH classic loose-fit boxers in white, charcoal and black stacked inside the matte black zippered keepsake case with a numbered collector card"><figcaption>Boxers, stacked in the case</figcaption></figure>
+          <figure><img src="shush-case-tee.webp" alt="A folded black-and-white cracking-print SHUSH tee inside the open zippered keepsake case with cracking-print lining and a limited-edition card"><figcaption>The tee, folded in the case</figcaption></figure>
+          <figure><img src="shush-case-shorts-blush.webp" alt="Pink tie-dye SHUSH shorts with a pink gem necklace folded inside the blush zippered keepsake case with gold zipper, cracking-print lining and a pink collector card"><figcaption>For her — the blush case</figcaption></figure>
+        </div>
       </div>
     </section>
 
     <section id="videos">
-      <header class="section-head"><div><p class="eyebrow">Featured film</p><h2>Love Don't <span class="outline">Fade</span></h2></div><span class="section-no">04</span></header>
+      <header class="section-head"><div><p class="eyebrow">Featured film</p><h2>Love Don't <span class="outline">Fade</span></h2></div><span class="section-no">05</span></header>
       <div class="video-wrap"><video id="film" controls playsinline preload="metadata" poster="assets/love-dont-fade-poster.jpg"><source src="assets/love-dont-fade.mp4" type="video/mp4">Your browser does not support this video.</video></div>
       <div class="film-caption"><h3>Love Don't Fade</h3><p>A full-length visual from Youry — framed by motion, open sky and the resolve to keep love alive.</p></div>
     </section>
 
     <section class="contact" id="booking">
-      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">05</span></header>
+      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
       <div class="contact-list">
         <a class="contact-row tap-sound" href="mailto:salutemyproduct@gmail.com"><span>Email</span><strong class="contact-value">salutemyproduct@gmail.com</strong><span class="arrow">↗</span></a>
         <a class="contact-row tap-sound" href="https://www.instagram.com/youryofficial/" target="_blank" rel="noopener"><span>Instagram</span><strong class="contact-value">@youryofficial</strong><span class="arrow">↗</span></a>
@@ -465,6 +553,30 @@
           <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie</h3><p class="product-desc">Choose Black, Dark Green or White.<span class="product-variants-note">Tap to choose a color</span></p></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket">
+          <div class="product-photo"><img src="fur-bucket-black-gems.webp" alt="Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">14</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat</h3><p class="product-desc">Plush faux fur, color-matched gems, four colorways.<span class="product-variants-note">Tap to choose a color</span></p></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-boxers-case">
+          <div class="product-photo"><img src="shush-boxers-case.webp" alt="Three pairs of SHUSH classic loose-fit boxers in black, charcoal and white inside the matte black zippered keepsake case with a numbered limited-edition collector card"></div>
+          <div class="product-top"><span class="product-num">15</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Classic Boxers — 3-Pack</h3><p class="product-desc">The classic loose fit in Black, Charcoal and White — in the keepsake case.</p></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts">
+          <div class="product-photo"><img src="shush-shorts-sunset.webp" alt="Women's tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
+          <div class="product-top"><span class="product-num">16</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts</h3><p class="product-desc">Tie-dye cutoffs with a gem chain, four washes.<span class="product-variants-note">Tap to choose a color</span></p></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket">
+          <div class="product-photo"><img src="shush-fur-jacket-black.webp" alt="Women's cropped black faux-fur jacket, back view, with a large round orange SHUSH emblem patch — dripping letters, crying eyes and a zipper — centered on the back"></div>
+          <div class="product-top"><span class="product-num">17</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket</h3><p class="product-desc">Cropped plush fur, quiet front, the emblem big on the back — Black, White or Dark Gray.<span class="product-variants-note">Tap to choose a color</span></p></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
       </div>
     </section>
   </main>
@@ -498,7 +610,7 @@
           </div>
           <div class="product-detail-actions">
             <a class="btn detail-inquire tap-sound" id="detailInquire" href="mailto:salutemyproduct@gmail.com">Ask about this piece →</a>
-            <a class="btn detail-store tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Visit storefront ↗</a>
+            <a class="btn detail-store tap-sound" id="detailStore" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Visit storefront ↗</a>
           </div>
         </div>
       </div>
@@ -543,7 +655,7 @@
       var enter=document.getElementById('enter'),ambientAudio=document.getElementById('ambientAudio'),tapAudio=document.getElementById('tapAudio');
       var soundToggle=document.getElementById('soundToggle'),causePlay=document.getElementById('causePlay'),causeTime=document.getElementById('causeTime'),causeProgress=document.getElementById('causeProgress'),causeFill=document.getElementById('causeFill');
       var film=document.getElementById('film'),toast=document.getElementById('toast'),homePage=document.getElementById('homePage'),catalogPage=document.getElementById('catalogPage'),shopPage=document.getElementById('shopPage'),productPage=document.getElementById('productPage'),activeTrackKey='',ambientWanted=true,toastTimer;
-      var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire');
+      var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire'),detailStore=document.getElementById('detailStore');
       var variantPicker=document.getElementById('variantPicker'),variantName=document.getElementById('variantName'),variantOptions=document.getElementById('variantOptions'),activeProductGroup='';
       var detailHeadings=[document.getElementById('detailHeadingOne'),document.getElementById('detailHeadingTwo'),document.getElementById('detailHeadingThree'),document.getElementById('detailHeadingFour')],detailStories=[document.getElementById('detailStoryOne'),document.getElementById('detailStoryTwo'),document.getElementById('detailStoryThree'),document.getElementById('detailStoryFour')];
       var tracks={
@@ -664,6 +776,66 @@
           title:'Wear The Music Hoodie — White',price:'$75',kicker:'Wear The Music™ Collection · White',image:'wear-the-music-hoodie-white.webp',alt:'White hoodie with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'Wear the songs that found you, held you and helped you feel less alone.',badge:'Trademark Pending',art:'',
           headings:['Wear the idea','Open and unmistakable','Made to carry weight','Trademark status'],
           story:['Wear The Music is a statement of belonging. It honors the records that arrived at the right moment, gave language to what hurt and reminded you that somebody else felt it too.','The black lettering reads with full clarity on white, while the orange Salute My Product signature brings warmth beneath the declaration. Nothing about the connection is hidden.','The hoodie wraps that meaning into an everyday layer — a piece for fans who carry music through every season and want the world to see what moves them.','Wear The Music™ is a trademark-pending phrase from Salute My Product, created for people who do not just listen to the music — they live it and wear it.']
+        },
+        'shush-fur-bucket-black':{
+          title:'SHUSH Fur Bucket Hat — Black',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Black',image:'fur-bucket-black-gems.webp',alt:'Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim',caption:'Plush black fur · Orange face · Amber gems · Keepsake case',lede:'Plush black fur, a burning-orange face, and gems that catch the light when you move.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The SHUSH face — dripping letters, crying eyes, a mouth zipped around everything that went unsaid — embroidered into plush faux fur. The symbol stays heavy; the texture goes soft.','An amber gem dangle hangs from the face on a fine chain, with matching gems set along the front brim. Nothing loud — just light, caught at the right angles.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
+        },
+        'shush-fur-bucket-cream':{
+          title:'SHUSH Fur Bucket Hat — Cream',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Cream',image:'fur-bucket-cream-gems.webp',alt:'Cream faux-fur SHUSH bucket hat with a black stacked SHUSH logo, clear crystal gem dangle and small gems along the front brim',caption:'Cream fur · Stacked black face · Crystal gems · Keepsake case',lede:'Soft cream fur with the stacked SHUSH face in black — quiet luxury, loud meaning.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The stacked SHUSH face in solid black — dripping letters over crying eyes over the zipper mouth — set into cream faux fur. It is the calmest colorway and somehow the boldest.','A clear crystal gem dangle hangs from the face, with matching crystals along the front brim that throw light like water.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
+        },
+        'shush-fur-bucket-pink':{
+          title:'SHUSH Fur Bucket Hat — Pink',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Pink',image:'fur-bucket-pink-gems.webp',alt:'Pink faux-fur SHUSH bucket hat with a white dripping logo, pink gem dangle and small pink gems along the front brim',caption:'Blush fur · White face · Pink gems · Keepsake case',lede:'Blush fur, a white SHUSH face and pink gems — the softest way to carry a heavy symbol.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The SHUSH face in clean white — dripping letters, crying eyes, zipper mouth — floating on blush-pink faux fur. Sweet from a distance, serious up close.','A pink gem dangle hangs from the face on a fine chain, with matching pink gems along the front brim.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
+        },
+        'shush-fur-bucket-leopard':{
+          title:'SHUSH Fur Bucket Hat — Leopard',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Leopard',image:'shush-fur-bucket-leopard-gems.webp',alt:'Leopard-print faux-fur SHUSH bucket hat with a clean black dripping logo face, amber gem dangle and small amber gems along the front brim',caption:'Leopard fur · Clean black face · Amber gems · Keepsake case',lede:'Leopard fur with a clean-faced black SHUSH and amber gems — wild print, controlled fire.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The leopard print covers the crown, the sides and the brim — but the face itself stays clean: solid ground behind the dripping letters, the crying eyes and the zipper mouth, so the symbol reads sharp.','An amber gem dangle hangs from the zipper, with matching amber gems set along the front brim — warmth against the wild print.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
+        },
+        'shush-boxers-case':{
+          title:'SHUSH Classic Boxers — 3-Pack',price:'$75',kicker:'SHUSH Drop · Classic Loose Fit',image:'shush-boxers-case.webp',alt:'Three pairs of SHUSH classic loose-fit boxers in black, charcoal and white inside the matte black zippered keepsake case with a numbered limited-edition collector card',caption:'Black · Charcoal · White · Jacquard SHUSH waistband · Keepsake case',lede:'The classic loose fit, the way boxers are supposed to be cut — three pairs, one keepsake case.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The right cut','The waistband','Three pairs, one case','Part of the drop'],
+          story:['Classic loose-fit boxer shorts with a plain flat front — the traditional cut, chosen on purpose. No pouch panel, no gimmicks: room to move and a silhouette that has never gone out of style.','SHUSH is woven into the elastic waistband all the way around — black with an orange band, charcoal with white, white with black — and the small face sits at the hem.','All three pairs arrive stacked in the matte-black zippered keepsake case, with cracking print inside the lid and a numbered limited-edition collector card.','The boxers are made in small batches for this drop — not print-on-demand. Join the list and you will be first to know when the case opens.']
+        },
+        'shush-gem-shorts-sunset':{
+          title:'SHUSH Gem Shorts — Sunset Ombré',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'shush-shorts-sunset.webp',alt:'Women\u2019s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop',caption:'Sunset ombré wash · Back-pocket embroidery · Gold gem chain',lede:'A sunset you can wear — peach melting into hot pink, with SHUSH stitched where they will see it when you walk away.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Each pair is tie-dyed in a sunset ombré — peach at the waist melting into hot pink at the frayed hem — so no two pairs ever come out exactly alike. SHUSH is embroidered in white across the back pocket.','A gold chain with orange gem charms dangles from the belt loop, matched to the wash. It is jewelry built into the garment — the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
+        },
+        'shush-gem-shorts-aqua':{
+          title:'SHUSH Gem Shorts — Aqua Marble',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'shush-shorts-aqua.webp',alt:'Women\u2019s tie-dye denim cutoff shorts in a teal and white aqua marble wash with a silver chain of clear crystal gem drops and a small white SHUSH by the front pocket',caption:'Aqua marble wash · Crystal gem chain · Front-pocket mark',lede:'Cool water colors, crystal drops, and a frayed edge — summer with the SHUSH signature.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Teal, ocean blue and white swirl through the denim like moving water, finished with a raw frayed hem. A small white SHUSH sits by the front pocket — quiet, until you look twice.','A silver chain with clear crystal drops dangles from the belt loop, matched to the cool wash. Jewelry built into the garment — the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
+        },
+        'shush-gem-shorts-acid':{
+          title:'SHUSH Gem Shorts — Acid Black',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'shush-shorts-acid.webp',alt:'Women\u2019s black acid-wash denim cutoff shorts with bleach splatter, double-button waist, black chain with amber gem charms and orange SHUSH at the front hem',caption:'Acid black wash · Double-button waist · Amber gem chain',lede:'Bleach-splattered black denim and amber fire — the darkest colorway in the drop.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Black denim hit with a charcoal acid wash and bleach splatter, a double-button waist and a worn frayed hem. Orange SHUSH burns small at the front hem — the only color that needed to speak.','A black chain with amber gem charms dangles from the belt loop — fire drops against the dark wash. Jewelry built into the garment, the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
+        },
+        'shush-gem-shorts-grape':{
+          title:'SHUSH Gem Shorts — Grape Marble',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'shush-shorts-grape.webp',alt:'Women\u2019s denim cutoff shorts in a grape-purple marble tie-dye wash with a frayed hem, a small white SHUSH by the front pocket and a silver chain of clear crystal gem drops at the belt loop',caption:'Grape marble wash · Crystal gem chain · Front-pocket mark',lede:'Deep grape marble — purple swirled with white — crystal drops, and SHUSH set small by the pocket.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Rich purple and violet swirl through the denim with white marble veins, finished with a raw frayed hem. No two pairs marble the same — every pair is its own pour. A small white SHUSH sits by the front pocket.','A silver chain with clear crystal drops dangles from the belt loop, matched to the cool purple wash. Jewelry built into the garment — the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
+        },
+        'shush-fur-jacket-black':{
+          title:'SHUSH Cropped Fur Jacket — Black',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — Black',image:'shush-fur-jacket-black.webp',alt:'Women\u2019s cropped black faux-fur jacket, back view, with a large round orange SHUSH emblem patch — dripping letters, crying eyes and a zipper — centered on the back',caption:'Black plush fur · Orange emblem back · Small chest mark',lede:'Quiet in the front, unmistakable from behind — the cropped fur jacket carries the SHUSH emblem like a patch of honor.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Quiet front, loud back','The emblem','Made in small batches','The unboxing'],
+          story:['From the front it is pure restraint: plush black faux fur, a clean collar, a zip front and the SHUSH face kept small on the chest. Nothing to prove — until she turns around.','The back carries one large round emblem patch in orange: SHUSH arched in dripping letters over the crying eyes, SHUSH again underneath, and the zipper mouth closing the circle. On fur, the emblem is a sewn patch — the way real jacket insignia has always been done.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in the black SMP keepsake packaging — cracking-print tissue and a numbered limited-edition collector card.']
+        },
+        'shush-fur-jacket-white':{
+          title:'SHUSH Cropped Fur Jacket — White',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — White',image:'shush-fur-jacket-white.webp',alt:'Women\u2019s cropped white faux-fur jacket, back view, with a large round black SHUSH emblem patch — dripping letters, crying eyes and a zipper — centered on the back',caption:'White plush fur · Black emblem back · Small chest mark',lede:'Snow-white fur, a black emblem — the cleanest graphic in the drop, and somehow the boldest.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Quiet front, loud back','The emblem','Made in small batches','The unboxing'],
+          story:['From the front: clean white plush fur, a soft collar, a zip front, and the SHUSH face small in black on the chest. Understated — until she turns around.','The back carries one large round emblem patch in black: SHUSH arched in dripping letters over the crying eyes, SHUSH again underneath, the zipper mouth closing the circle. Black on white reads like ink — sharp from across the street.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in the black SMP keepsake packaging — cracking-print tissue and a numbered limited-edition collector card.']
+        },
+        'shush-fur-jacket-darkgray':{
+          title:'SHUSH Cropped Fur Jacket — Dark Gray',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — Dark Gray',image:'shush-fur-jacket-darkgray.webp',alt:'Women\u2019s cropped dark charcoal gray faux-fur jacket, back view, with a large round white SHUSH emblem patch — dripping letters, crying eyes and a zipper — centered on the back',caption:'Charcoal plush fur · White emblem back · Small chest mark',lede:'Charcoal fur and a white emblem — the one that looks like money.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Quiet front, loud back','The emblem','Made in small batches','The unboxing'],
+          story:['From the front: deep charcoal plush fur, a clean collar, a zip front, the SHUSH face small in white on the chest. It whispers. The back does not.','One large round emblem patch in white: SHUSH arched in dripping letters over the crying eyes, SHUSH again underneath, the zipper mouth closing the circle — bright against the dark fur, visible a block away.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in the black SMP keepsake packaging — cracking-print tissue and a numbered limited-edition collector card.']
         }
       };
       var productGroups={
@@ -691,6 +863,32 @@
             {key:'wear-music-hoodie-dark-green',name:'Dark Green',color:'#183d2d'},
             {key:'wear-music-hoodie-white',name:'White',color:'#f4f4f0'}
           ]
+        },
+        'shush-fur-bucket':{
+          label:'SHUSH Fur Bucket Hat',
+          variants:[
+            {key:'shush-fur-bucket-black',name:'Black',color:'#0a0a0a'},
+            {key:'shush-fur-bucket-cream',name:'Cream',color:'#e8ddc8'},
+            {key:'shush-fur-bucket-pink',name:'Pink',color:'#e5a7bd'},
+            {key:'shush-fur-bucket-leopard',name:'Leopard',color:'#b98a4e'}
+          ]
+        },
+        'shush-gem-shorts':{
+          label:'SHUSH Gem Shorts',
+          variants:[
+            {key:'shush-gem-shorts-sunset',name:'Sunset Ombré',color:'#f2789f'},
+            {key:'shush-gem-shorts-aqua',name:'Aqua Marble',color:'#2e7f86'},
+            {key:'shush-gem-shorts-acid',name:'Acid Black',color:'#26221f'},
+            {key:'shush-gem-shorts-grape',name:'Grape Marble',color:'#7a4a9e'}
+          ]
+        },
+        'shush-fur-jacket':{
+          label:'SHUSH Cropped Fur Jacket',
+          variants:[
+            {key:'shush-fur-jacket-black',name:'Black',color:'#0a0a0a'},
+            {key:'shush-fur-jacket-white',name:'White',color:'#f4f4f0'},
+            {key:'shush-fur-jacket-darkgray',name:'Dark Gray',color:'#3a3a3c'}
+          ]
         }
       };
       var variantToGroup={};
@@ -713,7 +911,8 @@
         if(product.image){detailImage.src=product.image;detailImage.alt=product.alt}else{detailImage.removeAttribute('src');detailImage.alt=''}
         detailArt.textContent=product.art||product.title;
         for(var i=0;i<4;i++){detailHeadings[i].textContent=product.headings[i];detailStories[i].textContent=product.story[i]}
-        detailInquire.href='mailto:salutemyproduct@gmail.com?subject='+encodeURIComponent('Product inquiry: '+product.title);
+        if(product.comingSoon){detailStore.hidden=true;detailInquire.textContent='Join the drop list →';detailInquire.href='#subscribe'}
+        else{detailStore.hidden=false;detailInquire.textContent='Ask about this piece →';detailInquire.href='mailto:salutemyproduct@gmail.com?subject='+encodeURIComponent('Product inquiry: '+product.title)}
         document.title=product.title+' — Youry';
       }
       function selectVariant(groupKey,variantKey){
