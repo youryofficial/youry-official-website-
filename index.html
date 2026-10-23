@@ -48,7 +48,8 @@
     .sound-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
     .sound-toggle[data-muted="true"] .wave{display:none}
     .hero{position:relative;min-height:100svh;background:var(--hero);color:var(--hero-ink);display:grid;place-items:end center;overflow:hidden}
-    .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.14) brightness(.72)}
+    .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.18)}
+    .hero-video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 44px rgba(0,0,0,.45))}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
     .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(44px,8vh,90px);text-align:center}
     .origin{margin:0 0 14px;color:#d2d2d2;text-transform:uppercase;font-size:10px;letter-spacing:.5em}
@@ -286,6 +287,7 @@
     <div class="nav-links">
       <a class="tap-sound" href="#catalog">Music</a>
       <a class="tap-sound" href="#cause">About</a>
+      <a class="tap-sound" href="#kids">Kids</a>
       <a class="nav-shop tap-sound" href="#shop">Shop</a>
     </div>
   </nav>
@@ -296,7 +298,8 @@
 
   <main id="homePage" class="page-view">
     <section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/love-dont-fade-poster.jpg" aria-hidden="true"><source src="assets/love-dont-fade.mp4" type="video/mp4"></video>
+      <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/mascot-hero-poster.jpg" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="origin">Salute My Product · Philadelphia</p>
@@ -402,6 +405,76 @@
           <div class="product-photo"><img src="shush-fur-jacket-cream-v2-front.webp" alt="Women's cropped cream faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
           <div class="product-top"><span class="product-num">07</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Cream</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="kids">
+      <header class="section-head"><div><p class="eyebrow">SHUSH · Kids</p><h2>Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
+      <div class="merch-intro">
+        <p>The kids' line — the friends big, the magic up front, and SHUSH kept small like a label. Every piece in eight colors. Tap a piece to read its story.</p>
+        <a class="btn shop-btn tap-sound" href="#subscribe">Join The List →</a>
+      </div>
+      <div class="merch-grid">
+        <a class="product product-visual tap-sound" href="#product-shush-kids-shorts">
+          <div class="product-photo"><img src="shush-kids-shorts-butter.webp" alt="SHUSH kids shorts in Butter Yellow — the laughing light-gray friend printed big on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">21</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Shorts</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-tee">
+          <div class="product-photo"><img src="shush-kids-tee-black.webp" alt="SHUSH kids Magic tee in Black — the friends printed big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">22</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Magic Tee</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-joggers">
+          <div class="product-photo"><img src="shush-kids-joggers-black.webp" alt="SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">23</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Cargo Joggers</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-hoodie">
+          <div class="product-photo"><img src="shush-kids-hoodie-cream.webp" alt="SHUSH kids pullover hoodie in Cream — the laughing friend big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">24</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pullover Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie">
+          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">25</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-pajamas">
+          <div class="product-photo"><img src="shush-kids-pajamas-midnight.webp" alt="SHUSH kids pajamas in Midnight Navy — the sleepy light-gray friend hugging a crescent moon under gold stars, Magic Out of the Blue in gold"></div>
+          <div class="product-top"><span class="product-num">26</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pajamas</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-bucket-hat">
+          <div class="product-photo"><img src="shush-kids-bucket-cream.webp" alt="SHUSH kids bucket hat in Cream — the light-gray friend and orange stars embroidered in thread on the front, nothing glued on"></div>
+          <div class="product-top"><span class="product-num">27</span><span class="product-status">Embroidered · 8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Bucket Hat</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-backpack">
+          <div class="product-photo"><img src="shush-kids-backpack.webp" alt="SHUSH kids mini backpack in Light Gray — the laughing light-gray friend on the front pocket over a tiny Magic Out of the Blue banner"></div>
+          <div class="product-top"><span class="product-num">28</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Mini Backpack</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-family-set">
+          <div class="product-photo"><img src="shush-kids-family-black.webp" alt="SHUSH family matching set in Black, folded in a stack — dad tee, mom tee, kids tee and the cream baby onesie, each with its friend and Magic Out of the Blue in gold"></div>
+          <div class="product-top"><span class="product-num">29</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Family Matching Set</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-storybook">
+          <div class="product-photo"><img src="shush-kids-storybook.webp" alt="Magic Out of the Blue — the SHUSH storybook cover: all six friends together on the hill, Little Gray in front with the first gold spark"></div>
+          <div class="product-top"><span class="product-num">30</span><span class="product-status">A SHUSH Story · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">Magic Out Of The Blue — The Storybook</h3></div>
           <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
       </div>
@@ -1144,6 +1217,56 @@
           title:'SHUSH Zip Hoodie — Cream',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',video:'spin-zip-hoodie-cream.mp4',image:'shush-zip-hoodie-cream.webp',alt:'SHUSH zip-up hoodie in Cream — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The idea','The zipper','Made in small batches','The unboxing'],
           story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-kids-shorts':{
+          title:'SHUSH Kids Shorts',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-shorts-butter.webp',alt:'SHUSH kids shorts in Butter Yellow — the laughing light-gray friend printed big on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Big friend print · Magic Out of the Blue · Tiny hem label · 8 colors',lede:'The butter yellow pair leads the whole line.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The friends come first — printed big, laughing, impossible to miss. The line underneath says where they come from: Magic Out of the Blue.','SHUSH stays small, the way a label should — one tiny woven mark at the hem. Nothing loud, nothing telling anybody to be quiet. Just the friends, and the magic they make.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-tee':{
+          title:'SHUSH Kids Magic Tee',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-tee-black.webp',alt:'SHUSH kids Magic tee in Black — the friends printed big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Big friend print · Magic Out of the Blue in gold · Tiny hem label · 8 colors',lede:'The flagship tee of the kids’ line.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['Two friends front and center, and the words they live by in gold beneath them: Magic Out of the Blue. It is the first thing you read — on purpose.','The brand stays at label size, stitched small at the hem. The chest belongs to the characters and the line, never to a logo shouting over them.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-joggers':{
+          title:'SHUSH Kids Cargo Joggers',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-joggers-black.webp',alt:'SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Cargo pockets · Big friend print · Tiny hem label · 8 colors',lede:'Built for the playground, finished like a grail.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['Real cargo pockets, soft jogger comfort, and the laughing friend riding on the leg — made to be lived in, not just looked at.','Magic Out of the Blue sits under the print, and SHUSH stays down at the hem where a label belongs.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-hoodie':{
+          title:'SHUSH Kids Pullover Hoodie',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-hoodie-cream.webp',alt:'SHUSH kids pullover hoodie in Cream — the laughing friend big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Big laughing friend · Magic Out of the Blue in gold · Tiny hem label · 8 colors',lede:'The coziest piece in the kids’ line.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['One big laughing face and nothing else competing with it — the happiest print we have ever put on a hoodie.','Under the laugh, the gold line: Magic Out of the Blue. The SHUSH mark stays small at the hem, like a signature instead of a shout.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-zip-hoodie':{
+          title:'SHUSH Kids Zip Hoodie',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-ziphoodie-black.webp',alt:'SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'The zipper completes the word · Tiny hem label · 8 colors',lede:'Zip it up, the word reads whole.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The kids’ take on the signature piece: the zipper sits at the center of the word, and the word only reads whole when it is zipped shut.','Worn open, the letters split with the panels — the design moves with the kid wearing it.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-pajamas':{
+          title:'SHUSH Kids Pajamas',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-pajamas-midnight.webp',alt:'SHUSH kids pajamas in Midnight Navy — the sleepy light-gray friend hugging a crescent moon under gold stars, Magic Out of the Blue in gold',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Sleepy friend & crescent moon · Gold stars · Magic Out of the Blue · 8 colors',lede:'Bedtime, wearing the story.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The sleepy friend hugs a crescent moon under a sky of gold stars — the quietest scene in the storybook, made to sleep in.','Magic Out of the Blue in soft gold across the chest. On the midnight pair, it reads like a nightlight.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-bucket-hat':{
+          title:'SHUSH Kids Bucket Hat',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-bucket-cream.webp',alt:'SHUSH kids bucket hat in Cream — the light-gray friend and orange stars embroidered in thread on the front, nothing glued on',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Fully embroidered · Nothing glued, nothing detachable · 8 colors',lede:'Stitched, never stuck on.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The friend and his orange stars, embroidered in thread on the front of the hat — the same stitch in every color.','Embroidery only: no gems, no glue, nothing that can come loose. What is on the hat is part of the hat.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-backpack':{
+          title:'SHUSH Kids Mini Backpack',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-backpack.webp',alt:'SHUSH kids mini backpack in Light Gray — the laughing light-gray friend on the front pocket over a tiny Magic Out of the Blue banner',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Laughing friend front pocket · Tiny Magic banner · 8 colors',lede:'Carries everything, including the magic.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The laughing friend rides the front pocket, over a banner that carries the line in miniature: Magic Out of the Blue.','Sized for little shoulders, finished like the rest of the line — clean panels, sturdy zips, no clutter.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-family-set':{
+          title:'SHUSH Family Matching Set',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-family-black.webp',alt:'SHUSH family matching set in Black, folded in a stack — dad tee, mom tee, kids tee and the cream baby onesie, each with its friend and Magic Out of the Blue in gold',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Dad · Mom · Kids · Baby — one set, one line · 8 colors',lede:'The whole family, one story.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['Four pieces, four friends: dad’s, mom’s, the kids’, and the baby’s onesie in cream — every chest carrying the same gold line.','Each piece keeps its own character. Together they read as one family, because that is exactly what they are.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every set arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-storybook':{
+          title:'Magic Out Of The Blue — The Storybook',price:'Price at drop',kicker:'SHUSH · Kids',image:'shush-kids-storybook.webp',alt:'Magic Out of the Blue — the SHUSH storybook cover: all six friends together on the hill, Little Gray in front with the first gold spark',image3:'shush-kids-package.webp',alt3:'The midnight-blue SHUSH kids keepsake box — gold Magic Out of the Blue title, the whole cast on the lid, A SHUSH Story',caption:'A SHUSH Story · Ten spreads · For ages who believe in quiet magic',lede:'Quiet was where the magic was hiding all along.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The story','The heart of it','Made for the drop','The unboxing'],
+          story:['Little Gray is the quiet one — no trumpet, no drum, nothing at all. Just his hands, and his heart. On his hill, he makes the first gold spark out of the blue — and shares it until the whole hill glows.','Every kid who has ever felt like the quiet one gets the ending: quiet was never the problem. Quiet was where the magic was hiding all along.','The storybook opens with the kids’ drop. The price lands when the drop opens — and the list hears it first.','The book arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
         }
       };
       var productGroups={
