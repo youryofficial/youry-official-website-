@@ -1,4 +1,4 @@
-var CACHE_NAME='youry-app-shell-v1';
+var CACHE_NAME='youry-app-shell-v2';
 var ROOT_URL=new URL('../',self.location.href).href;
 var CORE_ASSETS=[
   ROOT_URL,
@@ -47,8 +47,11 @@ self.addEventListener('fetch',function(event){
       if(cached)return cached;
       return fetch(request).then(function(response){
         if(response&&response.ok){
-          var copy=response.clone();
-          caches.open(CACHE_NAME).then(function(cache){cache.put(request,copy)});
+          var type=response.headers.get('content-type')||'';
+          if(type.indexOf('text/html')===-1){
+            var copy=response.clone();
+            caches.open(CACHE_NAME).then(function(cache){cache.put(request,copy)});
+          }
         }
         return response;
       });
