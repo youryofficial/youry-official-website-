@@ -1,4 +1,4 @@
-var CACHE_NAME='youry-app-shell-v16';
+var CACHE_NAME='youry-app-shell-v17';
 var ROOT_URL=new URL('../',self.location.href).href;
 var CORE_ASSETS=[
   ROOT_URL,
