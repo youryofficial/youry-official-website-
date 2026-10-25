@@ -225,7 +225,29 @@
     .contact-row span:first-child{text-transform:uppercase;font-size:10px;letter-spacing:.3em;opacity:.6}
     .contact-value{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(18px,3vw,40px);overflow-wrap:anywhere}
     .arrow{font-size:30px;font-weight:300}
-    footer{display:flex;justify-content:space-between;gap:22px;padding:32px max(20px,5vw);background:var(--ink);color:var(--paper);font-size:10px;text-transform:uppercase;letter-spacing:.2em;border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
+    
+.footer-groups{max-width:860px;margin:26px auto 0;text-align:left}
+.footer-groups details{border-top:1px solid var(--line)}
+.footer-groups details:last-of-type{border-bottom:1px solid var(--line)}
+.footer-groups summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:17px;color:var(--ink)}
+.footer-groups summary::-webkit-details-marker{display:none}
+.footer-groups summary::after{content:'+';font-size:20px;color:var(--muted)}
+.footer-groups details[open ] summary::after{content:'–'}
+.footer-group-body{padding:2px 4px 18px;color:var(--muted);font-size:15px;line-height:1.65}
+.footer-group-body p{margin:0 0 10px}
+.footer-group-body a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.footer-legal{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:24px auto 6px;max-width:860px}
+.footer-legal a{color:var(--muted);font-size:14.5px}
+.footer-legal a:hover{color:var(--ink)}
+.footer-ship{text-align:center;color:var(--muted);font-size:14.5px;margin:8px 0 2px}
+.legal-wrap{max-width:760px;margin:0 auto;padding:clamp(90px,12vh,130px) 20px 70px;text-align:left}
+.legal-wrap h1{font-size:clamp(38px,6vw,58px);margin:0 0 8px}
+.legal-wrap .legal-date{color:var(--muted);font-size:14px;margin:0 0 26px}
+.legal-wrap h2{font-size:20px;margin:28px 0 8px}
+.legal-wrap p,.legal-wrap li{color:var(--muted);font-size:16px;line-height:1.7}
+.legal-wrap a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-wrap ul{padding-left:20px;margin:6px 0}
+footer{display:flex;justify-content:space-between;gap:22px;padding:32px max(20px,5vw);background:var(--ink);color:var(--paper);font-size:10px;text-transform:uppercase;letter-spacing:.2em;border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
     .toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,18px);background:var(--ink);color:var(--paper);border:1px solid var(--line);padding:12px 17px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:0;visibility:hidden;transition:.25s;white-space:nowrap}
     .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
     .smoke-puff{position:fixed;left:0;top:0;width:1px;height:1px;z-index:1100;pointer-events:none;overflow:visible}
@@ -405,8 +427,10 @@
           <div class="cause-shop">
             <p class="cause-shop-title">Shop Cause I Care</p>
             <div class="cause-shop-grid">
-              <a class="cause-shop-card tap-sound" href="#product-cause-luxury"><span class="cause-shop-name">Cause I Care — Luxury</span><strong class="price">$24.99</strong><span class="product-arrow">→</span></a>
+              <a class="cause-shop-card tap-sound" href="#product-cause-luxury"><span class="cause-shop-name">Cause I Care — The Promise Tee</span><strong class="price">$24.99</strong><span class="product-arrow">→</span></a>
               <a class="cause-shop-card tap-sound" href="#product-cause-heart"><span class="cause-shop-name">Cause I Care — Heart</span><strong class="price">$24.99</strong><span class="product-arrow">→</span></a>
+        <a class="cause-shop-card tap-sound" href="#product-cause-gold-pulse"><span class="cause-shop-name">Cause I Care — Gold Pulse · Luxury</span><strong class="price">Price at drop</strong><span class="product-arrow">→</span></a>
+        <a class="cause-shop-card tap-sound" href="#product-cause-matte-heart"><span class="cause-shop-name">Cause I Care — Matte Heart · Luxury</span><strong class="price">Price at drop</strong><span class="product-arrow">→</span></a>
             </div>
           </div>
         </div>
@@ -719,61 +743,73 @@
           <div class="product-copy"><h3 class="product-name">SHUSH — Hoodie</h3><p class="product-desc">Warmth, weight and the courage to carry what went unsaid.</p></div>
           <div class="product-bottom"><strong class="price">$49.99</strong><span class="product-arrow">→</span></div>
         </a>
+        <a class="product product-visual white tap-sound" href="#product-cause-gold-pulse">
+          <div class="product-photo"><img src="cause-gold-pulse-black.webp" alt="Black heavyweight tee with the gold pulse-heart line embroidered in raised gold thread"></div>
+          <div class="product-top"><span class="product-num">29</span><span class="product-color">Luxury</span></div>
+          <div class="product-copy"><h3 class="product-name">Cause I Care — Gold Pulse</h3><p class="product-desc">A heartbeat in gold thread — the promise, stitched.</p></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual white tap-sound" href="#product-cause-matte-heart">
+          <div class="product-photo"><img src="cause-matte-heart-black.webp" alt="Black heavyweight tee with a soft raised chenille heart stitched on the chest"></div>
+          <div class="product-top"><span class="product-num">30</span><span class="product-color">Luxury</span></div>
+          <div class="product-copy"><h3 class="product-name">Cause I Care — Matte Heart</h3><p class="product-desc">A heart you can feel — chenille, stitched, kept close.</p></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
         <a class="product product-visual white tap-sound" href="#product-cause-luxury">
           <div class="product-photo"><img src="cause-i-care-luxury.webp" alt="White T-shirt with a black serif Cause I Care chest print, the C drawn with a fine heart outline"></div>
-          <div class="product-top"><span class="product-num">29</span><span class="product-color">White</span></div>
-          <div class="product-copy"><h3 class="product-name">Cause I Care — Luxury</h3><p class="product-desc">A quiet promise, carried where the world can see it.</p></div>
+          <div class="product-top"><span class="product-num">31</span><span class="product-color">White</span></div>
+          <div class="product-copy"><h3 class="product-name">Cause I Care — The Promise Tee</h3><p class="product-desc">A quiet promise, carried where the world can see it.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="cause-shop-card tap-sound" href="#product-cause-heart">
-          <div class="product-top"><span class="product-num">30</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">32</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — Heart</h3><p class="product-desc">The heart of a promise: stay present, even when love gets hard.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-share-luxury">
           <div class="product-photo"><img src="share-the-love-luxury.webp" alt="White T-shirt laid flat with a small black laurel wreath and Share The Love print at the left chest"></div>
-          <div class="product-top"><span class="product-num">31</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">33</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">Share The Love — Luxury</h3><p class="product-desc">Wear the belief that love can still pull people together.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product white tap-sound" href="#product-share-graffiti">
-          <div class="product-top"><span class="product-num">32</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
+          <div class="product-top"><span class="product-num">34</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
           <div class="product-copy"><h3 class="product-name">Share The Love — Graffiti</h3><p class="product-desc">A street-born message made loud enough to cross every wall.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-if-i-fall">
           <div class="product-photo"><img src="if-i-fall-rise-up.webp" alt="White T-shirt with a small black up-arrow and If I Fall print at the left chest"></div>
-          <div class="product-top"><span class="product-num">33</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">35</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">If I Fall — Rise Up</h3><p class="product-desc">A reminder that falling never gets the final word.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-sunset">
           <div class="product-photo"><img src="shush-shorts-sunset.webp" alt="Women\u2019s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
-          <div class="product-top"><span class="product-num">34</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">36</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset Ombré</h3></div>
           <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-aqua">
           <div class="product-photo"><img src="shush-shorts-aqua.webp" alt="Women\u2019s tie-dye denim cutoff shorts in a teal and white aqua marble wash with a silver chain of clear crystal gem drops and a small white SHUSH by the front pocket"></div>
-          <div class="product-top"><span class="product-num">35</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">37</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Aqua Marble</h3></div>
           <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-acid">
           <div class="product-photo"><img src="shush-shorts-acid.webp" alt="Women\u2019s black acid-wash denim cutoff shorts with bleach splatter, double-button waist, black chain with amber gem charms and orange SHUSH at the front hem"></div>
-          <div class="product-top"><span class="product-num">36</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">38</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Acid Black</h3></div>
           <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-grape">
           <div class="product-photo"><img src="shush-shorts-grape.webp" alt="Women\u2019s denim cutoff shorts in a grape-purple marble tie-dye wash with a frayed hem, a small white SHUSH by the front pocket and a silver chain of clear crystal gem drops at the belt loop"></div>
-          <div class="product-top"><span class="product-num">37</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">39</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Grape Marble</h3></div>
           <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-ski-mask">
           <div class="product-photo"><img src="shush-ski-mask.webp" alt="Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth"></div>
-          <div class="product-top"><span class="product-num">38</span><span class="product-color">Black</span></div>
+          <div class="product-top"><span class="product-num">40</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Ski Mask</h3><p class="product-desc">The crying eyes and zipper mouth turn silence into armor.</p></div>
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
@@ -781,6 +817,14 @@
     </section>
   </main>
 
+  
+  <main id="legalPage" hidden>
+    <div class="legal-wrap">
+      <h1 id="legalTitle"></h1>
+      <p class="legal-date" id="legalDate"></p>
+      <div id="legalBody"></div>
+    </div>
+  </main>
   <main id="productPage" class="page-view product-detail-page" hidden>
     <section aria-labelledby="detailTitle">
       <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to full merch catalog</a>
@@ -852,7 +896,37 @@
     <p class="subscribe-msg" id="subscribeMsg" role="status"></p>
   </section>
 
-  <footer><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
+  <footer>
+    <div class="footer-groups">
+      <details><summary>Help</summary><div class="footer-group-body">
+        <p><strong>Contact.</strong> salutemyproduct@gmail.com — a person reads every message.</p>
+        <p><strong>How drops work.</strong> Pieces release in scheduled drops. “Price at drop” means a piece is shown before its drop opens and is not on sale yet. Nothing ships until the physical sample passes inspection against the photos on its page.</p>
+        <p><strong>Shipping.</strong> Orders ship within the United States through our production partners; timing is stated at checkout for each drop.</p>
+        <p><strong>Returns.</strong> If what arrives looks different from what you bought on its page, we replace it or refund it. On us.</p>
+      </div></details>
+      <details><summary>Services</summary><div class="footer-group-body">
+        <p><strong>Sync licensing.</strong> Youry’s music is 100% owned and available for film, TV, and brand licensing — write to salutemyproduct@gmail.com.</p>
+        <p><strong>Collaborations.</strong> Features, production, and partnerships — see <a href="#work">Let’s Work</a>.</p>
+        <p><strong>The Drop List.</strong> Early word on every release and drop — <a href="#subscribe">join below</a>.</p>
+      </div></details>
+      <details><summary>About Salute My Product</summary><div class="footer-group-body">
+        <p>Salute My Product LLC is the house — an independent record label and design house from Philadelphia, built on love, peace, and high frequencies.</p>
+        <p><strong>SHUSH</strong> is the flagship line. <strong>Magic Out of the Blue</strong> is the children’s world of the same mascots, kept separate on its own page. The music of <strong>Youry</strong> is where it all started.</p>
+        <p><a href="https://www.instagram.com/shushlabel" target="_blank" rel="noopener">@shushlabel</a> · <a href="https://www.instagram.com/youryofficial" target="_blank" rel="noopener">@youryofficial</a></p>
+      </div></details>
+      <details><summary>Email Sign-Up</summary><div class="footer-group-body">
+        <p>Drops, releases, and the stories behind them — a few messages a month, never noise. <a href="#subscribe">Join the Drop List</a>.</p>
+      </div></details>
+    </div>
+    <nav class="footer-legal" aria-label="Legal">
+      <a href="#page-sitemap">Sitemap</a>
+      <a href="#page-legal">Legal Notices</a>
+      <a href="#page-privacy">Privacy Policy</a>
+      <a href="#page-choices">Your Privacy Choices</a>
+      <a href="#page-accessibility">Accessibility</a>
+    </nav>
+    <p class="footer-ship">Ship to: United States of America</p>
+<span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
@@ -902,7 +976,7 @@
       };
       var productDetails={
         'cause-luxury':{
-          title:'Cause I Care — Luxury',price:'$24.99',kicker:'Cause I Care Collection · White',art:'Cause I\nCare',caption:'A wearable promise inspired by Youry’s “Cause I Care.”',lede:'For the person who needs more than words — a promise they can carry with them.',badge:'',image:'cause-i-care-luxury.webp',alt:'White T-shirt with a black serif Cause I Care chest print, the C drawn with a fine heart outline',
+          title:'Cause I Care — The Promise Tee',price:'$24.99',kicker:'Cause I Care Collection · White',art:'Cause I\nCare',caption:'A wearable promise inspired by Youry’s “Cause I Care.”',lede:'For the person who needs more than words — a promise they can carry with them.',badge:'',image:'cause-i-care-luxury.webp',alt:'White T-shirt with a black serif Cause I Care chest print, the C drawn with a fine heart outline',
           headings:['Born from the music','What it carries','Made for real life','Part of the movement'],
           story:['“Cause I Care” was written when love needed proof, not another easy answer. This piece carries the song’s promise to stay present through distance, pressure and every difficult season.','The clean luxury treatment gives that private promise a public form. It says care is not something you claim once; it is something you choose again and again.','Built on a premium-feeling unisex staple silhouette, the white canvas keeps the message direct and easy to wear from the studio to the street.','When you wear it, you carry a reminder that nobody should have to feel alone. That is the heart of Youry’s music and the foundation of Salute My Product.']
         },
@@ -1090,6 +1164,43 @@
           title:'SHUSH Wool Cap — Mix Burgundy / Cream',price:'Price at drop',kicker:'SHUSH Wool Cap · Mix Burgundy / Cream · Cream Thread · Cream Brim',video:'assets/spin-shush-cap-mixburgundycream.mp4',image:'assets/shush-cap-mixburgundycream.webp',alt:'Mix Burgundy / Cream felted wool SHUSH cap with the full word SHUSH embroidered in cream across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
+        },
+        'cause-gold-pulse-black':{
+          title:'Cause I Care — Gold Pulse',price:'Price at drop',kicker:'Cause I Care · Luxury · Black',comingSoon:true,badge:'Coming Soon',
+          image:'cause-gold-pulse-black.webp',alt:'Black heavyweight tee with the gold pulse-heart line embroidered in raised gold thread',
+          image2:'cause-luxury-package.webp',
+          caption:'Heavyweight cotton · Stitched gold thread',lede:'A heartbeat that stays.',
+          headings:['Stitched, not printed','The promise, carried','Made to be kept','The guarantee'],
+          story:['The pulse line is a heartbeat drawn in gold thread — stitched, raised, real under your fingers. Where the line peaks, it forms a heart: the promise of the song, carried on the chest.','Cause I Care was written as a promise to stay — through all of it, not only when life feels easy. This tee is that promise made wearable, in heavyweight cotton that holds its shape and its word.','Small batches, made to be kept. Every Gold Pulse arrives in the matte black keepsake box with gold tissue and a collector card — because a promise should arrive like one.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single shirt ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
+        },
+        'cause-gold-pulse-burgundy':{
+          title:'Cause I Care — Gold Pulse',price:'Price at drop',kicker:'Cause I Care · Luxury · Burgundy',comingSoon:true,badge:'Coming Soon',
+          image:'cause-gold-pulse-burgundy.webp',alt:'Burgundy heavyweight tee with the gold pulse-heart line embroidered in raised gold thread',
+          caption:'Heavyweight cotton · Stitched gold thread',lede:'A heartbeat that stays.',
+          headings:['Stitched, not printed','The promise, carried','Made to be kept','The guarantee'],
+          story:['The pulse line is a heartbeat drawn in gold thread — stitched, raised, real under your fingers. Where the line peaks, it forms a heart: the promise of the song, carried on the chest.','Cause I Care was written as a promise to stay — through all of it, not only when life feels easy. This tee is that promise made wearable, in heavyweight cotton that holds its shape and its word.','Small batches, made to be kept. Every Gold Pulse arrives in the matte black keepsake box with gold tissue and a collector card — because a promise should arrive like one.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single shirt ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
+        },
+        'cause-gold-pulse-cream':{
+          title:'Cause I Care — Gold Pulse',price:'Price at drop',kicker:'Cause I Care · Luxury · Cream',comingSoon:true,badge:'Coming Soon',
+          image:'cause-gold-pulse-cream.webp',alt:'Cream heavyweight tee with the gold pulse-heart line embroidered in raised gold thread',
+          caption:'Heavyweight cotton · Stitched gold thread',lede:'A heartbeat that stays.',
+          headings:['Stitched, not printed','The promise, carried','Made to be kept','The guarantee'],
+          story:['The pulse line is a heartbeat drawn in gold thread — stitched, raised, real under your fingers. Where the line peaks, it forms a heart: the promise of the song, carried on the chest.','Cause I Care was written as a promise to stay — through all of it, not only when life feels easy. This tee is that promise made wearable, in heavyweight cotton that holds its shape and its word.','Small batches, made to be kept. Every Gold Pulse arrives in the matte black keepsake box with gold tissue and a collector card — because a promise should arrive like one.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single shirt ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
+        },
+        'cause-matte-heart-black':{
+          title:'Cause I Care — Matte Heart',price:'Price at drop',kicker:'Cause I Care · Luxury · Black',comingSoon:true,badge:'Coming Soon',
+          image:'cause-matte-heart-black.webp',alt:'Black heavyweight tee with a soft raised chenille heart stitched on the chest',
+          image2:'cause-luxury-package.webp',
+          caption:'Heavyweight cotton · Chenille heart, stitched',lede:'Love you can feel with your fingers.',
+          headings:['Stitched, not printed','The promise, carried','Made to be kept','The guarantee'],
+          story:['The heart is chenille — soft, raised, stitched velvet thread you can feel with your fingers. Not printed, not pressed: sewn into heavyweight cotton the way the bags and hats carry their names.','The heart design is not about perfect romance. It represents presence, repair, and the courage to answer hurt with action — the heart of Cause I Care, kept close.','Small batches, made to be kept. Every Matte Heart arrives in the matte black keepsake box with gold tissue and a collector card.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single shirt ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
+        },
+        'cause-matte-heart-white':{
+          title:'Cause I Care — Matte Heart',price:'Price at drop',kicker:'Cause I Care · Luxury · White',comingSoon:true,badge:'Coming Soon',
+          image:'cause-matte-heart-white.webp',alt:'White heavyweight tee with a soft raised chenille heart stitched on the chest',
+          caption:'Heavyweight cotton · Chenille heart, stitched',lede:'Love you can feel with your fingers.',
+          headings:['Stitched, not printed','The promise, carried','Made to be kept','The guarantee'],
+          story:['The heart is chenille — soft, raised, stitched velvet thread you can feel with your fingers. Not printed, not pressed: sewn into heavyweight cotton the way the bags and hats carry their names.','The heart design is not about perfect romance. It represents presence, repair, and the courage to answer hurt with action — the heart of Cause I Care, kept close.','Small batches, made to be kept. Every Matte Heart arrives in the matte black keepsake box with gold tissue and a collector card.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single shirt ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-fitted-black':{
           title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Fitted Hat · Black',image:'shush-fitted-hat-black-limited.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'',art:'',
@@ -1502,7 +1613,23 @@
             {key:'shush-boxer-brief-white',name:'White',color:'#f5f2ec'}
           ]
         }
-      };
+      ,
+        'cause-gold-pulse':{
+          label:'Cause I Care — Gold Pulse',
+          variants:[
+            {key:'cause-gold-pulse-black',name:'Black',color:'#17181c'},
+            {key:'cause-gold-pulse-burgundy',name:'Burgundy',color:'#571f26'},
+            {key:'cause-gold-pulse-cream',name:'Cream',color:'#ece5d8'}
+          ]
+        },
+        'cause-matte-heart':{
+          label:'Cause I Care — Matte Heart',
+          variants:[
+            {key:'cause-matte-heart-black',name:'Black',color:'#17181c'},
+            {key:'cause-matte-heart-white',name:'White',color:'#f5f2ec'}
+          ]
+        }
+};
       var variantToGroup={};
       Object.keys(productGroups).forEach(function(groupKey){
         productGroups[groupKey].variants.forEach(function(variant){variantToGroup[variant.key]=groupKey});
@@ -1572,13 +1699,31 @@
         paintProduct(product);
         return true;
       }
+      
+      var legalPages={
+        'privacy':{title:'Privacy Policy',date:'Effective October 24, 2026',body:'<p>Salute My Product LLC (“we,” “the house”) runs salutemyproduct.com. This page says, in plain language, what information we collect and what we do with it.</p><h2>What we collect</h2><ul><li><strong>Your email address</strong>, when you join the Drop List or write to us.</li><li><strong>Order information</strong> is collected by our payment and production partners (including Stripe and our print partners) when you buy. We never see or store your full card number.</li><li><strong>Browser basics.</strong> This site is hosted on Cloudflare and stores small preferences in your own browser (for example, the like button). We do not run advertising trackers.</li></ul><h2>What we do with it</h2><p>We use your email to send drop news, release news, and replies. That is all. <strong>We never sell your information</strong>, and we do not share it for anyone else’s marketing.</p><h2>Your choices</h2><p>Unsubscribe from any message, or write to salutemyproduct@gmail.com and we will remove your email and delete what we hold about you. See also <a href="#page-choices">Your Privacy Choices</a>.</p><h2>Children</h2><p>The children’s section presents products for adults to buy for children. We do not knowingly collect information from children.</p><h2>Changes</h2><p>If this policy changes, the new version will be posted on this page with its date.</p>'},
+        'legal':{title:'Legal Notices',date:'Salute My Product LLC · Philadelphia, Pennsylvania',body:'<p>© 2026 Salute My Product LLC. All rights reserved. The music, recordings, artwork, designs, and text on this site belong to Salute My Product LLC and Youry Joseph.</p><h2>Trademarks</h2><p>SHUSH™ is a trademark of Salute My Product LLC; a federal registration application is pending with the U.S. Patent and Trademark Office (Serial No. 50161180). Salute My Product and Magic Out of the Blue are marks of the house. Nothing here grants any right to use them.</p><h2>Products and drops</h2><p>Product pages present approved designs and photography. Some pieces are shown before their drop opens (“Price at drop”) and are not yet offered for sale. Before any piece ships, the physical sample is verified against its page; if what arrives looks different from what you bought, we replace it or refund it. Prices and availability may change.</p><h2>Use of this site</h2><p>You may not copy, reproduce, or sell anything from this site without written permission. Links to other services (including Instagram and our sales partners) are governed by their own terms.</p><h2>Contact</h2><p>salutemyproduct@gmail.com</p>'},
+        'choices':{title:'Your Privacy Choices',date:'Plain language, on purpose',body:'<p><strong>We do not sell your personal information.</strong> We do not share it with advertisers, and this site carries no advertising trackers. There is nothing to opt out of because the selling never happens.</p><h2>What you can still ask for, anytime</h2><ul><li>To see what we hold about you (in practice: your email, if you joined the list).</li><li>To have it deleted — salutemyproduct@gmail.com and it is done.</li><li>To stop all messages — unsubscribe, or one email to us.</li></ul><p>Some laws (for example in California) describe these as your rights. We extend the same treatment to everyone, everywhere.</p>'},
+        'accessibility':{title:'Accessibility',date:'A standing commitment',body:'<p>We want this house open to everyone. We build with semantic structure, text alternatives for images, readable type, and keyboard-friendly controls, and we keep improving as the site grows.</p><p>If any part of this site is hard for you to use, write to salutemyproduct@gmail.com and tell us what you ran into — we will fix it or find you another way to the same thing.</p>'},
+        'sitemap':{title:'Sitemap',date:'Every room in the house',body:'<ul><li><a href="#">Home</a></li><li><a href="#catalog">Music — the catalog</a></li><li><a href="#shop">Shop</a></li><li><a href="#kids">Kids — Magic Out of the Blue</a></li><li><a href="#cause">Cause I Care — the story</a></li><li><a href="#work">Let’s Work</a></li><li><a href="#subscribe">Join the Drop List</a></li></ul><h2>Legal</h2><ul><li><a href="#page-privacy">Privacy Policy</a></li><li><a href="#page-legal">Legal Notices</a></li><li><a href="#page-choices">Your Privacy Choices</a></li><li><a href="#page-accessibility">Accessibility</a></li></ul>'}
+      };
+      function renderLegalPage(key){
+        var page=legalPages[key];
+        if(!page)return false;
+        document.getElementById('legalTitle').textContent=page.title;
+        document.getElementById('legalDate').textContent=page.date;
+        document.getElementById('legalBody').innerHTML=page.body;
+        document.title=page.title+' — Salute My Product';
+        return true;
+      }
       function showPageForHash(){
-        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop',showKids=hash==='#kids',productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=productKey&&renderProductDetail(productKey);
-        homePage.hidden=showCatalog||showShop||showKids||showProduct;
+        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop',showKids=hash==='#kids',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
+        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal;
         catalogPage.hidden=!showCatalog;
+        legalPage.hidden=!showLegal;
         shopPage.hidden=!showShop;kidsPage.hidden=!showKids;
         productPage.hidden=!showProduct;
-        if(showCatalog||showShop||showKids||showProduct){
+        if(showCatalog||showShop||showKids||showProduct||showLegal){
           window.scrollTo(0,0);
         }else{
           document.title='Youry — Salute My Product';
