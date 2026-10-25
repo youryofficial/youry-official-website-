@@ -293,7 +293,19 @@ footer{display:flex;justify-content:space-between;gap:22px;padding:32px max(20px
     .like-btn.liked{pointer-events:none;opacity:.7}
     .like-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
     .like-btn.liked svg{fill:currentColor}
-  </style>
+  
+footer{display:block;text-align:center}
+.footer-groups{color:var(--paper)}
+.footer-groups summary{color:var(--paper)}
+.footer-groups details{border-top-color:color-mix(in srgb,var(--paper) 25%,transparent)}
+.footer-groups details:last-of-type{border-bottom-color:color-mix(in srgb,var(--paper) 25%,transparent)}
+.footer-group-body{color:#cfc9bd}
+.footer-group-body a{color:var(--paper)}
+.footer-legal a{color:#cfc9bd}
+.footer-ship{color:#cfc9bd}
+.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-top:26px}
+.footer-meta span{display:inline-block}
+</style>
 </head>
 <body>
   <button class="enter" id="enter" aria-label="Enter Youry's website and start background audio">
@@ -926,7 +938,7 @@ footer{display:flex;justify-content:space-between;gap:22px;padding:32px max(20px
       <a href="#page-accessibility">Accessibility</a>
     </nav>
     <p class="footer-ship">Ship to: United States of America</p>
-<span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></footer>
+<div class="footer-meta"><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
