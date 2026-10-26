@@ -1913,6 +1913,7 @@ footer{display:block;text-align:center}
         }
         activeTrackKey='';
         setTrackUI('',false);
+        updateMediaSession('');
         resumeAmbient();
       }
       function playTrack(key){
@@ -1932,6 +1933,7 @@ footer{display:block;text-align:center}
         safePlay(media).then(function(){
           if(activeTrackKey!==key)return;
           setTrackUI(key,true);
+          updateMediaSession(key);
           showToast('Playing '+track.name);
         }).catch(function(error){
           if(activeTrackKey!==key)return;
@@ -1965,6 +1967,73 @@ footer{display:block;text-align:center}
       });
       tracks.cause.media.addEventListener('timeupdate',updateCause);
       tracks.cause.media.addEventListener('loadedmetadata',updateCause);
+      var trackArt={
+        cause:{src:'youry-icon-512.png',type:'image/png'},
+        ifall:{src:'if-i-fall-cover.jpg',type:'image/jpeg'},
+        share:{src:'share-the-love-cover.jpg',type:'image/jpeg'},
+        wonder:{src:'you-wonder-cover.jpg',type:'image/jpeg'},
+        home:{src:'home-cover.jpg',type:'image/jpeg'},
+        wonderfull:{src:'you-wonder-cover.jpg',type:'image/jpeg'},
+        lastwarning:{src:'last-warning-cover.jpg',type:'image/jpeg'},
+        justdance:{src:'just-dance-cover.jpg',type:'image/jpeg'},
+        onnit:{src:'onn-it-cover.jpg',type:'image/jpeg'},
+        dontleave:{src:'dont-leave-cover.jpg',type:'image/jpeg'},
+        code:{src:'code-cover.jpg',type:'image/jpeg'},
+        peace:{src:'peace-of-mind-cover.jpg',type:'image/jpeg'},
+        deally:{src:'deally-bop-cover.jpg',type:'image/jpeg'},
+        doingme:{src:'doing-me-cover.jpg',type:'image/jpeg'},
+        catchfool:{src:'catch-a-fool-cover.jpg',type:'image/jpeg'},
+        resentment:{src:'resentment-cover.jpg',type:'image/jpeg'}
+      };
+      var trackOrder=['cause','ifall','share','wonderfull','lastwarning','justdance','onnit','dontleave','code','peace','deally','doingme','catchfool','home','resentment'];
+      function updateMediaSession(key){
+        if(!('mediaSession' in navigator))return;
+        if(!key||!tracks[key]){try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(error){}return}
+        var track=tracks[key],art=trackArt[key]||{src:'youry-icon-512.png',type:'image/png'};
+        try{
+          navigator.mediaSession.metadata=new MediaMetadata({title:track.name,artist:'Youry',album:'Salute My Product',artwork:[{src:art.src,sizes:'512x512',type:art.type}]});
+          navigator.mediaSession.playbackState=track.media.paused?'paused':'playing';
+        }catch(error){}
+      }
+      function mediaSessionPlay(){
+        if(!activeTrackKey)return;
+        var key=activeTrackKey;
+        pauseAmbient();
+        safePlay(tracks[key].media).then(function(){setTrackUI(key,true);updateMediaSession(key)}).catch(function(){});
+      }
+      function mediaSessionPause(){
+        if(!activeTrackKey)return;
+        tracks[activeTrackKey].media.pause();
+        setTrackUI(activeTrackKey,false);
+        updateMediaSession(activeTrackKey);
+      }
+      function mediaSessionStep(dir){
+        if(!activeTrackKey)return;
+        var i=trackOrder.indexOf(activeTrackKey);
+        if(i<0)return;
+        playTrack(trackOrder[(i+dir+trackOrder.length)%trackOrder.length]);
+      }
+      if('mediaSession' in navigator){
+        try{
+          navigator.mediaSession.setActionHandler('play',mediaSessionPlay);
+          navigator.mediaSession.setActionHandler('pause',mediaSessionPause);
+          navigator.mediaSession.setActionHandler('previoustrack',function(){mediaSessionStep(-1)});
+          navigator.mediaSession.setActionHandler('nexttrack',function(){mediaSessionStep(1)});
+          navigator.mediaSession.setActionHandler('seekto',function(event){if(activeTrackKey&&event.seekTime!=null){try{tracks[activeTrackKey].media.currentTime=event.seekTime}catch(error){}}});
+          navigator.mediaSession.setActionHandler('seekbackward',function(event){if(activeTrackKey){var m=tracks[activeTrackKey].media;try{m.currentTime=Math.max(0,(m.currentTime||0)-((event&&event.seekOffset)||10))}catch(error){}}});
+          navigator.mediaSession.setActionHandler('seekforward',function(event){if(activeTrackKey){var m=tracks[activeTrackKey].media,d=isFinite(m.duration)?m.duration:tracks[activeTrackKey].duration;try{m.currentTime=Math.min(d,(m.currentTime||0)+((event&&event.seekOffset)||10))}catch(error){}}});
+        }catch(error){}
+      }
+      Object.keys(tracks).forEach(function(key){
+        var media=tracks[key].media;
+        media.addEventListener('play',function(){if(activeTrackKey===key)updateMediaSession(key)});
+        media.addEventListener('pause',function(){if(activeTrackKey===key)updateMediaSession(key)});
+        media.addEventListener('timeupdate',function(){
+          if(activeTrackKey!==key||!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState)return;
+          var d=isFinite(media.duration)?media.duration:tracks[key].duration;
+          try{navigator.mediaSession.setPositionState({duration:d,playbackRate:media.playbackRate||1,position:Math.min(media.currentTime||0,d)})}catch(error){}
+        });
+      });
       function seekTo(percent){
         var media=tracks.cause.media;
         pauseAmbient();
@@ -1984,7 +2053,7 @@ footer{display:block;text-align:center}
       causeProgress.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var media=tracks.cause.media,dur=isFinite(media.duration)?media.duration:tracks.cause.duration,current=media.currentTime||0;seekTo(Math.max(0,Math.min(1,(current+(e.key==='ArrowRight'?5:-5))/dur)))}});
       film.addEventListener('play',function(){if(activeTrackKey)clearTrack(false);pauseAmbient()});film.addEventListener('pause',resumeAmbient);film.addEventListener('ended',resumeAmbient);
       document.addEventListener('visibilitychange',function(){
-        if(document.hidden){ambientAudio.pause();tapAudio.pause();if(activeTrackKey){tracks[activeTrackKey].media.pause();setTrackUI(activeTrackKey,false)}}
+        if(document.hidden){tapAudio.pause();if(!activeTrackKey)ambientAudio.pause()}
       });
       updateCause();
     })();
