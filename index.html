@@ -25,6 +25,63 @@
   <meta name="twitter:title" content="Youry — Salute My Product">
   <meta name="twitter:description" content="Music, the SHUSH collection, and Wear The Music. Crafted by the universe. Built different.">
   <meta name="twitter:image" content="https://www.salutemyproduct.com/salute-share-card.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.salutemyproduct.com/#youry",
+        "name": "Youry",
+        "alternateName": "Youry Joseph",
+        "jobTitle": "Recording artist, songwriter and producer",
+        "url": "https://www.salutemyproduct.com/",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Philadelphia, Pennsylvania"
+        },
+        "founderOf": { "@id": "https://www.salutemyproduct.com/#salute-my-product" },
+        "memberOf": { "@id": "https://www.salutemyproduct.com/#salute-my-product" },
+        "sameAs": [
+          "https://www.instagram.com/youryofficial",
+          "https://linktr.ee/youryj"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.salutemyproduct.com/#salute-my-product",
+        "name": "Salute My Product",
+        "legalName": "Salute My Product LLC",
+        "url": "https://www.salutemyproduct.com/",
+        "logo": "https://www.salutemyproduct.com/salute-share-card.jpg",
+        "description": "Salute My Product is the independent record label and brand founded by Philadelphia recording artist Youry. Home of SHUSH and Wear The Music.",
+        "founder": { "@id": "https://www.salutemyproduct.com/#youry" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Philadelphia",
+          "addressRegion": "PA",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://www.instagram.com/youryofficial",
+          "https://www.instagram.com/shushlabel",
+          "https://linktr.ee/youryj"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.salutemyproduct.com/#website",
+        "url": "https://www.salutemyproduct.com/",
+        "name": "Salute My Product",
+        "publisher": { "@id": "https://www.salutemyproduct.com/#salute-my-product" },
+        "about": [
+          { "@id": "https://www.salutemyproduct.com/#youry" },
+          { "@id": "https://www.salutemyproduct.com/#salute-my-product" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -322,6 +379,20 @@ footer{display:block;text-align:center}
 
 .hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}
 </style>
+<style>
+/* --- Play room (SHUSH Crystal Road) --- additive block --- */
+.product.play-card{grid-column:1/-1;min-height:420px}
+.play-card .product-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.play-wrap{max-width:980px;margin:0 auto}
+.play-stage{position:relative;background:#050505;border:1px solid var(--line);overflow:hidden}
+.play-stage iframe{display:block;width:100%;height:min(76vh,760px);border:0;background:#050505}
+@media(max-width:760px){.play-stage iframe{height:calc(100svh - 215px);min-height:540px}}
+.play-stage:fullscreen iframe{height:100%}
+.play-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.play-notes{margin-top:26px;display:grid;gap:10px}
+.play-notes p{margin:0}
+.play-notes a{text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
   <button class="enter" id="enter" aria-label="Enter Youry's website and start background audio">
@@ -409,7 +480,7 @@ footer{display:block;text-align:center}
           <div class="product-photo"><img src="assets/shush-cap-greenpurple.webp" alt="SHUSH wool cap in green with embossed skulls — SHUSH embroidered in purple dripping letters over a real zipper, brown leather brim trim"></div>
           <div class="product-top"><span class="product-num">04</span><span class="product-status">12 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Wool Cap</h3></div>
-          <div class="product-bottom"><strong class="price">$65</strong><span class="product-arrow">→</span></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-boxer-briefs">
           <div class="product-photo"><img src="shush-boxers-case.webp" alt="SHUSH boxer briefs 3-pack in its black keepsake case — white, gray and black pairs folded inside with the limited-edition collector card"></div>
@@ -434,6 +505,12 @@ footer{display:block;text-align:center}
           <div class="product-top"><span class="product-num">08</span><span class="product-status">Limited · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset, In Its Case</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual play-card tap-sound" href="#play">
+          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
+          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
+          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
         </a>
       </div>
     </section>
@@ -551,7 +628,7 @@ footer{display:block;text-align:center}
           <div class="product-photo"><img src="shush-kids-joggers-black.webp" alt="SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
           <div class="product-top"><span class="product-num">23</span><span class="product-status">8 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Kids Cargo Joggers</h3></div>
-          <div class="product-bottom"><strong class="price">$35</strong><span class="product-arrow">→</span></div>
+          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-hoodie">
           <div class="product-photo"><img src="shush-kids-hoodie-cream.webp" alt="SHUSH kids pullover hoodie in Cream — the laughing friend big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
@@ -565,33 +642,39 @@ footer{display:block;text-align:center}
           <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
+<a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie-2">
+          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">26</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
+        </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-pajamas">
           <div class="product-photo"><img src="shush-kids-pajamas-midnight.webp" alt="SHUSH kids pajamas in Midnight Navy — the sleepy light-gray friend hugging a crescent moon under gold stars, Magic Out of the Blue in gold"></div>
-          <div class="product-top"><span class="product-num">26</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">27</span><span class="product-status">8 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Kids Pajamas</h3></div>
           <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-bucket-hat">
           <div class="product-photo"><img src="shush-kids-bucket-cream.webp" alt="SHUSH kids bucket hat in Cream — the light-gray friend and orange stars embroidered in thread on the front, nothing glued on"></div>
-          <div class="product-top"><span class="product-num">27</span><span class="product-status">Embroidered · 8 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">28</span><span class="product-status">Embroidered · 8 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Kids Bucket Hat</h3></div>
           <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-backpack">
           <div class="product-photo"><img src="shush-kids-backpack.webp" alt="SHUSH kids mini backpack in Light Gray — the laughing light-gray friend on the front pocket over a tiny Magic Out of the Blue banner"></div>
-          <div class="product-top"><span class="product-num">28</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">29</span><span class="product-status">8 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Kids Mini Backpack</h3></div>
           <div class="product-bottom"><strong class="price">$38</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-family-set">
           <div class="product-photo"><img src="shush-kids-family-black.webp" alt="SHUSH family matching set in Black, folded in a stack — dad tee, mom tee, kids tee and the cream baby onesie, each with its friend and Magic Out of the Blue in gold"></div>
-          <div class="product-top"><span class="product-num">29</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">30</span><span class="product-status">8 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Family Matching Set</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-kids-storybook">
           <div class="product-photo"><img src="shush-kids-storybook.webp" alt="Magic Out of the Blue — the SHUSH storybook cover: all six friends together on the hill, Little Gray in front with the first gold spark"></div>
-          <div class="product-top"><span class="product-num">30</span><span class="product-status">A SHUSH Story · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">31</span><span class="product-status">A SHUSH Story · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">Magic Out Of The Blue — The Storybook</h3></div>
           <div class="product-bottom"><strong class="price">$20</strong><span class="product-arrow">→</span></div>
         </a>
@@ -607,6 +690,12 @@ footer{display:block;text-align:center}
         <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Shop Store ↗</a>
       </div>
       <div class="merch-grid">
+        <a class="product product-visual play-card tap-sound" href="#play">
+          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
+          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
+          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
+        </a>
         <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
           <div class="product-photo"><img src="shush-bst-black.webp" alt="Black fur coat back with the crying-eyes SHUSH emblem"></div>
           <div class="product-top"><span class="product-num">01</span><span class="product-status">Coming Soon</span></div>
@@ -659,7 +748,7 @@ footer{display:block;text-align:center}
           <div class="product-photo"><img src="assets/shush-cap-cream.webp" alt="Cream felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown and a real metal zipper underneath"></div>
           <div class="product-top"><span class="product-num">09</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Wool Cap</h3><p class="product-desc">The full word, embroidered. The bag DNA, on your head.</p></div>
-          <div class="product-bottom"><strong class="price">$65</strong><span class="product-arrow">→</span></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-zip-hoodies">
           <div class="product-photo"><img src="shush-zip-hoodie-black.webp" alt="SHUSH zip-up hoodie in Black — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right"></div>
@@ -867,6 +956,30 @@ footer{display:block;text-align:center}
       <div id="legalBody"></div>
     </div>
   </main>
+
+  <main id="playPage" class="page-view catalog-page" hidden>
+    <section aria-labelledby="playTitle">
+      <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to the shop</a>
+      <header class="section-head"><div><p class="eyebrow">SHUSH · The Game</p><h2 id="playTitle">SHUSH Crystal <span class="outline">Road</span></h2></div><span class="section-no">150</span></header>
+      <div class="merch-intro">
+        <p>The road is open. Free the plushies, break the crystals, forge the key — all 150 missions, right here in the house. Free to play.</p>
+      </div>
+      <div class="play-wrap">
+        <div class="play-stage" id="playStage">
+          <iframe id="playFrame" data-src="shush-crystal-road.html" title="SHUSH Crystal Road — the game" allowfullscreen allow="fullscreen" loading="lazy"></iframe>
+        </div>
+        <div class="play-actions">
+          <button class="btn shop-btn tap-sound" id="playFullscreen" type="button">Play Full Screen</button>
+          <a class="btn shop-btn tap-sound" href="shush-crystal-road.html" target="_blank" rel="noopener">Open the Game ↗</a>
+        </div>
+        <div class="play-notes">
+          <p><strong>The prize.</strong> Reach 1,000,000 points and a real SHUSH duffle is yours — <a href="#product-shush-duffle">meet the duffle</a>.</p>
+          <p>The full app is in review now — soon the road gets its own home on your phone.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <main id="productPage" class="page-view product-detail-page" hidden>
     <section aria-labelledby="detailTitle">
       <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to full merch catalog</a>
@@ -1148,62 +1261,62 @@ footer{display:block;text-align:center}
           story:['The pattern is ours from the ground up: hundreds of tiny SHUSH words and zipper pulls woven across the canvas — a monogram built from our own name, not borrowed from anybody.','One oversized SHUSH signature sits embroidered on the front pocket — raised thread, not ink — over structured canvas with leather trim and metal zippers that hold their shape and their shine.','Every colorway is the same build. Only the canvas and the thread change — because the standard does not change.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single bag ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-cream':{
-          title:'SHUSH Wool Cap — Cream',price:'$65',kicker:'SHUSH Wool Cap · Cream · Black Thread',video:'assets/spin-shush-cap-cream.mp4',image:'assets/shush-cap-cream.webp',alt:'Cream felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Cream',price:'$85',kicker:'SHUSH Wool Cap · Cream · Black Thread',video:'assets/spin-shush-cap-cream.mp4',image:'assets/shush-cap-cream.webp',alt:'Cream felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-blackred':{
-          title:'SHUSH Wool Cap — Black / Red',price:'$65',kicker:'SHUSH Wool Cap · Black / Red · Red Thread',video:'assets/spin-shush-cap-blackred.mp4',image:'assets/shush-cap-blackred.webp',alt:'Black / Red felted wool SHUSH cap with the full word SHUSH embroidered in red across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Black / Red',price:'$85',kicker:'SHUSH Wool Cap · Black / Red · Red Thread',video:'assets/spin-shush-cap-blackred.mp4',image:'assets/shush-cap-blackred.webp',alt:'Black / Red felted wool SHUSH cap with the full word SHUSH embroidered in red across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-burgundy':{
-          title:'SHUSH Wool Cap — Burgundy',price:'$65',kicker:'SHUSH Wool Cap · Burgundy · Cream Thread',video:'assets/spin-shush-cap-burgundy.mp4',image:'assets/shush-cap-burgundy.webp',alt:'Burgundy felted wool SHUSH cap with the full word SHUSH embroidered in cream across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Burgundy',price:'$85',kicker:'SHUSH Wool Cap · Burgundy · Cream Thread',video:'assets/spin-shush-cap-burgundy.mp4',image:'assets/shush-cap-burgundy.webp',alt:'Burgundy felted wool SHUSH cap with the full word SHUSH embroidered in cream across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-navy':{
-          title:'SHUSH Wool Cap — Navy',price:'$65',kicker:'SHUSH Wool Cap · Navy · Silver Thread',video:'assets/spin-shush-cap-navy.mp4',image:'assets/shush-cap-navy.webp',alt:'Navy felted wool SHUSH cap with the full word SHUSH embroidered in silver across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Navy',price:'$85',kicker:'SHUSH Wool Cap · Navy · Silver Thread',video:'assets/spin-shush-cap-navy.mp4',image:'assets/shush-cap-navy.webp',alt:'Navy felted wool SHUSH cap with the full word SHUSH embroidered in silver across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-camel':{
-          title:'SHUSH Wool Cap — Camel',price:'$65',kicker:'SHUSH Wool Cap · Camel · Black Thread',video:'assets/spin-shush-cap-camel.mp4',image:'assets/shush-cap-camel.webp',alt:'Camel felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Camel',price:'$85',kicker:'SHUSH Wool Cap · Camel · Black Thread',video:'assets/spin-shush-cap-camel.mp4',image:'assets/shush-cap-camel.webp',alt:'Camel felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-charcoal':{
-          title:'SHUSH Wool Cap — Charcoal / Orange',price:'$65',kicker:'SHUSH Wool Cap · Charcoal / Orange · Orange Thread',video:'assets/spin-shush-cap-charcoal.mp4',image:'assets/shush-cap-charcoal.webp',alt:'Charcoal / Orange felted wool SHUSH cap with the full word SHUSH embroidered in orange across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Charcoal / Orange',price:'$85',kicker:'SHUSH Wool Cap · Charcoal / Orange · Orange Thread',video:'assets/spin-shush-cap-charcoal.mp4',image:'assets/shush-cap-charcoal.webp',alt:'Charcoal / Orange felted wool SHUSH cap with the full word SHUSH embroidered in orange across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-purplegold':{
-          title:'SHUSH Wool Cap — Purple / Gold',price:'$65',kicker:'SHUSH Wool Cap · Purple / Gold · Gold Thread',video:'assets/spin-shush-cap-purplegold.mp4',image:'assets/shush-cap-purplegold.webp',alt:'Purple / Gold felted wool SHUSH cap with the full word SHUSH embroidered in gold across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Purple / Gold',price:'$85',kicker:'SHUSH Wool Cap · Purple / Gold · Gold Thread',video:'assets/spin-shush-cap-purplegold.mp4',image:'assets/shush-cap-purplegold.webp',alt:'Purple / Gold felted wool SHUSH cap with the full word SHUSH embroidered in gold across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-greenpurple':{
-          title:'SHUSH Wool Cap — Green / Purple',price:'$65',kicker:'SHUSH Wool Cap · Green / Purple · Purple Thread',video:'assets/spin-shush-cap-greenpurple.mp4',image:'assets/shush-cap-greenpurple.webp',alt:'Green / Purple felted wool SHUSH cap with the full word SHUSH embroidered in purple across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Green / Purple',price:'$85',kicker:'SHUSH Wool Cap · Green / Purple · Purple Thread',video:'assets/spin-shush-cap-greenpurple.mp4',image:'assets/shush-cap-greenpurple.webp',alt:'Green / Purple felted wool SHUSH cap with the full word SHUSH embroidered in purple across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-purplegreen':{
-          title:'SHUSH Wool Cap — Purple / Green',price:'$65',kicker:'SHUSH Wool Cap · Purple / Green · Green Thread',video:'assets/spin-shush-cap-purplegreen.mp4',image:'assets/shush-cap-purplegreen.webp',alt:'Purple / Green felted wool SHUSH cap with the full word SHUSH embroidered in bright green across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Purple / Green',price:'$85',kicker:'SHUSH Wool Cap · Purple / Green · Green Thread',video:'assets/spin-shush-cap-purplegreen.mp4',image:'assets/shush-cap-purplegreen.webp',alt:'Purple / Green felted wool SHUSH cap with the full word SHUSH embroidered in bright green across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-purpleorange':{
-          title:'SHUSH Wool Cap — Purple / Orange',price:'$65',kicker:'SHUSH Wool Cap · Purple / Orange · Orange Thread',video:'assets/spin-shush-cap-purpleorange.mp4',image:'assets/shush-cap-purpleorange.webp',alt:'Purple / Orange felted wool SHUSH cap with the full word SHUSH embroidered in orange across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Purple / Orange',price:'$85',kicker:'SHUSH Wool Cap · Purple / Orange · Orange Thread',video:'assets/spin-shush-cap-purpleorange.mp4',image:'assets/shush-cap-purpleorange.webp',alt:'Purple / Orange felted wool SHUSH cap with the full word SHUSH embroidered in orange across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-mixblackred':{
-          title:'SHUSH Wool Cap — Mix Black / Red',price:'$65',kicker:'SHUSH Wool Cap · Mix Black / Red · Red Thread · Red Brim',video:'assets/spin-shush-cap-mixblackred.mp4',image:'assets/shush-cap-mixblackred.webp',alt:'Mix Black / Red felted wool SHUSH cap with the full word SHUSH embroidered in red across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Mix Black / Red',price:'$85',kicker:'SHUSH Wool Cap · Mix Black / Red · Red Thread · Red Brim',video:'assets/spin-shush-cap-mixblackred.mp4',image:'assets/shush-cap-mixblackred.webp',alt:'Mix Black / Red felted wool SHUSH cap with the full word SHUSH embroidered in red across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
         'shush-cap-mixburgundycream':{
-          title:'SHUSH Wool Cap — Mix Burgundy / Cream',price:'$65',kicker:'SHUSH Wool Cap · Mix Burgundy / Cream · Cream Thread · Cream Brim',video:'assets/spin-shush-cap-mixburgundycream.mp4',image:'assets/shush-cap-mixburgundycream.webp',alt:'Mix Burgundy / Cream felted wool SHUSH cap with the full word SHUSH embroidered in cream across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Wool Cap — Mix Burgundy / Cream',price:'$85',kicker:'SHUSH Wool Cap · Mix Burgundy / Cream · Cream Thread · Cream Brim',video:'assets/spin-shush-cap-mixburgundycream.mp4',image:'assets/shush-cap-mixburgundycream.webp',alt:'Mix Burgundy / Cream felted wool SHUSH cap with the full word SHUSH embroidered in cream across the crown, a real metal zipper underneath the word, tone-on-tone skull pattern in the wool and leather trim',caption:'Felted wool · Embroidered full word · Real zipper · Leather trim',lede:'Full word up top. Nothing hidden.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The full word','Felt you can feel','Same DNA as the bags','The guarantee'],
           story:['The whole word sits on the crown in raised embroidery — SHUSH in one line, up top where it reads from across the street. Nothing split, nothing blended into a brim where it cannot be read.','Under the word runs a real metal zipper — teeth, pull and all — across felted wool pressed with the tone-on-tone skull pattern. If you cannot feel it, it does not ship: every mark on this cap is stitched, raised, or real hardware.','The caps carry the same wool, the same colors and the same thread as the SHUSH duffles — so the set matches head to hand, one collection, one standard.','The guarantee is simple: what you see on this page is what arrives. We hold the physical sample against these photos before a single cap ships — and if yours ever arrives looking different from what you bought, we replace it or refund it. On us.']
         },
@@ -1520,7 +1633,7 @@ footer{display:block;text-align:center}
           story:['Two friends front and center, and the words they live by in gold beneath them: Magic Out of the Blue. It is the first thing you read — on purpose.','The brand stays at label size, stitched small at the hem. The chest belongs to the characters and the line, never to a logo shouting over them.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
         },
         'shush-kids-joggers':{
-          title:'SHUSH Kids Cargo Joggers',price:'$35',kicker:'SHUSH · Kids',image:'shush-kids-joggers-black.webp',alt:'SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Cargo pockets · Big friend print · Tiny hem label · 8 colors',lede:'Built for the playground, finished like a grail.',badge:'Coming Soon',comingSoon:true,art:'',
+          title:'SHUSH Kids Cargo Joggers',price:'$45',kicker:'SHUSH · Kids',image:'shush-kids-joggers-black.webp',alt:'SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'Cargo pockets · Big friend print · Tiny hem label · 8 colors',lede:'Built for the playground, finished like a grail.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The idea','The details','Made for the drop','The unboxing'],
           story:['Real cargo pockets, soft jogger comfort, and the laughing friend riding on the leg — made to be lived in, not just looked at.','Magic Out of the Blue sits under the print, and SHUSH stays down at the hem where a label belongs.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
         },
@@ -1531,6 +1644,11 @@ footer{display:block;text-align:center}
         },
         'shush-kids-zip-hoodie':{
           title:'SHUSH Kids Zip Hoodie',price:'$45',kicker:'SHUSH · Kids',image:'shush-kids-ziphoodie-black.webp',alt:'SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'The zipper completes the word · Tiny hem label · 8 colors',lede:'Zip it up, the word reads whole.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The details','Made for the drop','The unboxing'],
+          story:['The kids’ take on the signature piece: the zipper sits at the center of the word, and the word only reads whole when it is zipped shut.','Worn open, the letters split with the panels — the design moves with the kid wearing it.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
+        },
+        'shush-kids-zip-hoodie-2':{
+          title:'SHUSH Kids Zip Hoodie',price:'$32',kicker:'SHUSH · Kids',image:'shush-kids-ziphoodie-black.webp',alt:'SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem',image3:'shush-kids-package-open.webp',alt3:'The midnight-blue SHUSH kids keepsake box, open — gold star-sky lid, gold tissue, a folded piece and the collector card',caption:'The zipper completes the word · Tiny hem label · 8 colors',lede:'Zip it up, the word reads whole.',badge:'Coming Soon',comingSoon:true,art:'',
           headings:['The idea','The details','Made for the drop','The unboxing'],
           story:['The kids’ take on the signature piece: the zipper sits at the center of the word, and the word only reads whole when it is zipped shut.','Worn open, the letters split with the panels — the design moves with the kid wearing it.','The kids’ line opens with the drop, in all eight colors. The price lands when the drop opens — and the list hears it first.','Every kids’ piece arrives in the midnight-blue keepsake box — gold tissue, a star-sky lid, and a collector card tucked inside.']
         },
@@ -1808,15 +1926,31 @@ footer{display:block;text-align:center}
         document.title=page.title+' — Salute My Product';
         return true;
       }
+      function initPlayRoom(){
+        var frame=document.getElementById('playFrame');
+        if(frame&&frame.getAttribute('data-src')&&!frame.getAttribute('data-loaded')){
+          frame.setAttribute('data-loaded','1');
+          frame.src=frame.getAttribute('data-src');
+        }
+        var btn=document.getElementById('playFullscreen');
+        if(btn&&!btn.getAttribute('data-wired')){
+          btn.setAttribute('data-wired','1');
+          btn.addEventListener('click',function(){
+            var stage=document.getElementById('playStage');
+            if(stage&&stage.requestFullscreen)stage.requestFullscreen();
+          });
+        }
+      }
       function showPageForHash(){
-        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop',showKids=hash==='#kids',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
-        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal;
+        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop',showKids=hash==='#kids',showPlay=hash==='#play',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
+        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal||showPlay;
         catalogPage.hidden=!showCatalog;
         legalPage.hidden=!showLegal;
-        shopPage.hidden=!showShop;kidsPage.hidden=!showKids;
+        shopPage.hidden=!showShop;kidsPage.hidden=!showKids;playPage.hidden=!showPlay;
         productPage.hidden=!showProduct;
-        if(showCatalog||showShop||showKids||showProduct||showLegal){
+        if(showCatalog||showShop||showKids||showProduct||showLegal||showPlay){
           window.scrollTo(0,0);
+          if(showPlay){document.title='Play — SHUSH Crystal Road | Salute My Product';initPlayRoom();}
         }else{
           document.title='Youry — Salute My Product';
           if(hash){
