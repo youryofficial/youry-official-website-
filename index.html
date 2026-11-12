@@ -110,10 +110,9 @@
     nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px max(20px,4vw);color:#fff;mix-blend-mode:difference}
     .logo{text-decoration:none;font-family:"Archivo",sans-serif;font-weight:900;font-size:14px;letter-spacing:.35em}
     .nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}
-    .nav-links a{text-decoration:none;text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.22em;opacity:.76}
+    .nav-links a{text-decoration:none;text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.22em;opacity:.76;padding:9px 18px;border:1px solid transparent;transition:background .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
     .nav-links a:hover{opacity:1}
-    .nav-links a.nav-shop{opacity:1;background:#fff;color:#000;border:1px solid #fff;padding:9px 18px;font-weight:800}
-    .nav-links a.nav-shop:hover{background:transparent;color:#fff}
+    .nav-links a.nav-active{opacity:1;background:#fff;color:#000;border-color:#fff;font-weight:800}
     .sound-toggle{position:fixed;right:18px;bottom:18px;z-index:45;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);background:#050505;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.26)}
     .sound-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
     .sound-toggle[data-muted="true"] .wave{display:none}
@@ -336,7 +335,7 @@ footer{display:flex;justify-content:space-between;gap:22px;padding:32px max(20px
     .cause-shop .price{font-size:18px}
     @media(max-width:760px){.cause-shop-grid{grid-template-columns:1fr}}
     @media(max-width:760px){
-      nav{padding:17px 18px}.logo{font-size:12px}.nav-links{gap:14px}.nav-links a{font-size:9px;letter-spacing:.13em}
+      nav{padding:17px 18px}.logo{font-size:12px}.nav-links{gap:14px}.nav-links a{font-size:9px;letter-spacing:.13em;padding:7px 10px}
       .hero-copy{padding-inline:14px}.tagline{max-width:330px}.scroll-mark{display:none}
       .section-head{grid-template-columns:1fr}.section-no{display:none}
       .cause-layout{grid-template-columns:1fr}.promise{max-width:500px}
@@ -393,6 +392,52 @@ footer{display:block;text-align:center}
 .play-notes p{margin:0}
 .play-notes a{text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="citydoor-style">
+.citydoor{position:relative;padding:104px 0 10px}
+.citydoor .section-head{padding:0 20px}
+.citydoor-stage{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#000;border-top:1px solid rgba(201,164,92,.28);border-bottom:1px solid rgba(201,164,92,.28)}
+.citydoor-stage img.citydoor-board{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.citydoor-world{position:absolute;inset:0;animation:citydrift 40s ease-in-out infinite alternate}
+@keyframes citydrift{from{transform:scale(1)}to{transform:scale(1.03)}}
+.citydoor-traffic{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.citydoor-world{animation:none}.citydoor-traffic{display:none}}
+.citydoor-pin{position:absolute;transform:translate(-50%,-50%);background:none;border:none;cursor:pointer;width:44px;height:44px;padding:0;z-index:3;display:flex;align-items:center;justify-content:center}
+.citydoor-pin .citydoor-dot{display:block;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9b0,#c9a45c 65%);box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 14px 3px rgba(201,164,92,.55);position:relative;flex:none}
+.citydoor-pin .citydoor-dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(201,164,92,.55);animation:citypulse 2.6s ease-out infinite}
+@keyframes citypulse{0%{transform:scale(.55);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.citydoor-pin .citydoor-lbl{position:absolute;top:calc(50% + 16px);left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.18em;color:#ece7db;white-space:nowrap;background:rgba(5,5,9,.62);padding:3px 7px;border:1px solid rgba(201,164,92,.28);border-radius:2px}
+.citydoor-pin.mini .citydoor-dot{width:10px;height:10px}
+.citydoor-pin.mini .citydoor-lbl{font-size:8.5px;top:calc(50% + 13px)}
+.citydoor-pin.squash .citydoor-dot{animation:citysquash .28s ease}
+@keyframes citysquash{0%{transform:scale(1)}40%{transform:scale(.65,1.25)}100%{transform:scale(1)}}
+.citydoor-puff{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(235,232,225,.85),rgba(235,232,225,0) 70%);animation:citypuff .85s ease-out forwards;z-index:4}
+@keyframes citypuff{from{transform:translate(-50%,-50%) scale(.4);opacity:.9}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(2.6);opacity:0}}
+.citydoor-hint{padding:10px 20px 0;color:#9a958a;font-style:italic;font-size:13px}
+.citydoor-card{display:none;margin:16px 20px 8px;background:#12121a;border:1px solid rgba(201,164,92,.28);border-radius:10px;padding:16px;color:#ece7db;position:relative}
+.citydoor-card.open{display:block}
+.citydoor-card .citydoor-row{display:flex;gap:14px}
+.citydoor-card img.citydoor-building{width:104px;height:138px;object-fit:cover;border:1px solid rgba(201,164,92,.28);border-radius:4px;flex:none}
+.citydoor-card .citydoor-txt{flex:1;min-width:0}
+.citydoor-card h3{font-size:19px;font-weight:normal;letter-spacing:.06em;color:#ece7db;margin:0}
+.citydoor-card .citydoor-company{color:#c9a45c;letter-spacing:.22em;font-size:10px;margin:4px 0 8px}
+.citydoor-card p{font-size:13.5px;line-height:1.5;color:#cfc9bb;margin:0}
+.citydoor-greeter{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,164,92,.16)}
+.citydoor-greeter img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,164,92,.55);flex:none}
+.citydoor-greeter .citydoor-gname{font-size:13px;color:#ece7db}
+.citydoor-greeter .citydoor-gsub{font-size:11.5px;color:#9a958a;font-style:italic}
+.citydoor-enter{display:block;width:100%;margin-top:14px;padding:12px;background:none;border:1px solid #c9a45c;color:#c9a45c;letter-spacing:.3em;font-size:11px;font-family:inherit;cursor:pointer;border-radius:3px;text-align:center}
+.citydoor-enter small{display:block;letter-spacing:.05em;color:#9a958a;font-size:10px;margin-top:4px}
+.citydoor-enter[disabled]{border-color:rgba(201,164,92,.4);color:rgba(201,164,92,.75);cursor:default}
+.citydoor-close{position:absolute;top:6px;right:10px;background:none;border:none;color:#9a958a;font-size:20px;cursor:pointer;line-height:1;padding:6px}
+@media(min-width:760px){.citydoor-card{margin:18px auto 8px;max-width:680px}.citydoor-hint{text-align:center}}
+.cityshow{position:absolute;inset:0;overflow:hidden;perspective:1100px;z-index:0}
+.cityshow-slide{position:absolute;left:50%;top:41%;width:min(58vw,300px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid rgba(201,164,92,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);text-decoration:none;color:#fff;background:#0c0c12;transition:transform .8s cubic-bezier(.22,.9,.28,1),opacity .8s ease}
+.cityshow-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cityshow-cap{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));text-align:left}
+.cityshow-kick{display:block;font-size:9.5px;letter-spacing:.3em;color:#e8c97a;text-transform:uppercase}
+.cityshow-cap strong{display:block;font-size:23px;font-weight:600;letter-spacing:.02em;margin:4px 0 3px;color:#fff}
+.cityshow-cap em{display:block;font-style:italic;font-size:13px;color:rgba(255,255,255,.85)}
+</style>
 </head>
 <body>
   <button class="enter" id="enter" aria-label="Enter Youry's website and start background audio">
@@ -407,7 +452,7 @@ footer{display:block;text-align:center}
   <nav aria-label="Primary navigation">
     <a class="logo tap-sound" href="#top">YOURY</a>
     <div class="nav-links">
-      <a class="tap-sound" href="#catalog">Music</a>
+      <a class="tap-sound" href="#label">Music</a>
       <a class="nav-shop tap-sound" href="#shop">Shop</a>
       <a class="tap-sound" href="#kids">Kids</a>
       <a class="tap-sound" href="#cause">About</a>
@@ -419,27 +464,108 @@ footer{display:block;text-align:center}
   </button>
 
   <main id="homePage" class="page-view">
+    <section class="citydoor" id="city" aria-label="The City — every building is a business">
+      <header class="section-head"><div><p class="eyebrow">Salute My Product · One city</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
+      <div class="citydoor-stage" id="cityStage">
+        <div class="citydoor-world" id="cityWorld">
+        <img class="citydoor-board" src="assets/city-board.webp" alt="The Salute My Product city at dusk — six landmark buildings, one city" fetchpriority="high">
+        <svg class="citydoor-traffic" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffd98a" stop-opacity="0.30"/>
+              <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+            </linearGradient>
+            <path id="rAup" d="M 742 1292 C 905 1186, 1062 1108, 1240 1002 C 1330 948, 1372 852, 1388 742" fill="none"/>
+            <path id="rAdn" d="M 1408 748 C 1392 856, 1350 950, 1258 1006 C 1080 1112, 924 1190, 762 1292" fill="none"/>
+            <path id="rBup" d="M 205 1132 C 285 1062, 345 1008, 385 958" fill="none"/>
+            <path id="rBdn" d="M 400 966 C 360 1014, 300 1068, 220 1138" fill="none"/>
+            <path id="rCup" d="M 1352 832 C 1305 745, 1258 660, 1195 560" fill="none"/>
+            <path id="rCdn" d="M 1214 566 C 1276 664, 1322 748, 1370 836" fill="none"/>
+          </defs>
+          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-10s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="23s" begin="-17s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="21s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
+          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="21s" begin="-15s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
+          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="13s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rBup" xlink:href="#rBup"/></animateMotion></g>
+          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="14s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#rBdn" xlink:href="#rBdn"/></animateMotion></g>
+          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="17s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
+          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="18s" begin="-12s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
+        </svg>
+        </div>
+      </div>
+      <p class="citydoor-hint">Every building is a business. Tap one to step up to its door.</p>
+      <div class="citydoor-card" id="cityCard" aria-live="polite">
+        <button class="citydoor-close" id="cityClose" aria-label="Close">×</button>
+        <div class="citydoor-row">
+          <img class="citydoor-building" id="cityImg" src="" alt="">
+          <div class="citydoor-txt">
+            <h3 id="cityName"></h3>
+            <div class="citydoor-company" id="cityCompany"></div>
+            <p id="cityLine"></p>
+          </div>
+        </div>
+        <div class="citydoor-greeter" id="cityGreeter"></div>
+        <button class="citydoor-enter" id="cityEnter">ENTER</button>
+      </div>
+    </section>
+
     <section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/mascot-hero-poster.jpg" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
+      <div class="cityshow" id="cityShow" aria-label="The commercial — everything Salute My Product is about">
+        <a class="cityshow-slide tap-sound" href="#cause"><img src="assets/mascot-hero-poster.jpg" alt="Youry in the studio"><span class="cityshow-cap"><span class="cityshow-kick">Salute My Product · Philadelphia</span><strong>YOURY</strong><em>For anyone who&rsquo;s ever felt alone.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-b-shush.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>The Record Label</strong><em>Every song lives here.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#shop"><img src="assets/city-b-castle.webp" alt="The Castle Quarter — the Shop"><span class="cityshow-cap"><span class="cityshow-kick">One door · Two houses</span><strong>The Shop</strong><em>SHUSH + &rsquo;Cause I Care, under one golden roof.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-b-crystal.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#city"><img src="assets/city-jeep.webp" alt="The orange security jeep"><span class="cityshow-cap"><span class="cityshow-kick">On post</span><strong>Security</strong><em>The tower stands guard. The jeep never leaves.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#city"><img src="assets/city-g-artist.webp" alt="The Artist — KareLess INK"><span class="cityshow-cap"><span class="cityshow-kick">First tenant</span><strong>KareLess INK</strong><em>The city&rsquo;s ink, downtown.</em></span></a>
+      </div>
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="origin">Salute My Product · Philadelphia</p>
         <h1>YO<span class="outline">URY</span></h1>
         <p class="tagline">For anyone who's ever felt alone</p>
         <div class="hero-actions">
-          <a class="btn primary tap-sound" href="#merch">Shop Merch</a>
+          <a class="btn primary tap-sound" href="#shop">Shop Merch</a>
           <a class="btn secondary tap-sound" href="#cause">Listen</a>
         </div>
       </div>
       <span class="scroll-mark">Scroll</span>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span></div></div>
+    
 
     
 
-    <section id="featured">
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <section class="contact" id="booking">
+      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
+      <div class="contact-list">
+        <a class="contact-row tap-sound" href="mailto:salutemyproduct@gmail.com"><span>Email</span><strong class="contact-value">salutemyproduct@gmail.com</strong><span class="arrow">↗</span></a>
+        <a class="contact-row tap-sound" href="https://www.instagram.com/youryofficial/" target="_blank" rel="noopener"><span>Instagram</span><strong class="contact-value">@youryofficial</strong><span class="arrow">↗</span></a>
+        <a class="contact-row tap-sound" href="https://salutemyproduct.com" target="_blank" rel="noopener"><span>Website</span><strong class="contact-value">salutemyproduct.com</strong><span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <main id="labelPage" class="page-view catalog-page" hidden>
+    <section aria-labelledby="labelTitle">
+      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
+      <header class="section-head"><div><p class="eyebrow">Salute My Product — The Record Label</p><h2 id="labelTitle">The Record <span class="outline">Label</span></h2></div><span class="section-no">01</span></header>
+      <p class="merch-intro">Every song, every story, every film — the music lives in this tower, and nowhere else on the site.</p>
+    </section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span></div></div>
+<section id="featured">
       <header class="section-head"><div><p class="eyebrow">Featured music</p><h2>On Re<span class="outline">peat</span></h2></div><span class="section-no">01</span></header>
       <div class="catalog">
         <article class="release featured"><span class="release-num">02 · New release</span><div><h3 class="release-name">If I Fall</h3><p class="release-meta">Friday, Oct 16, 2026</p></div><button class="release-action track-button" data-track="ifall" aria-label="Play If I Fall"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
@@ -450,72 +576,7 @@ footer{display:block;text-align:center}
       </div>
       <div class="catalog-link-row"><a class="btn catalog-link tap-sound" href="#catalog">Browse Full Music Catalog →</a></div>
     </section>
-
-    <section id="merch">
-      <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2>Wear The <span class="outline">Music</span></h2></div><span class="section-no">02</span></header>
-      <div class="merch-intro">
-        <p>Pieces built from the records. Tap a piece to read its story.</p>
-        <a class="btn shop-btn tap-sound" href="#shop">Shop All Merch →</a>
-      </div>
-      <div class="merch-grid">
-        <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
-          <div class="product-photo"><img src="shush-bst-navy.webp" alt="Blood, Sweat and Tears fur coat in Navy — the back carries the circular emblem in cream thread: SHUSH in dripping letters over crying eyes, SHUSH again, and a zipper mouth"></div>
-          <div class="product-top"><span class="product-num">01</span><span class="product-status">4 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">Blood, Sweat and Tears — Fur Coat</h3></div>
-          <div class="product-bottom"><strong class="price">$350</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-duffle">
-          <div class="product-photo"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH duffle bag in black felted wool with tone-on-tone skulls — the name SHUSH embroidered in red dripping letters across a real zipper, brass SHUSH padlock at the handles"></div>
-          <div class="product-top"><span class="product-num">02</span><span class="product-status">12 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3></div>
-          <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-backpack">
-          <div class="product-photo"><img src="assets/shush-backpack-navy.webp" alt="SHUSH monogram backpack in Navy — all-over zipper-pull monogram print, big SHUSH embroidered in silver on the front pocket"></div>
-          <div class="product-top"><span class="product-num">03</span><span class="product-status">5 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Monogram Backpack</h3></div>
-          <div class="product-bottom"><strong class="price">$175</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-cap">
-          <div class="product-photo"><img src="assets/shush-cap-greenpurple.webp" alt="SHUSH wool cap in green with embossed skulls — SHUSH embroidered in purple dripping letters over a real zipper, brown leather brim trim"></div>
-          <div class="product-top"><span class="product-num">04</span><span class="product-status">12 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Wool Cap</h3></div>
-          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-boxer-briefs">
-          <div class="product-photo"><img src="shush-boxers-case.webp" alt="SHUSH boxer briefs 3-pack in its black keepsake case — white, gray and black pairs folded inside with the limited-edition collector card"></div>
-          <div class="product-top"><span class="product-num">05</span><span class="product-status">3-Pack · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Boxer Briefs — 3-Pack</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket">
-          <div class="product-photo"><img src="fur-bucket-cream-gems.webp" alt="Cream faux-fur SHUSH bucket hat — the face embroidered in black: SHUSH over crying eyes over SHUSH over a zipper, with a crystal gem dangle"></div>
-          <div class="product-top"><span class="product-num">06</span><span class="product-status">4 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts">
-          <div class="product-photo"><img src="shush-shorts-acid.webp" alt="SHUSH gem shorts in black acid-wash denim — SHUSH embroidered in orange at the pocket, gold chain with crystal gems at the belt loop, frayed hem"></div>
-          <div class="product-top"><span class="product-num">07</span><span class="product-status">4 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts</h3></div>
-          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-sunset">
-          <div class="product-photo"><img src="shush-case-shorts-blush.webp" alt="SHUSH gem shorts in Sunset Ombré folded inside the pink keepsake case — pink gem chain laid on top, the limited-edition collector card beside them"></div>
-          <div class="product-top"><span class="product-num">08</span><span class="product-status">Limited · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset, In Its Case</h3></div>
-          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual play-card tap-sound" href="#play">
-          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
-          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
-          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section id="cause">
+<section id="cause">
       <header class="section-head"><div><p class="eyebrow">The promise song</p><h2>Cause I <span class="outline">Care</span></h2></div><span class="section-no">03</span></header>
       <div class="cause-layout">
         <p class="promise">A promise to be there through it all.</p>
@@ -543,40 +604,10 @@ footer{display:block;text-align:center}
         </div>
       </div>
     </section>
-
-    
-
-    <section id="drop">
-      <header class="section-head"><div><p class="eyebrow">SHUSH · The first drop</p><h2>The <span class="outline">Drop</span></h2></div><span class="section-no">04</span></header>
-      <div class="merch-intro">
-        <p>Limited pieces, made in small batches — each one arrives in the zippered keepsake case with a numbered collector card. The drop opens to the list first.</p>
-        <a class="btn shop-btn tap-sound" href="#subscribe">Join the Drop List →</a>
-      </div>
-      <div class="pack-strip">
-        <div class="pack-head"><h3>The Unboxing</h3><p>Every piece in the drop arrives in the zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.</p></div>
-        <div class="pack-grid">
-          <figure><img src="shush-case-closed.webp" alt="The matte black zippered SHUSH keepsake case, closed, with the orange dripping logo and crying eyes on the lid"><figcaption>The keepsake case</figcaption></figure>
-          <figure><img src="shush-case-hat.webp" alt="Black faux-fur SHUSH bucket hat with an amber gem drop inside its black keepsake box with cracking-print lining and a numbered collector card"><figcaption>The hat, boxed — card 042/100</figcaption></figure>
-          <figure><img src="shush-boxers-case.webp" alt="Three pairs of SHUSH fitted boxer briefs in white, charcoal and black stacked inside the matte black zippered keepsake case with a numbered collector card"><figcaption>Boxers, stacked in the case</figcaption></figure>
-          <figure><img src="shush-case-tee.webp" alt="A folded black-and-white cracking-print SHUSH tee inside the open zippered keepsake case with cracking-print lining and a limited-edition card"><figcaption>The tee, folded in the case</figcaption></figure>
-          <figure><img src="shush-case-shorts-blush.webp" alt="Pink tie-dye SHUSH shorts with a pink gem necklace folded inside the blush zippered keepsake case with gold zipper, cracking-print lining and a pink collector card"><figcaption>For her — the blush case</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="videos">
+<section id="videos">
       <header class="section-head"><div><p class="eyebrow">Featured film</p><h2>Love Don't <span class="outline">Fade</span></h2></div><span class="section-no">05</span></header>
       <div class="video-wrap"><video id="film" controls playsinline preload="metadata" poster="assets/love-dont-fade-poster.jpg"><source src="assets/love-dont-fade.mp4" type="video/mp4">Your browser does not support this video.</video></div>
       <div class="film-caption"><h3>Love Don't Fade</h3><p>A full-length visual from Youry — framed by motion, open sky and the resolve to keep love alive.</p></div>
-    </section>
-
-    <section class="contact" id="booking">
-      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
-      <div class="contact-list">
-        <a class="contact-row tap-sound" href="mailto:salutemyproduct@gmail.com"><span>Email</span><strong class="contact-value">salutemyproduct@gmail.com</strong><span class="arrow">↗</span></a>
-        <a class="contact-row tap-sound" href="https://www.instagram.com/youryofficial/" target="_blank" rel="noopener"><span>Instagram</span><strong class="contact-value">@youryofficial</strong><span class="arrow">↗</span></a>
-        <a class="contact-row tap-sound" href="https://salutemyproduct.com" target="_blank" rel="noopener"><span>Website</span><strong class="contact-value">salutemyproduct.com</strong><span class="arrow">↗</span></a>
-      </div>
     </section>
   </main>
 
@@ -608,7 +639,7 @@ footer{display:block;text-align:center}
     <section aria-labelledby="kidsTitle">
       <header class="section-head"><div><p class="eyebrow">SHUSH · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
       <div class="merch-intro">
-        <p>The kids' line — the friends big and the magic up front. SHUSH lives where it belongs on kids' clothes — on the inside tag. Every piece in eight colors. Tap a piece to read its story.</p>
+        <p>The kids' line — the friends big and the magic up front. Every piece in eight colors. Tap a piece to read its story.</p>
         <a class="btn shop-btn tap-sound" href="#subscribe">Join The List →</a>
       </div>
       <div class="merch-grid">
@@ -683,12 +714,75 @@ footer{display:block;text-align:center}
   </main>
   <main id="shopPage" class="page-view catalog-page" hidden>
     <section aria-labelledby="shopTitle">
-      <a class="catalog-back tap-sound" href="#merch"><span>←</span> Back to featured merch</a>
+      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="merch-intro">
         <p>Explore the Salute My Product collection — every piece in the collection — the full SHUSH line, the song tees and Wear The Music™ — every color shown, in order. Trademark pending.</p>
         <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Shop Store ↗</a>
       </div>
+      <section id="merch">
+      <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2>Wear The <span class="outline">Music</span></h2></div><span class="section-no">02</span></header>
+      <div class="merch-intro">
+        <p>Pieces built from the records. Tap a piece to read its story.</p>
+        <a class="btn shop-btn tap-sound" href="#shop">Shop All Merch →</a>
+      </div>
+      <div class="merch-grid">
+        <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
+          <div class="product-photo"><img src="shush-bst-navy.webp" alt="Blood, Sweat and Tears fur coat in Navy — the back carries the circular emblem in cream thread: SHUSH in dripping letters over crying eyes, SHUSH again, and a zipper mouth"></div>
+          <div class="product-top"><span class="product-num">01</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">Blood, Sweat and Tears — Fur Coat</h3></div>
+          <div class="product-bottom"><strong class="price">$350</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-duffle">
+          <div class="product-photo"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH duffle bag in black felted wool with tone-on-tone skulls — the name SHUSH embroidered in red dripping letters across a real zipper, brass SHUSH padlock at the handles"></div>
+          <div class="product-top"><span class="product-num">02</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3></div>
+          <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-backpack">
+          <div class="product-photo"><img src="assets/shush-backpack-navy.webp" alt="SHUSH monogram backpack in Navy — all-over zipper-pull monogram print, big SHUSH embroidered in silver on the front pocket"></div>
+          <div class="product-top"><span class="product-num">03</span><span class="product-status">5 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Monogram Backpack</h3></div>
+          <div class="product-bottom"><strong class="price">$175</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-cap">
+          <div class="product-photo"><img src="assets/shush-cap-greenpurple.webp" alt="SHUSH wool cap in green with embossed skulls — SHUSH embroidered in purple dripping letters over a real zipper, brown leather brim trim"></div>
+          <div class="product-top"><span class="product-num">04</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Wool Cap</h3></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-boxer-briefs">
+          <div class="product-photo"><img src="shush-boxers-case.webp" alt="SHUSH boxer briefs 3-pack in its black keepsake case — white, gray and black pairs folded inside with the limited-edition collector card"></div>
+          <div class="product-top"><span class="product-num">05</span><span class="product-status">3-Pack · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Boxer Briefs — 3-Pack</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket">
+          <div class="product-photo"><img src="fur-bucket-cream-gems.webp" alt="Cream faux-fur SHUSH bucket hat — the face embroidered in black: SHUSH over crying eyes over SHUSH over a zipper, with a crystal gem dangle"></div>
+          <div class="product-top"><span class="product-num">06</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts">
+          <div class="product-photo"><img src="shush-shorts-acid.webp" alt="SHUSH gem shorts in black acid-wash denim — SHUSH embroidered in orange at the pocket, gold chain with crystal gems at the belt loop, frayed hem"></div>
+          <div class="product-top"><span class="product-num">07</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts</h3></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-sunset">
+          <div class="product-photo"><img src="shush-case-shorts-blush.webp" alt="SHUSH gem shorts in Sunset Ombré folded inside the pink keepsake case — pink gem chain laid on top, the limited-edition collector card beside them"></div>
+          <div class="product-top"><span class="product-num">08</span><span class="product-status">Limited · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset, In Its Case</h3></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual play-card tap-sound" href="#play">
+          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
+          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
+          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+    </section>
       <div class="merch-grid">
         <a class="product product-visual play-card tap-sound" href="#play">
           <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
@@ -945,6 +1039,23 @@ footer{display:block;text-align:center}
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
       </div>
+    <section id="drop">
+      <header class="section-head"><div><p class="eyebrow">SHUSH · The first drop</p><h2>The <span class="outline">Drop</span></h2></div><span class="section-no">04</span></header>
+      <div class="merch-intro">
+        <p>Limited pieces, made in small batches — each one arrives in the zippered keepsake case with a numbered collector card. The drop opens to the list first.</p>
+        <a class="btn shop-btn tap-sound" href="#subscribe">Join the Drop List →</a>
+      </div>
+      <div class="pack-strip">
+        <div class="pack-head"><h3>The Unboxing</h3><p>Every piece in the drop arrives in the zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.</p></div>
+        <div class="pack-grid">
+          <figure><img src="shush-case-closed.webp" alt="The matte black zippered SHUSH keepsake case, closed, with the orange dripping logo and crying eyes on the lid"><figcaption>The keepsake case</figcaption></figure>
+          <figure><img src="shush-case-hat.webp" alt="Black faux-fur SHUSH bucket hat with an amber gem drop inside its black keepsake box with cracking-print lining and a numbered collector card"><figcaption>The hat, boxed — card 042/100</figcaption></figure>
+          <figure><img src="shush-boxers-case.webp" alt="Three pairs of SHUSH fitted boxer briefs in white, charcoal and black stacked inside the matte black zippered keepsake case with a numbered collector card"><figcaption>Boxers, stacked in the case</figcaption></figure>
+          <figure><img src="shush-case-tee.webp" alt="A folded black-and-white cracking-print SHUSH tee inside the open zippered keepsake case with cracking-print lining and a limited-edition card"><figcaption>The tee, folded in the case</figcaption></figure>
+          <figure><img src="shush-case-shorts-blush.webp" alt="Pink tie-dye SHUSH shorts with a pink gem necklace folded inside the blush zippered keepsake case with gold zipper, cracking-print lining and a pink collector card"><figcaption>For her — the blush case</figcaption></figure>
+        </div>
+      </div>
+    </section>
     </section>
   </main>
 
@@ -1107,7 +1218,7 @@ footer{display:block;text-align:center}
     (function(){
       var enter=document.getElementById('enter'),ambientAudio=document.getElementById('ambientAudio'),tapAudio=document.getElementById('tapAudio');
       var soundToggle=document.getElementById('soundToggle'),causePlay=document.getElementById('causePlay'),causeTime=document.getElementById('causeTime'),causeProgress=document.getElementById('causeProgress'),causeFill=document.getElementById('causeFill');
-      var film=document.getElementById('film'),toast=document.getElementById('toast'),homePage=document.getElementById('homePage'),catalogPage=document.getElementById('catalogPage'),shopPage=document.getElementById('shopPage'),productPage=document.getElementById('productPage'),kidsPage=document.getElementById('kidsPage'),activeTrackKey='',ambientWanted=true,toastTimer;
+      var film=document.getElementById('film'),toast=document.getElementById('toast'),homePage=document.getElementById('homePage'),catalogPage=document.getElementById('catalogPage'),shopPage=document.getElementById('shopPage'),productPage=document.getElementById('productPage'),kidsPage=document.getElementById('kidsPage'),labelPage=document.getElementById('labelPage'),activeTrackKey='',ambientWanted=true,toastTimer;
       var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailMedia2=document.getElementById('detailMedia2'),detailImage2=document.getElementById('detailImage2'),detailMedia3=document.getElementById('detailMedia3'),detailImage3=document.getElementById('detailImage3'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire'),detailStore=document.getElementById('detailStore');
       var variantPicker=document.getElementById('variantPicker'),variantName=document.getElementById('variantName'),variantOptions=document.getElementById('variantOptions'),activeProductGroup='';
       var detailHeadings=[document.getElementById('detailHeadingOne'),document.getElementById('detailHeadingTwo'),document.getElementById('detailHeadingThree'),document.getElementById('detailHeadingFour')],detailStories=[document.getElementById('detailStoryOne'),document.getElementById('detailStoryTwo'),document.getElementById('detailStoryThree'),document.getElementById('detailStoryFour')];
@@ -1942,14 +2053,16 @@ footer{display:block;text-align:center}
         }
       }
       function showPageForHash(){
-        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop',showKids=hash==='#kids',showPlay=hash==='#play',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
-        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal||showPlay;
+        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop'||hash==='#merch'||hash==='#drop',showLabel=hash==='#label'||hash==='#featured'||hash==='#cause'||hash==='#videos',showKids=hash==='#kids',showPlay=hash==='#play',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
+        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal||showPlay||showLabel;
         catalogPage.hidden=!showCatalog;
         legalPage.hidden=!showLegal;
-        shopPage.hidden=!showShop;kidsPage.hidden=!showKids;playPage.hidden=!showPlay;
+        shopPage.hidden=!showShop;kidsPage.hidden=!showKids;playPage.hidden=!showPlay;labelPage.hidden=!showLabel;
         productPage.hidden=!showProduct;
-        if(showCatalog||showShop||showKids||showProduct||showLegal||showPlay){
+        if(showCatalog||showShop||showKids||showProduct||showLegal||showPlay||showLabel){
           window.scrollTo(0,0);
+          if(showLabel){document.title='The Record Label — Salute My Product';var lt=document.getElementById(hash.slice(1));if(lt&&hash!=='#label')window.requestAnimationFrame(function(){lt.scrollIntoView()});}
+          if(showShop&&(hash==='#merch'||hash==='#drop')){var st=document.getElementById(hash.slice(1));if(st)window.requestAnimationFrame(function(){st.scrollIntoView()});}
           if(showPlay){document.title='Play — SHUSH Crystal Road | Salute My Product';initPlayRoom();}
         }else{
           document.title='Youry — Salute My Product';
@@ -2255,6 +2368,192 @@ footer{display:block;text-align:center}
         }).catch(function(){});
       });
     })();
+  </script>
+  <script>
+    (function(){
+      var links={};
+      document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href')]=a;});
+      function setActive(hash){
+        Object.keys(links).forEach(function(k){links[k].classList.toggle('nav-active',k===hash);});
+      }
+      function topOf(el){return el?el.getBoundingClientRect().top+window.scrollY:Infinity;}
+      function fromScroll(){
+        var home=document.getElementById('homePage');
+        if(!home||home.hidden)return;
+        var y=window.scrollY+window.innerHeight*0.4;
+        if(y>=topOf(document.getElementById('cause')))setActive('#cause');
+        else if(y>=topOf(document.getElementById('merch')))setActive('#shop');
+        else if(y>=topOf(document.getElementById('featured'))-200)setActive('#catalog');
+        else setActive('');
+      }
+      function onRoute(){
+        var h=window.location.hash;
+        if(h==='#catalog')return setActive('#catalog');
+        if(h==='#kids')return setActive('#kids');
+        if(h==='#shop')return setActive('#shop');
+        if(h==='#cause')return setActive('#cause');
+        if(h.indexOf('#product-')===0)return setActive(h.indexOf('shush-kids')>-1?'#kids':'#shop');
+        if(h==='#play'||h.indexOf('#page-')===0)return;
+        fromScroll();
+      }
+      var ticking=false;
+      window.addEventListener('hashchange',onRoute);
+      window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){fromScroll();ticking=false;});}},{passive:true});
+      onRoute();
+    })();
+  </script>
+  <script id="citydoor-script">
+  (function(){
+    var ROOMS = {
+      security: {x:31.9, y:32.4, short:"SECURITY", name:"The Stone Tower", company:"SECURITY",
+                 img:"assets/city-b-security.webp", target:null,
+                 line:"The tower stands guard over the whole city, and the orange jeep stays parked out front — tap it on the board.",
+                 greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"Holds this door day and night. The city's first employee — collectible in this building's store."}},
+      crystal:  {x:50.4, y:46.2, short:"CRYSTAL ROAD", name:"The Crystal Spire", company:"CRYSTAL ROAD — THE GAME",
+                 img:"assets/city-b-crystal.webp", target:"shush-crystal-road.html", enterSmall:"The game is live — step in and play",
+                 line:"The controller sign marks the game tower. SHUSH: Crystal Road lives in this spire — a road of crystals and rescued plushies, played right here on the site.",
+                 greeter:null},
+      shop:     {x:20.4, y:70.3, short:"THE SHOP", name:"The Castle Quarter", company:"THE SHOP — SHUSH · 'CAUSE I CARE",
+                 img:"assets/city-b-castle.webp", target:"#shop",
+                 line:"One golden door down by the river, two houses inside. SHUSH holds the flagship wall; 'Cause I Care holds its own — both signs on the castle walls, one shop, one checkout. Nothing sells until its sample has passed inspection.",
+                 greeter:{img:"assets/city-g-clerk.webp", name:"The Clerk", sub:"Runs the shop floor for both houses — and yes, she works the register as a plushie too. Take her home from this store."}},
+      label:    {x:77.6, y:22.4, short:"THE RECORD LABEL", name:"The Glass Tower", company:"SALUTE MY PRODUCT — THE RECORD LABEL",
+                 img:"assets/city-b-shush.webp", target:"#label",
+                 line:"The tallest building in the city — because the music is the tallest thing we do. Every song lives here, under the Salute My Product record label. One day, the artists this city believes in get towers of their own.",
+                 greeter:{img:"assets/city-g-producer.webp", name:"The Producer", sub:"Headphones on, vinyl in paw. She runs the label floor in the tallest tower in the city."}},
+      jeep:     {x:29.6, y:52.4, short:"THE JEEP", name:"The Security Jeep", company:"SECURITY — ON POST", mini:true,
+                 img:"assets/city-jeep.webp", target:null,
+                 line:"The orange jeep never leaves its post in front of the Security Building. When this jeep rolls, the city knows somebody's working.",
+                 greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"\u201CKeys are with me.\u201D"}},
+      tattoo:   {x:66.0, y:60.0, short:"KARELESS INK", name:"KareLess INK", company:"TATTOO — FIRST TENANT",
+                 img:"assets/city-g-artist.webp", target:null,
+                 line:"The city's ink lives here. KareLess INK — tattoos by appointment, art on every wall, right in the heart of downtown.",
+                 greeter:{img:"assets/city-g-artist.webp", name:"The Artist", sub:"Embroidered jacket, ink down both arms, machine in hand — ready when the shop opens."}}
+    };
+    var world = document.getElementById("cityWorld");
+    var card = document.getElementById("cityCard");
+    if(!world || !card) return;
+    var current = null;
+    function puff(x, y){
+      for(var i=0;i<7;i++){
+        var s = document.createElement("div");
+        s.className = "citydoor-puff";
+        var a = (Math.PI*2*i)/7 + Math.random()*.5, d = 26 + Math.random()*30;
+        s.style.setProperty("--dx", Math.cos(a)*d + "px");
+        s.style.setProperty("--dy", (Math.sin(a)*d - 12) + "px");
+        s.style.left = x + "%"; s.style.top = y + "%";
+        world.appendChild(s);
+        (function(el){ setTimeout(function(){ el.remove(); }, 900); })(s);
+      }
+    }
+    function openRoom(key){
+      var r = ROOMS[key]; current = r;
+      document.getElementById("cityImg").src = r.img;
+      document.getElementById("cityName").textContent = r.name;
+      document.getElementById("cityCompany").textContent = r.company;
+      document.getElementById("cityLine").textContent = r.line;
+      var g = document.getElementById("cityGreeter");
+      if(r.greeter){
+        g.innerHTML = "";
+        var im = document.createElement("img"); im.src = r.greeter.img; im.alt = "";
+        var wrap = document.createElement("div");
+        var n = document.createElement("div"); n.className = "citydoor-gname"; n.textContent = r.greeter.name + " — on staff here";
+        var sb = document.createElement("div"); sb.className = "citydoor-gsub"; sb.textContent = r.greeter.sub;
+        wrap.appendChild(n); wrap.appendChild(sb);
+        g.appendChild(im); g.appendChild(wrap);
+        g.style.display = "flex";
+      } else {
+        g.innerHTML = "";
+        var wrap2 = document.createElement("div");
+        var n2 = document.createElement("div"); n2.className = "citydoor-gname"; n2.textContent = "Staff — being hired";
+        var sb2 = document.createElement("div"); sb2.className = "citydoor-gsub"; sb2.textContent = "This building\u2019s employee hasn\u2019t been designed yet. The cast grows one building at a time.";
+        wrap2.appendChild(n2); wrap2.appendChild(sb2);
+        g.appendChild(wrap2);
+        g.style.display = "flex";
+      }
+      var enter = document.getElementById("cityEnter");
+      if(r.target){
+        enter.disabled = false;
+        enter.innerHTML = "ENTER<small>" + (r.enterSmall || "Step inside") + "</small>";
+      } else {
+        enter.disabled = true;
+        enter.innerHTML = "OPENING SOON<small>Doors first — this store is being fitted out next</small>";
+      }
+      card.classList.add("open");
+      card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+    Object.keys(ROOMS).forEach(function(key){
+      var r = ROOMS[key];
+      var b = document.createElement("button");
+      b.className = "citydoor-pin" + (r.mini ? " mini" : "");
+      b.style.left = r.x + "%"; b.style.top = r.y + "%";
+      b.setAttribute("aria-label", r.name + " — " + r.company);
+      var dot = document.createElement("span"); dot.className = "citydoor-dot";
+      var lbl = document.createElement("span"); lbl.className = "citydoor-lbl"; lbl.textContent = r.short;
+      b.appendChild(dot); b.appendChild(lbl);
+      b.addEventListener("click", function(){
+        b.classList.remove("squash"); void b.offsetWidth; b.classList.add("squash");
+        puff(r.x, r.y);
+        setTimeout(function(){ openRoom(key); }, 160);
+      });
+      world.appendChild(b);
+    });
+    document.getElementById("cityClose").addEventListener("click", function(){ card.classList.remove("open"); });
+    document.getElementById("cityEnter").addEventListener("click", function(){
+      if(!current || !current.target) return;
+      var target = current.target;
+      card.classList.remove("open");
+      if(target.charAt(0) !== "#"){ location.href = target; return; }
+      var links = document.querySelectorAll('a[href="' + target + '"]');
+      for(var i=0;i<links.length;i++){
+        if(!links[i].closest || !links[i].closest("#city")){ links[i].click(); return; }
+      }
+      location.hash = target;
+    });
+  })();
+  </script>
+  <script id="cityshow-script">
+  (function(){
+    var stage = document.getElementById("cityShow");
+    if(!stage) return;
+    var slides = Array.prototype.slice.call(stage.querySelectorAll(".cityshow-slide"));
+    var n = slides.length, active = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function offset(i){
+      var o = i - active;
+      if(o > n/2) o -= n;
+      if(o < -n/2) o += n;
+      return o;
+    }
+    function render(){
+      slides.forEach(function(s, i){
+        var o = offset(i), a = Math.abs(o);
+        s.style.transform = "translate(-50%,-50%) translateX(" + (o*56) + "%) translateZ(" + (-a*170) + "px) rotateY(" + (o*-34) + "deg) scale(" + (1 - a*0.07) + ")";
+        s.style.zIndex = String(20 - a);
+        s.style.opacity = a > 2 ? "0" : String(1 - a*0.22);
+        s.style.pointerEvents = a > 2 ? "none" : "auto";
+        s.classList.toggle("is-active", o === 0);
+      });
+    }
+    function restart(){
+      if(timer) clearInterval(timer);
+      if(!reduce){ timer = setInterval(function(){ active = (active + 1) % n; render(); }, 4200); }
+    }
+    function go(i){ active = (i + n) % n; render(); restart(); }
+    slides.forEach(function(s, i){
+      s.addEventListener("click", function(e){
+        if(offset(i) !== 0){ e.preventDefault(); go(i); }
+      });
+    });
+    var downX = null;
+    stage.addEventListener("pointerdown", function(e){ downX = e.clientX; });
+    stage.addEventListener("pointerup", function(e){
+      if(downX === null) return;
+      var dx = e.clientX - downX; downX = null;
+      if(Math.abs(dx) > 42){ go(active + (dx < 0 ? 1 : -1)); }
+    });
+    render(); restart();
+  })();
   </script>
 </body>
 </html>
