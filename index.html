@@ -465,7 +465,7 @@ footer{display:block;text-align:center}
     @keyframes flyL{from{transform:translateX(0)}to{transform:translateX(-122vw)}}
     @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 
-    .coin-fountain{position:absolute;left:50.4%;top:50.5%;z-index:2;pointer-events:none}
+    .coin-fountain{position:absolute;left:50%;top:55%;z-index:2;pointer-events:none}
     .coin-fountain::before{content:"";position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.4) 0%,rgba(255,190,60,.13) 45%,rgba(255,190,60,0) 70%);opacity:0;animation:fountainglow 8s ease-out infinite}
     @keyframes fountainglow{0%{opacity:0;transform:scale(.5)}6%{opacity:.5;transform:scale(.95)}20%{opacity:0;transform:scale(1.15)}100%{opacity:0;transform:scale(1.15)}}
     .coin{position:absolute;left:0;top:0;width:clamp(11px,1.35vw,20px);height:clamp(11px,1.35vw,20px);margin:-10px 0 0 -10px;border-radius:50%;background:url("assets/coin.png") center/cover no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) brightness(1.12) saturate(1.15);opacity:0;animation:coinburst 8s ease-out infinite;animation-delay:var(--d)}
@@ -511,9 +511,17 @@ footer{display:block;text-align:center}
     /* Pack 10.10 — glowing building signs restored (Youry's ruling, Nov 13) + no enter gate (Ceci's call) */
     .citydoor-signs{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
     .citydoor-signs use{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .citydoor-signs a{pointer-events:auto;cursor:pointer}
+    .citydoor-signs a rect{pointer-events:all}
     .sg-halo{stroke:#17e0cf;opacity:.30;filter:blur(5px)}
     .sg-mid{stroke:#45f2e2;opacity:.85}
     .sg-core{stroke:#eafffa}
+    /* Pack 10.11 — photoreal helicopter (Ceci's note, Nov 13): the cartoon SVG is out */
+    .air-heli img{width:clamp(74px,9vw,126px);height:auto;display:block;animation:bob 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 9px rgba(0,0,0,.4))}
+      /* Pack 11 fix — product slides show the whole piece (Youry's circled screenshot, Nov 13) */
+    .cityshow-slide.fit img{object-fit:contain;background:#f3f0e9}
+    /* Pack 11 — KareLess: TATTOO on the building like RECORD LABEL on the tower; gun sign (Youry, Nov 13) */
+    .citydoor-tatsign{position:absolute;left:84.6%;top:77.6%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:clamp(9px,1.75vw,27px);color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap}
   </style>
 </head>
 <body>
@@ -537,40 +545,28 @@ footer{display:block;text-align:center}
       <header class="section-head"><div><p class="eyebrow">Salute My Product · One city</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
       <div class="citydoor-stage" id="cityStage">
         <div class="citydoor-world" id="cityWorld">
-        <img class="citydoor-board" src="assets/city-board.webp" alt="The Salute My Product city at dusk — six landmark buildings, one city" fetchpriority="high">
-        <svg class="citydoor-traffic" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
-          <defs>
-            <radialGradient id="pshadow"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".7" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-            <path id="hwyUp" d="M 1008 1280 C 1075 1225, 1150 1170, 1225 1115 C 1290 1070, 1345 1030, 1368 985" fill="none"/>
-            <path id="hwyDn" d="M 1249.1 1000 C 1236.4 1027, 1212.7 1052, 1170 1078 C 1080 1128, 968 1172, 888 1220 C 858 1245, 844 1263, 832 1280" fill="none"/>
-            <path id="rCup" d="M 1070 1246 C 1160 1236, 1260 1232, 1340 1240 C 1372 1246, 1396 1250, 1412 1254" fill="none"/>
-            <path id="rCdn" d="M 1412 1272 C 1380 1266, 1340 1261, 1290 1256 C 1210 1250, 1150 1248, 1102 1254" fill="none"/>
-          </defs>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-25" y="-23.8" width="50" height="26.3"/><animate attributeName="opacity" values="0.9;0.9;0" keyTimes="0;0.88;1" dur="11s" begin="-3s" repeatCount="indefinite"/><animateMotion dur="11s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#hwyUp" xlink:href="#hwyUp"/></animateMotion></g>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-25" y="-25.6" width="50" height="28.1"/><animate attributeName="opacity" values="0.9;0.9;0" keyTimes="0;0.88;1" dur="10s" begin="-8s" repeatCount="indefinite"/><animateMotion dur="10s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#hwyUp" xlink:href="#hwyUp"/></animateMotion></g>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-25" y="-26.3" width="50" height="28.8"/><animate attributeName="opacity" values="0;0.9;0.9" keyTimes="0;0.12;1" dur="13s" begin="-6s" repeatCount="indefinite"/><animateMotion dur="13s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#hwyDn" xlink:href="#hwyDn"/></animateMotion></g>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-25" y="-23.8" width="50" height="26.3"/><animate attributeName="opacity" values="0;0.9;0.9" keyTimes="0;0.12;1" dur="12s" begin="-11s" repeatCount="indefinite"/><animateMotion dur="12s" begin="-11s" repeatCount="indefinite" rotate="auto"><mpath href="#hwyDn" xlink:href="#hwyDn"/></animateMotion></g>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-25" y="-25.6" width="50" height="28.1"/><animateMotion dur="10s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
-          <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-25" y="-26.3" width="50" height="28.8"/><animateMotion dur="11s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
-        </svg>
+        <img class="citydoor-board" src="assets/city-plaza.webp" alt="The Salute My Product buildings on a clear plaza — six landmarks, nothing else" fetchpriority="high">
         <svg class="citydoor-signs" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs>
-            <g id="sign-clef"><path d="M59 12 C70 19 69 33 60 40 C49 48 46 62 47 80 C48 95 50 105 50 114 C50 136 49 150 41 161 C33 172 20 169 21 158 C22 149 32 145 39 150"/><path d="M74 114 A24 24 0 1 1 50 90 A17.5 17.5 0 1 0 67.5 114"/></g>
+            <g id="sign-note"><path d="M38 24 L88 13 M38 24 V126 M88 13 V116"/><ellipse cx="28" cy="134" rx="14.5" ry="10.5" transform="rotate(-16 28 134)"/><ellipse cx="78" cy="124" rx="14.5" ry="10.5" transform="rotate(-16 78 124)"/></g>
             <g id="sign-bag"><path d="M24 40 H76 L81 91 Q81.5 100 72.5 100 H27.5 Q18.5 100 19 91 Z"/><path d="M37 41 C37 19 63 19 63 41"/></g>
             <g id="sign-shield"><path d="M50 6 L88 19 V50 C88 78 72 94 50 104 C28 94 12 78 12 50 V19 Z"/><path d="M33 52 L45 64 L68 38"/></g>
-            <g id="sign-drop"><path d="M50 12 C50 12 84 62 84 92 A34 34 0 1 1 16 92 C16 62 50 12 50 12 Z"/><path d="M35 92 A15 15 0 0 0 50 107"/></g>
+            <g id="sign-pad"><rect x="8" y="22" width="84" height="52" rx="24"/><path d="M30 38 V58 M20 48 H40"/><circle cx="66" cy="42" r="3.4"/><circle cx="77" cy="55" r="3.4"/></g>
+            <g id="sign-gun"><circle cx="75" cy="17" r="8"/><path d="M68 24 L82 31 L47 81 L29 90 L35 69 Z"/><path d="M52 53 L65 60"/><path d="M29 90 L22 106"/><circle cx="20" cy="111" r="2.6"/></g>
           </defs>
-          <g transform="translate(1478 46) scale(0.46)"><use href="#sign-clef" class="sg-halo" stroke-width="17.4"/><use href="#sign-clef" class="sg-mid" stroke-width="8.3"/><use href="#sign-clef" class="sg-core" stroke-width="3.9"/></g>
-          <g transform="translate(575 307) scale(0.74)"><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g>
-          <g transform="translate(499 825) scale(0.84)"><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g>
-          <g transform="translate(1254 670) scale(0.54)"><use href="#sign-drop" class="sg-halo" stroke-width="14.8"/><use href="#sign-drop" class="sg-mid" stroke-width="7.0"/><use href="#sign-drop" class="sg-core" stroke-width="3.3"/></g>
+          <a href="#label" class="tap-sound" aria-label="Record Label — enter"><g transform="translate(1492 14) scale(0.66)"><rect x="-6" y="-6" width="112" height="158" fill="#fff" opacity="0"/><use href="#sign-note" class="sg-halo" stroke-width="13.8"/><use href="#sign-note" class="sg-mid" stroke-width="6.6"/><use href="#sign-note" class="sg-core" stroke-width="3.1"/></g></a>
+          <a href="shush-crystal-road.html" class="tap-sound" aria-label="Crystal Road — play the game"><g transform="translate(898 272) scale(0.85)"><rect x="-4" y="10" width="108" height="76" fill="#fff" opacity="0"/><use href="#sign-pad" class="sg-halo" stroke-width="9.4"/><use href="#sign-pad" class="sg-mid" stroke-width="4.5"/><use href="#sign-pad" class="sg-core" stroke-width="2.1"/></g></a>
+          <a href="#city" class="tap-sound" aria-label="LKAJ Security"><g transform="translate(214 398) scale(0.95)"><rect x="-8" y="-8" width="116" height="126" fill="#fff" opacity="0"/><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g></a>
+          <a href="#shop" class="tap-sound" aria-label="Shopping Center — enter"><g transform="translate(332 852) scale(1.0)"><rect x="4" y="8" width="92" height="102" fill="#fff" opacity="0"/><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g></a>
+          <a href="#city" class="tap-sound" aria-label="KareLess INK"><g transform="translate(1588 838) scale(0.66)"><rect x="-2" y="-2" width="104" height="122" fill="#fff" opacity="0"/><use href="#sign-gun" class="sg-halo" stroke-width="12.1"/><use href="#sign-gun" class="sg-mid" stroke-width="5.8"/><use href="#sign-gun" class="sg-core" stroke-width="2.7"/></g></a>
         </svg>
       <div class="city-air" aria-hidden="true">
         <div class="air-plane"><img src="assets/city-jet.png" alt="" width="640" height="179"></div>
-        <div class="air-heli"><svg viewBox="0 0 110 46" width="76" height="32"><g><line x1="14" y1="7" x2="96" y2="7" stroke="#cfd8e3" stroke-width="2.4"><animateTransform attributeName="transform" type="rotate" from="0 55 7" to="360 55 7" dur="0.28s" repeatCount="indefinite"/></line></g><ellipse cx="48" cy="24" rx="17" ry="10.5" fill="#232a35"/><path d="M63 21 L96 15 L97 20 L65 27 Z" fill="#232a35"/><rect x="86" y="10" width="4" height="12" fill="#232a35"/><rect x="36" y="33" width="24" height="3" rx="1.5" fill="#39424f"/><circle cx="42" cy="23" r="3.4" fill="#ffd98a" opacity="0.9"/></svg></div>
+        <div class="air-heli"><img src="assets/city-heli.png" alt="" width="760" height="320"></div>
       </div>
-      <div class="citydoor-brand" aria-hidden="true">SALUTE MY PRODUCT</div>
-      <div class="citydoor-truckmark" aria-hidden="true">SECURITY</div>
+      
+      
+      <div class="citydoor-tatsign" aria-hidden="true">TATTOO</div>
       <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:26px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:30px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div>
 
         </div>
@@ -581,12 +577,12 @@ footer{display:block;text-align:center}
     <section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
       <div class="cityshow" id="cityShow" aria-label="The commercial — everything Salute My Product is about">
         <a class="cityshow-slide tap-sound" href="#cause"><img src="assets/mascot-hero-poster.jpg" alt="Youry in the studio"><span class="cityshow-cap"><span class="cityshow-kick">Salute My Product · Philadelphia</span><strong>YOURY</strong><em>For anyone who&rsquo;s ever felt alone.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-b-shush.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>Record Label</strong><em>Every song lives here.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#product-shush-cap"><img src="assets/shush-cap-blackred.webp" alt="SHUSH Wool Cap — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">Headwear · Wool</span><strong>The Cap</strong><em>Embroidery you can spot across the street.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-b-crystal.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#product-shush-gem-shorts"><img src="shush-shorts-acid.webp" alt="SHUSH Gem Shorts — Acid Black"><span class="cityshow-cap"><span class="cityshow-kick">Bottoms · 4 colors</span><strong>Gem Shorts</strong><em>Marble, ombr&eacute;, acid — pick your loud.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#product-shush-backpack"><img src="assets/shush-backpack-black.webp" alt="SHUSH Monogram Backpack — Black"><span class="cityshow-cap"><span class="cityshow-kick">The monogram</span><strong>Monogram Bags</strong><em>The pattern that signs itself.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-plaza-label.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>Record Label</strong><em>Every song lives here.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-cap"><img src="assets/shush-cap-blackred.webp" alt="SHUSH Wool Cap — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">Headwear · Wool</span><strong>The Cap</strong><em>Embroidery you can spot across the street.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-plaza-crystal.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-gem-shorts"><img src="shush-shorts-acid.webp" alt="SHUSH Gem Shorts — Acid Black"><span class="cityshow-cap"><span class="cityshow-kick">Bottoms · 4 colors</span><strong>Gem Shorts</strong><em>Marble, ombr&eacute;, acid — pick your loud.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-backpack"><img src="assets/shush-backpack-black.webp" alt="SHUSH Monogram Backpack — Black"><span class="cityshow-cap"><span class="cityshow-kick">The monogram</span><strong>Monogram Bags</strong><em>The pattern that signs itself.</em></span></a>
       </div>
       <div class="hero-shade"></div>
       <div class="hero-copy">
@@ -2414,27 +2410,23 @@ footer{display:block;text-align:center}
   <script id="citydoor-script">
   (function(){
     var ROOMS = {
-      security: {x:31.9, y:32.4, short:"LKAJ SECURITY", name:"LKAJ Security Services LLC", company:"SECURITY — THE STONE TOWER",
+      security: {x:13.5, y:38, short:"LKAJ SECURITY", name:"LKAJ Security Services LLC", company:"SECURITY — THE STONE TOWER",
                  img:"assets/city-b-security.webp", target:null,
                  line:"The tower stands guard over the whole city, and the orange jeep stays parked out front — tap it on the board.",
                  greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"Holds this door day and night. The city's first employee — collectible in this building's store."}},
-      crystal:  {x:50.4, y:46.2, short:"CRYSTAL ROAD", name:"The Crystal Spire", company:"CRYSTAL ROAD — THE GAME",
+      crystal:  {x:50, y:56, short:"CRYSTAL ROAD", name:"The Crystal Spire", company:"CRYSTAL ROAD — THE GAME",
                  img:"assets/city-b-crystal.webp", target:"shush-crystal-road.html", enterSmall:"The game is live — step in and play",
                  line:"The controller sign marks the game tower. SHUSH: Crystal Road lives in this spire — a road of crystals and rescued plushies, played right here on the site.",
                  greeter:null},
-      shop:     {x:20.4, y:70.3, short:"SHOPPING CENTER", name:"The Castle Quarter", company:"THE SHOP — SHUSH · 'CAUSE I CARE",
+      shop:     {x:19, y:74, short:"SHOPPING CENTER", name:"The Castle Quarter", company:"THE SHOP — SHUSH · 'CAUSE I CARE",
                  img:"assets/city-b-castle.webp", target:"#shop",
                  line:"One golden door down by the river, two houses inside. SHUSH holds the flagship wall; 'Cause I Care holds its own — both signs on the castle walls, one shop, one checkout. Nothing sells until its sample has passed inspection.",
                  greeter:{img:"assets/city-g-clerk.webp", name:"The Clerk", sub:"Runs the shop floor for both houses — and yes, she works the register as a plushie too. Take her home from this store."}},
-      label:    {x:77.6, y:22.4, short:"RECORD LABEL", name:"The Glass Tower", company:"SALUTE MY PRODUCT — THE RECORD LABEL",
+      label:    {x:79.5, y:38, short:"RECORD LABEL", name:"The Glass Tower", company:"SALUTE MY PRODUCT — THE RECORD LABEL",
                  img:"assets/city-b-shush.webp", target:"#label",
                  line:"The tallest building in the city — because the music is the tallest thing we do. Every song lives here, under the Salute My Product record label. One day, the artists this city believes in get towers of their own.",
                  greeter:{img:"assets/city-g-producer.webp", name:"The Producer", sub:"Headphones on, vinyl in paw. She runs the label floor in the tallest tower in the city."}},
-      jeep:     {x:29.6, y:52.4, short:"", name:"SECURITY", company:"LKAJ SECURITY SERVICES LLC", mini:true,
-                 img:"assets/city-jeep.webp", target:null,
-                 line:"The armored truck never leaves its post in front of the LKAJ tower — SECURITY lettered on its doors. When this truck rolls, the city knows somebody's working.",
-                 greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"\u201CKeys are with me.\u201D"}},
-      tattoo:   {x:66.0, y:60.0, short:"KARELESS INK", name:"KareLess INK", company:"TATTOO — FIRST TENANT",
+      tattoo:   {x:85, y:82, short:"KARELESS INK", name:"KareLess INK", company:"TATTOO — FIRST TENANT",
                  img:"assets/city-g-artist.webp", target:null,
                  line:"The city's ink lives here. KareLess INK — tattoos by appointment, art on every wall, right in the heart of downtown.",
                  greeter:{img:"assets/city-g-artist.webp", name:"The Artist", sub:"Embroidered jacket, ink down both arms, machine in hand — ready when the shop opens."}}
