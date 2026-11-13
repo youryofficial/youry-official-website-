@@ -112,11 +112,11 @@
     .nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}
     .nav-links a{text-decoration:none;text-transform:uppercase;font-weight:600;font-size:10px;letter-spacing:.22em;opacity:.76;padding:9px 18px;border:1px solid transparent;transition:background .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
     .nav-links a:hover{opacity:1}
-    .nav-links a.nav-active{opacity:1;background:#fff;color:#000;border-color:#fff;font-weight:800}
+    .nav-links a.nav-active{opacity:1;background:transparent;border-color:currentColor;font-weight:800}
     .sound-toggle{position:fixed;right:18px;bottom:18px;z-index:45;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);background:#050505;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.26)}
     .sound-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
     .sound-toggle[data-muted="true"] .wave{display:none}
-    .hero{position:relative;min-height:100svh;background:var(--hero);color:var(--hero-ink);display:grid;place-items:end center;overflow:hidden}
+    .hero{position:relative;min-height:88svh;background:var(--hero);color:var(--hero-ink);display:grid;place-items:end center;overflow:hidden}
     .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.18)}
     .hero-video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 44px rgba(0,0,0,.45))}
     @media(min-width:900px){.hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}}
@@ -138,12 +138,14 @@
     .ticker-track span{display:inline-block;margin-right:28px}
     .ticker-track .outline{color:transparent;-webkit-text-stroke:1px var(--muted)}
     @keyframes marquee{to{transform:translateX(-50%)}}
-    section{padding:clamp(74px,12vw,170px) max(20px,5vw);border-bottom:1px solid var(--line)}
+    section{padding:clamp(58px,8vw,104px) max(20px,5vw);border-bottom:1px solid var(--line)}
     .section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;margin-bottom:clamp(36px,6vw,76px)}
     .eyebrow{margin:0 0 13px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.43em}
     h2{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;font-size:clamp(30px,5vw,68px);letter-spacing:-.05em;text-transform:uppercase;line-height:.82}
     h2 .outline{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
     .section-no{font-family:"Archivo",sans-serif;font-size:clamp(24px,3.4vw,44px);font-weight:200;color:var(--muted);line-height:1}
+    .section-no,.product-num{display:none}
+    .product-top{justify-content:flex-end}
     .cause-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(300px,1.25fr);gap:clamp(30px,8vw,120px);align-items:start}
     .promise{font-family:"Archivo",sans-serif;font-size:clamp(22px,2.8vw,40px);font-weight:800;line-height:.98;letter-spacing:-.045em;text-transform:uppercase;margin:0}
     .story{max-width:710px;font-size:clamp(17px,1.6vw,23px);line-height:1.65;margin:0;color:var(--muted)}
@@ -620,7 +622,7 @@ footer{display:block;text-align:center}
         <article class="release cover-release" style="--cover:url('share-the-love-cover.jpg')"><span class="release-num">03</span><div><h3 class="release-name">Share The Love</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="share" aria-label="Play Share The Love"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release cover-release" style="--cover:url('you-wonder-cover.jpg')"><span class="release-num">04 · Website exclusive</span><div><h3 class="release-name">You Wonder</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="wonderfull" aria-label="Play You Wonder"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release cover-release" style="--cover:url('last-warning-cover.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
-        <article class="release cover-release" style="--cover:url('resentment-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="resentment-cover.jpg"><source src="resentment-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">06 · Coming soon · Oct 30</span><div><h3 class="release-name">Resentment</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="resentment" aria-label="Play Resentment"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('resentment-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="resentment-cover.jpg"><source src="resentment-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">06 · Single · Oct 30</span><div><h3 class="release-name">Resentment</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="resentment" aria-label="Play Resentment"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
       </div>
       <div class="catalog-link-row"><a class="btn catalog-link tap-sound" href="#catalog">Browse Full Music Catalog →</a></div>
     </section>
@@ -664,7 +666,7 @@ footer{display:block;text-align:center}
       <a class="catalog-back tap-sound" href="#featured"><span>←</span> Back to featured music</a>
       <header class="section-head"><div><p class="eyebrow">Every release</p><h2 id="catalogTitle">Full <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="catalog">
-        <article class="release cover-release" style="--cover:url('resentment-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="resentment-cover.jpg"><source src="resentment-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">01 · Coming soon · Oct 30</span><div><h3 class="release-name">Resentment</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="resentment" aria-label="Play Resentment"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
+        <article class="release cover-release" style="--cover:url('resentment-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="resentment-cover.jpg"><source src="resentment-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">01 · Single · Oct 30</span><div><h3 class="release-name">Resentment</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="resentment" aria-label="Play Resentment"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release cover-release" style="--cover:url('deally-bop-cover.jpg')"><video class="release-video" autoplay muted loop playsinline preload="metadata" poster="deally-bop-cover.jpg"><source src="deally-bop-canvas.mp4" type="video/mp4"></video><span class="release-shade" aria-hidden="true"></span><span class="release-num">02 · New release</span><div><h3 class="release-name">Deally Bop</h3><p class="release-meta">Friday, Oct 23, 2026</p></div><button class="release-action track-button" data-track="deally" aria-label="Play Deally Bop"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release featured"><span class="release-num">03</span><div><h3 class="release-name">If I Fall</h3><p class="release-meta">Friday, Oct 16, 2026</p></div><button class="release-action track-button" data-track="ifall" aria-label="Play If I Fall"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="rings"><span class="release-num">04</span><div><h3 class="release-name">Cause I Care</h3><p class="release-meta">The promise song</p></div><button class="release-action track-button" data-track="cause" aria-label="Play Cause I Care"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
@@ -685,7 +687,7 @@ footer{display:block;text-align:center}
 
   <main id="kidsPage" class="page-view catalog-page" hidden>
     <section aria-labelledby="kidsTitle">
-      <header class="section-head"><div><p class="eyebrow">SHUSH · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
+      <header class="section-head"><div><p class="eyebrow">Salute My Product · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
       <div class="merch-intro">
         <p>The kids' line — the friends big and the magic up front. Every piece in eight colors. Tap a piece to read its story.</p>
         <a class="btn shop-btn tap-sound" href="#subscribe">Join The List →</a>
@@ -765,8 +767,8 @@ footer{display:block;text-align:center}
       <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="merch-intro">
-        <p>Explore the Salute My Product collection — every piece in the collection — the full SHUSH line, the song tees and Wear The Music™ — every color shown, in order. Trademark pending.</p>
-        <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Shop Store ↗</a>
+        <p>The full Salute My Product collection — the SHUSH line, the song tees and Wear The Music™. Every piece, every color, in order.</p>
+        <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Visit the Store ↗</a>
       </div>
       <section id="merch">
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2>Wear The <span class="outline">Music</span></h2></div><span class="section-no">02</span></header>
@@ -1063,7 +1065,7 @@ footer{display:block;text-align:center}
 
   <main id="playPage" class="page-view catalog-page" hidden>
     <section aria-labelledby="playTitle">
-      <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to the shop</a>
+      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
       <header class="section-head"><div><p class="eyebrow">SHUSH · The Game</p><h2 id="playTitle">SHUSH Crystal <span class="outline">Road</span></h2></div><span class="section-no">150</span></header>
       <div class="merch-intro">
         <p>The road is open. Free the plushies, break the crystals, forge the key — all 150 missions, right here in the house. Free to play.</p>
@@ -1099,15 +1101,15 @@ footer{display:block;text-align:center}
           <figcaption class="product-detail-caption" id="detailCaption"></figcaption>
         </figure>
         <figure class="product-detail-media product-detail-media-back" id="detailMedia2" hidden>
-          <img id="detailImage2" src="" alt="">
+          <img id="detailImage2" alt="">
           <figcaption class="product-detail-caption" id="detailCaption2">Back view</figcaption>
         </figure>
         <figure class="product-detail-media product-detail-media-case" id="detailMedia3" hidden>
-          <img id="detailImage3" src="" alt="">
+          <img id="detailImage3" alt="">
           <figcaption class="product-detail-caption" id="detailCaption3">The keepsake case</figcaption>
         </figure>
         <figure class="product-detail-media product-detail-media-case" id="detailMedia4" hidden>
-          <img id="detailImage4" src="" alt="">
+          <img id="detailImage4" alt="">
           <figcaption class="product-detail-caption" id="detailCaption4">The keepsake case</figcaption>
         </figure>
         <div class="slideshow-ui" id="slideshowUi" hidden>
@@ -1170,11 +1172,8 @@ footer{display:block;text-align:center}
       </div></details>
       <details><summary>About Salute My Product</summary><div class="footer-group-body">
         <p>Salute My Product LLC is the house — an independent record label and design house from Philadelphia, built on love, peace, and high frequencies.</p>
-        <p><strong>SHUSH</strong> is the flagship line. <strong>Magic Out of the Blue</strong> is the children’s world of the same mascots, kept separate on its own page. The music of <strong>Youry</strong> is where it all started.</p>
+        <p><strong>SHUSH</strong> is the flagship line. <strong>Magic Out of the Blue</strong> is the children’s world — its own friends, its own page, kept fully separate. The music of <strong>Youry</strong> is where it all started.</p>
         <p><a href="https://www.instagram.com/shushlabel" target="_blank" rel="noopener">@shushlabel</a> · <a href="https://www.instagram.com/youryofficial" target="_blank" rel="noopener">@youryofficial</a></p>
-      </div></details>
-      <details><summary>Email Sign-Up</summary><div class="footer-group-body">
-        <p>Drops, releases, and the stories behind them — a few messages a month, never noise. <a href="#subscribe">Join the Drop List</a>.</p>
       </div></details>
     </div>
     <div class="footer-legal" role="navigation" aria-label="Legal">
@@ -1185,7 +1184,7 @@ footer{display:block;text-align:center}
       <a href="#page-accessibility">Accessibility</a>
     </div>
     <p class="footer-ship">Ship to: United States of America</p>
-<div class="footer-meta"><span>© 2026 Salute My Product</span><span><button class="like-btn" id="likeBtn" aria-label="Like this site"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="likeCount">0</span></button></span><span>Philadelphia, PA</span></div></footer>
+<div class="footer-meta"><span>© 2026 Salute My Product</span><span>Philadelphia, PA</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="ambientAudio" loop preload="auto" playsinline><source src="assets/you-wonder-loop.mp3" type="audio/mpeg"></audio>
