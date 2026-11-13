@@ -526,14 +526,16 @@ footer{display:block;text-align:center}
     .citydoor-signtext{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap;text-align:center}
     .signtext-label{left:79.7%;top:40%;writing-mode:vertical-rl;letter-spacing:.32em;font-size:clamp(12px,2.5vw,38px)}
     .signtext-crystal{left:50%;top:80.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(9px,1.8vw,28px)}
-    .signtext-shush{left:19.5%;top:60.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(12px,2.4vw,37px)}
+    .signtext-shush{left:26%;top:61.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(12px,2.4vw,37px)}
     .plaza-item{position:absolute;transform:translate(-50%,-100%);z-index:2;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(20,26,38,.35))}
-    .plaza-car1{left:56.5%;top:93.5%;width:clamp(92px,10.5vw,162px)}
-    .plaza-car2{left:6.5%;top:97.5%;width:clamp(100px,11.5vw,176px)}
-    .plaza-car3{left:94%;top:98.5%;width:clamp(98px,11vw,170px)}
-    .plaza-shop1{left:14.5%;top:92.5%;width:clamp(40px,4.6vw,68px);animation:walkbob 1.15s ease-in-out infinite}
-    .plaza-shop2{left:23.5%;top:94%;width:clamp(46px,5.4vw,80px);animation:walkbob 1.3s ease-in-out .25s infinite}
-    .plaza-tattoo{left:71.5%;top:96.5%;width:clamp(74px,8.4vw,126px)}
+    /* Pack 13 — sizes are % of the BOARD (not the screen): the phone proportion he approved now holds on computer too */
+    .plaza-car1{left:58%;top:95.5%;width:22%}
+    .plaza-car2{left:6.5%;top:97.5%;width:24%}
+    .plaza-car3{left:94%;top:98.5%;width:24%}
+    /* Pack 13 — real people replace the plushies on the board (Youry, Nov 13); citizens stay the game cast */
+    .plaza-woman{left:37.5%;top:93.5%;width:5.4%}
+    .plaza-man{left:41%;top:95.5%;width:5.2%}
+    .plaza-tattoo{left:71%;top:96.5%;width:11.5%}
     @keyframes walkbob{0%,100%{transform:translate(-50%,-100%) rotate(-1.4deg)}50%{transform:translate(-50%,-103%) rotate(1.4deg)}}
     @media (prefers-reduced-motion: reduce){ .plaza-shop1,.plaza-shop2{animation:none} }
   </style>
@@ -559,19 +561,20 @@ footer{display:block;text-align:center}
       <header class="section-head"><div><p class="eyebrow">Salute My Product · One city</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
       <div class="citydoor-stage" id="cityStage">
         <div class="citydoor-world" id="cityWorld">
-        <img class="citydoor-board" src="assets/city-plaza.webp" alt="The Salute My Product buildings on a clear plaza — six landmarks, nothing else" fetchpriority="high">
+        <img class="citydoor-board" src="assets/city-plaza4.webp" alt="The Salute My Product buildings on a clear plaza — six landmarks, nothing else" fetchpriority="high">
         <svg class="citydoor-signs" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs>
             <g id="sign-note"><path d="M38 24 L88 13 M38 24 V126 M88 13 V116"/><ellipse cx="28" cy="134" rx="14.5" ry="10.5" transform="rotate(-16 28 134)"/><ellipse cx="78" cy="124" rx="14.5" ry="10.5" transform="rotate(-16 78 124)"/></g>
             <g id="sign-bag"><path d="M24 40 H76 L81 91 Q81.5 100 72.5 100 H27.5 Q18.5 100 19 91 Z"/><path d="M37 41 C37 19 63 19 63 41"/></g>
             <g id="sign-shield"><path d="M50 6 L88 19 V50 C88 78 72 94 50 104 C28 94 12 78 12 50 V19 Z"/><path d="M33 52 L45 64 L68 38"/></g>
             <g id="sign-pad"><rect x="8" y="22" width="84" height="52" rx="24"/><path d="M30 38 V58 M20 48 H40"/><circle cx="66" cy="42" r="3.4"/><circle cx="77" cy="55" r="3.4"/></g>
+          <path id="crystal-arc" d="M 745 810 A 215 295 0 0 1 1175 810" fill="none"/>
             <g id="sign-gun"><circle cx="75" cy="17" r="8"/><path d="M68 24 L82 31 L47 81 L29 90 L35 69 Z"/><path d="M52 53 L65 60"/><path d="M29 90 L22 106"/><circle cx="20" cy="111" r="2.6"/></g>
           </defs>
           <a href="#label" class="tap-sound" aria-label="Record Label — enter"><g transform="translate(1492 14) scale(0.66)"><rect x="-6" y="-6" width="112" height="158" fill="#fff" opacity="0"/><use href="#sign-note" class="sg-halo" stroke-width="13.8"/><use href="#sign-note" class="sg-mid" stroke-width="6.6"/><use href="#sign-note" class="sg-core" stroke-width="3.1"/></g></a>
-          <a href="shush-crystal-road.html" class="tap-sound" aria-label="Crystal Road — play the game"><g transform="translate(898 272) scale(0.85)"><rect x="-4" y="10" width="108" height="76" fill="#fff" opacity="0"/><use href="#sign-pad" class="sg-halo" stroke-width="9.4"/><use href="#sign-pad" class="sg-mid" stroke-width="4.5"/><use href="#sign-pad" class="sg-core" stroke-width="2.1"/></g></a>
+          <a href="shush-crystal-road.html" class="tap-sound" aria-label="Crystal Road — play the game"><g transform="translate(935 605) scale(0.65)"><rect x="-4" y="10" width="108" height="76" fill="#fff" opacity="0"/><use href="#sign-pad" class="sg-halo" stroke-width="9.4"/><use href="#sign-pad" class="sg-mid" stroke-width="4.5"/><use href="#sign-pad" class="sg-core" stroke-width="2.1"/></g><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#45f2e2" opacity="0.75" style="filter:blur(7px)"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#eafffa" stroke="rgba(10,160,145,.85)" stroke-width="6" paint-order="stroke"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text></a>
           <a href="#city" class="tap-sound" aria-label="LKAJ Security"><g transform="translate(214 398) scale(0.95)"><rect x="-8" y="-8" width="116" height="126" fill="#fff" opacity="0"/><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g></a>
-          <a href="#shop" class="tap-sound" aria-label="Shopping Center — enter"><g transform="translate(332 852) scale(1.0)"><rect x="4" y="8" width="92" height="102" fill="#fff" opacity="0"/><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g></a>
+          <a href="#shop" class="tap-sound" aria-label="Shopping Center — enter"><g transform="translate(545 830) scale(1.0)"><rect x="4" y="8" width="92" height="102" fill="#fff" opacity="0"/><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g></a>
           <a href="#city" class="tap-sound" aria-label="KareLess INK"><g transform="translate(1588 838) scale(0.66)"><rect x="-2" y="-2" width="104" height="122" fill="#fff" opacity="0"/><use href="#sign-gun" class="sg-halo" stroke-width="12.1"/><use href="#sign-gun" class="sg-mid" stroke-width="5.8"/><use href="#sign-gun" class="sg-core" stroke-width="2.7"/></g></a>
         </svg>
       <div class="city-air" aria-hidden="true">
@@ -582,14 +585,9 @@ footer{display:block;text-align:center}
       
       <div class="citydoor-tatsign" aria-hidden="true">TATTOO</div>
       <div class="citydoor-signtext signtext-label" aria-hidden="true">RECORD LABEL</div>
-      <div class="citydoor-signtext signtext-crystal" aria-hidden="true">CRYSTAL ROAD</div>
       <div class="citydoor-signtext signtext-shush" aria-hidden="true">SHUSH</div>
-      <img class="plaza-item plaza-car1" src="assets/car-coupe.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-car2" src="assets/car-sedan.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-car3" src="assets/car-suv.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-shop1" src="assets/citizen-flower-seller.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-shop2" src="assets/citizen-dreamer.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-tattoo" src="assets/plaza-tattoo.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-woman" src="assets/plaza-woman.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-man" src="assets/plaza-man.png" alt="" aria-hidden="true">
       <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:26px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:30px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div>
 
         </div>
@@ -2437,11 +2435,11 @@ footer{display:block;text-align:center}
                  img:"assets/city-b-security.webp", target:null,
                  line:"The tower stands guard over the whole city, and the orange jeep stays parked out front — tap it on the board.",
                  greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"Holds this door day and night. The city's first employee — collectible in this building's store."}},
-      crystal:  {x:50, y:56, short:"CRYSTAL ROAD", name:"The Crystal Spire", company:"CRYSTAL ROAD — THE GAME",
+      crystal:  {x:50, y:56, short:"GAME", name:"The Crystal Spire", company:"CRYSTAL ROAD — THE GAME",
                  img:"assets/city-b-crystal.webp", target:"shush-crystal-road.html", enterSmall:"The game is live — step in and play",
                  line:"The controller sign marks the game tower. SHUSH: Crystal Road lives in this spire — a road of crystals and rescued plushies, played right here on the site.",
                  greeter:null},
-      shop:     {x:19, y:74, short:"SHOPPING CENTER", name:"The Castle Quarter", company:"THE SHOP — SHUSH · 'CAUSE I CARE",
+      shop:     {x:31, y:80, short:"SHOPPING CENTER", name:"The Castle Quarter", company:"THE SHOP — SHUSH · 'CAUSE I CARE",
                  img:"assets/city-b-castle.webp", target:"#shop",
                  line:"One golden door down by the river, two houses inside. SHUSH holds the flagship wall; 'Cause I Care holds its own — both signs on the castle walls, one shop, one checkout. Nothing sells until its sample has passed inspection.",
                  greeter:{img:"assets/city-g-clerk.webp", name:"The Clerk", sub:"Runs the shop floor for both houses — and yes, she works the register as a plushie too. Take her home from this store."}},
