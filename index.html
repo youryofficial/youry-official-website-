@@ -438,6 +438,51 @@ footer{display:block;text-align:center}
 .cityshow-cap strong{display:block;font-size:23px;font-weight:600;letter-spacing:.02em;margin:4px 0 3px;color:#fff}
 .cityshow-cap em{display:block;font-style:italic;font-size:13px;color:rgba(255,255,255,.85)}
 </style>
+
+  <style>
+    /* Pack 8 — rearrange pass (Youry's live review, Nov 12) */
+    .hero{display:flex;flex-direction:column;place-items:stretch;min-height:0}
+    .hero-shade{display:none}
+    .cityshow{position:relative;inset:auto;width:100%;height:min(60vh,540px);min-height:320px;flex:0 0 auto}
+    .hero-copy{padding:36px max(20px,4vw) 34px}
+    .scroll-mark{display:none}
+    #booking{padding-top:62px;padding-bottom:62px}
+    #booking .section-head{margin-bottom:28px}
+    #booking .section-head h2{font-size:clamp(30px,3.4vw,44px)}
+    #booking .contact-row{padding:15px 0}
+    #booking .contact-value{font-size:clamp(18px,2vw,27px)}
+    .citydoor-lbl:empty{display:none}
+    .citydoor-brand{position:absolute;left:50%;top:85%;transform:translateX(-50%);z-index:3;pointer-events:none;white-space:nowrap;font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.32em;text-indent:.32em;font-size:clamp(11px,2.7vw,42px);background:linear-gradient(180deg,#ffedb5,#eda93f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 9px rgba(0,0,0,.6))}
+    .citydoor-truckmark{position:absolute;left:26.3%;top:52.6%;transform:translate(-50%,-50%) rotate(-2.5deg);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.09em;font-size:clamp(5px,.8vw,13px);color:#17181c}
+    .city-air{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+    .air-plane{position:absolute;top:7%;left:-14%;animation:flyR 78s linear infinite}
+    .air-plane svg{animation:bob 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+    .air-heli{position:absolute;top:17%;left:104%;animation:flyL 58s linear infinite;animation-delay:-22s}
+    .air-heli svg{animation:bob 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+    @keyframes flyR{from{transform:translateX(0)}to{transform:translateX(122vw)}}
+    @keyframes flyL{from{transform:translateX(0)}to{transform:translateX(-122vw)}}
+    @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+    .plush{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+
+    .coin-fountain{position:absolute;left:50.4%;top:44%;z-index:2;pointer-events:none}
+    .coin{position:absolute;left:0;top:0;width:clamp(9px,1.15vw,17px);height:clamp(9px,1.15vw,17px);margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffeeb8,#f3b93e 55%,#c07f16);box-shadow:inset 0 0 0 2px rgba(146,90,10,.55),0 1px 3px rgba(0,0,0,.4);opacity:0;animation:coinburst 8s ease-out infinite;animation-delay:var(--d)}
+    @keyframes coinburst{0%{transform:translate(0,0) rotate(0deg) scale(.45);opacity:0}5%{opacity:1}24%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:1}31%{transform:translate(calc(var(--dx)*1.12),calc(var(--dy) + 26px)) rotate(var(--r)) scale(.92);opacity:0}100%{transform:translate(calc(var(--dx)*1.12),calc(var(--dy) + 26px));opacity:0}}
+    .coin-pile{position:absolute;left:50.4%;top:57.4%;width:clamp(26px,3.4vw,52px);height:clamp(9px,1.1vw,16px);transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffe9a8,#dfa02c 60%,#9c6b12);box-shadow:0 2px 6px rgba(0,0,0,.45);opacity:.92;animation:pilepulse 8s ease-in-out infinite}
+    @keyframes pilepulse{0%,100%{transform:translateX(-50%) scale(1)}7%{transform:translateX(-50%) scale(1.14)}16%{transform:translateX(-50%) scale(1.03)}26%{transform:translateX(-50%) scale(1)}}
+
+    /* Pack 8 v3: the shop floor — compact heads, products up top */
+    #shopPage .section-head{margin-bottom:10px}
+    #shopPage .section-head h2{font-size:clamp(24px,2.6vw,36px)}
+    #shopPage .section-no{display:none}
+    #shopPage .merch-intro{margin-bottom:14px;gap:16px}
+    #shopPage .merch-intro p{font-size:15px;line-height:1.45}
+    #shopPage #merch .eyebrow{display:none}
+    #shopPage #merch .section-head{margin-top:6px}
+    #shopPage{padding-top:30px}
+    #shopPage>section{padding-top:58px}
+    #shopPage section section{padding-top:30px}
+    @media (prefers-reduced-motion: reduce){ .city-air{display:none} .coin{display:none} }
+  </style>
 </head>
 <body>
   <button class="enter" id="enter" aria-label="Enter Youry's website and start background audio">
@@ -475,12 +520,15 @@ footer{display:block;text-align:center}
               <stop offset="0" stop-color="#ffd98a" stop-opacity="0.30"/>
               <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
             </linearGradient>
-            <path id="rAup" d="M 742 1292 C 905 1186, 1062 1108, 1240 1002 C 1330 948, 1372 852, 1388 742" fill="none"/>
-            <path id="rAdn" d="M 1408 748 C 1392 856, 1350 950, 1258 1006 C 1080 1112, 924 1190, 762 1292" fill="none"/>
+            <path id="rAup" d="M 760 1292 C 835 1198, 945 1092, 1052 978 C 1142 882, 1182 792, 1242 702 C 1298 618, 1395 642, 1520 622" fill="none"/>
+            <path id="rAdn" d="M 1528 660 C 1402 680, 1312 655, 1252 740 C 1192 825, 1152 912, 1062 1012 C 952 1132, 848 1228, 792 1292" fill="none"/>
             <path id="rBup" d="M 205 1132 C 285 1062, 345 1008, 385 958" fill="none"/>
             <path id="rBdn" d="M 400 966 C 360 1014, 300 1068, 220 1138" fill="none"/>
-            <path id="rCup" d="M 1352 832 C 1305 745, 1258 660, 1195 560" fill="none"/>
-            <path id="rCdn" d="M 1214 566 C 1276 664, 1322 748, 1370 836" fill="none"/>
+            <path id="rCup" d="M 1505 645 C 1620 690, 1700 760, 1770 880 C 1830 985, 1865 1080, 1885 1180" fill="none"/>
+            <path id="rCdn" d="M 1855 1195 C 1835 1090, 1800 995, 1742 892 C 1675 772, 1598 702, 1492 682" fill="none"/>
+          <path id="pSkate" d="M 690 1215 C 800 1140, 920 1050, 1015 985 C 935 1085, 815 1180, 715 1245 C 700 1232, 692 1224, 690 1215 Z" fill="none"/>
+          <path id="pTravel" d="M 300 1006 C 420 1024, 540 1042, 655 1102 C 545 1076, 425 1052, 305 1032 C 292 1020, 292 1012, 300 1006 Z" fill="none"/>
+          <path id="pWalk" d="M 1475 1052 C 1380 1005, 1290 972, 1248 958 C 1330 990, 1420 1022, 1462 1032 C 1472 1038, 1478 1045, 1475 1052 Z" fill="none"/>
           </defs>
           <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
           <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-10s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
@@ -491,7 +539,38 @@ footer{display:block;text-align:center}
           <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="14s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#rBdn" xlink:href="#rBdn"/></animateMotion></g>
           <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="17s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
           <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="18s" begin="-12s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
+        
+          <g class="plush" opacity="0.97"><animateMotion dur="30s" repeatCount="indefinite"><mpath href="#pSkate" xlink:href="#pSkate"/></animateMotion>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.55s" repeatCount="indefinite"/>
+              <rect x="-17" y="1" width="38" height="5" rx="2.5" fill="#37414f"/><circle cx="-9" cy="9" r="2.8" fill="#14161d"/><circle cx="13" cy="9" r="2.8" fill="#14161d"/>
+              <rect x="-9" y="-8" width="6" height="10" rx="3" fill="#8a5a1d"/><rect x="4" y="-8" width="6" height="10" rx="3" fill="#8a5a1d"/>
+              <ellipse cx="0" cy="-19" rx="11.5" ry="13" fill="#f2c14e"/><circle cx="-4" cy="-36" r="8.6" fill="#f2c14e"/><circle cx="-9" cy="-43" r="3.1" fill="#f2c14e"/><circle cx="2" cy="-44" r="3.1" fill="#f2c14e"/>
+              <path d="M -13 -38 A 9 9 0 0 1 6 -40 L 12 -37 L -12 -34 Z" fill="#d94f30"/>
+              <circle cx="-6" cy="-36" r="1.3" fill="#26221c"/><circle cx="0" cy="-36" r="1.3" fill="#26221c"/>
+            </g></g>
+          <g class="plush" opacity="0.97"><animateMotion dur="46s" repeatCount="indefinite"><mpath href="#pTravel" xlink:href="#pTravel"/></animateMotion>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="0.8s" repeatCount="indefinite"/>
+              <rect x="13" y="-17" width="13" height="17" rx="3" fill="#b5542d"/><rect x="17.5" y="-22" width="4" height="6" rx="2" fill="none" stroke="#7a3a1e" stroke-width="1.6"/><circle cx="17" cy="2.4" r="2.2" fill="#14161d"/><circle cx="23" cy="2.4" r="2.2" fill="#14161d"/>
+              <rect x="-8" y="-7" width="5.6" height="9" rx="2.8" fill="#2e5f4c"/><rect x="3" y="-7" width="5.6" height="9" rx="2.8" fill="#2e5f4c"/>
+              <ellipse cx="0" cy="-18" rx="11" ry="12.6" fill="#7fd1ae"/><circle cx="0" cy="-34" r="8.4" fill="#7fd1ae"/><circle cx="-6" cy="-41" r="3" fill="#7fd1ae"/><circle cx="6" cy="-41" r="3" fill="#7fd1ae"/>
+              <circle cx="-3" cy="-34" r="1.3" fill="#20302a"/><circle cx="3" cy="-34" r="1.3" fill="#20302a"/>
+            </g></g>
+          <g class="plush" opacity="0.97"><animateMotion dur="52s" repeatCount="indefinite"><mpath href="#pWalk" xlink:href="#pWalk"/></animateMotion>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="0.7s" repeatCount="indefinite"/>
+              <ellipse cx="-13" cy="-16" rx="10" ry="11.6" fill="#ef8fb5"/><circle cx="-13" cy="-31" r="7.8" fill="#ef8fb5"/><circle cx="-18" cy="-37" r="2.8" fill="#ef8fb5"/><circle cx="-8" cy="-37" r="2.8" fill="#ef8fb5"/>
+              <circle cx="-15.5" cy="-31" r="1.2" fill="#33222b"/><circle cx="-10.5" cy="-31" r="1.2" fill="#33222b"/>
+              <ellipse cx="13" cy="-15" rx="9.6" ry="11" fill="#8fb8ef"/><circle cx="13" cy="-29.6" r="7.5" fill="#8fb8ef"/><circle cx="8" cy="-35.6" r="2.7" fill="#8fb8ef"/><circle cx="18" cy="-35.6" r="2.7" fill="#8fb8ef"/>
+              <circle cx="10.5" cy="-29.6" r="1.2" fill="#22303f"/><circle cx="15.5" cy="-29.6" r="1.2" fill="#22303f"/>
+            </g></g>
         </svg>
+      <div class="city-air" aria-hidden="true">
+        <div class="air-plane"><svg viewBox="0 0 120 40" width="92" height="31"><path d="M4 23 L38 19 L57 7 L64 7 L56 19 L90 16 L117 20.5 L90 25 L57 25 L64 34 L57 34 L39 25 L12 27 Z" fill="#e9eef5"/><circle cx="98" cy="20" r="2.2" fill="#ff5a4a"><animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/></circle></svg></div>
+        <div class="air-heli"><svg viewBox="0 0 110 46" width="76" height="32"><g><line x1="14" y1="7" x2="96" y2="7" stroke="#cfd8e3" stroke-width="2.4"><animateTransform attributeName="transform" type="rotate" from="0 55 7" to="360 55 7" dur="0.28s" repeatCount="indefinite"/></line></g><ellipse cx="48" cy="24" rx="17" ry="10.5" fill="#232a35"/><path d="M63 21 L96 15 L97 20 L65 27 Z" fill="#232a35"/><rect x="86" y="10" width="4" height="12" fill="#232a35"/><rect x="36" y="33" width="24" height="3" rx="1.5" fill="#39424f"/><circle cx="42" cy="23" r="3.4" fill="#ffd98a" opacity="0.9"/></svg></div>
+      </div>
+      <div class="citydoor-brand" aria-hidden="true">SALUTE MY PRODUCT</div>
+      <div class="citydoor-truckmark" aria-hidden="true">SECURITY</div>
+      <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:4px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:0px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div><span class="coin-pile" aria-hidden="true"></span>
+
         </div>
       </div>
       <p class="citydoor-hint">Every building is a business. Tap one to step up to its door.</p>
@@ -516,7 +595,7 @@ footer{display:block;text-align:center}
         <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-b-shush.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>The Record Label</strong><em>Every song lives here.</em></span></a>
         <a class="cityshow-slide tap-sound" href="#shop"><img src="assets/city-b-castle.webp" alt="The Castle Quarter — the Shop"><span class="cityshow-cap"><span class="cityshow-kick">One door · Two houses</span><strong>The Shop</strong><em>SHUSH + &rsquo;Cause I Care, under one golden roof.</em></span></a>
         <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-b-crystal.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#city"><img src="assets/city-jeep.webp" alt="The orange security jeep"><span class="cityshow-cap"><span class="cityshow-kick">On post</span><strong>Security</strong><em>The tower stands guard. The jeep never leaves.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="#city"><img src="assets/city-jeep.webp" alt="The orange security jeep"><span class="cityshow-cap"><span class="cityshow-kick">The tower</span><strong>LKAJ Security</strong><em>Security services for the whole city.</em></span></a>
         <a class="cityshow-slide tap-sound" href="#city"><img src="assets/city-g-artist.webp" alt="The Artist — KareLess INK"><span class="cityshow-cap"><span class="cityshow-kick">First tenant</span><strong>KareLess INK</strong><em>The city&rsquo;s ink, downtown.</em></span></a>
       </div>
       <div class="hero-shade"></div>
@@ -724,7 +803,7 @@ footer{display:block;text-align:center}
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2>Wear The <span class="outline">Music</span></h2></div><span class="section-no">02</span></header>
       <div class="merch-intro">
         <p>Pieces built from the records. Tap a piece to read its story.</p>
-        <a class="btn shop-btn tap-sound" href="#shop">Shop All Merch →</a>
+        
       </div>
       <div class="merch-grid">
         <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
@@ -775,266 +854,211 @@ footer{display:block;text-align:center}
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset, In Its Case</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual play-card tap-sound" href="#play">
-          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
-          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
-          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
-        </a>
+        
       </div>
     </section>
       <div class="merch-grid">
-        <a class="product product-visual play-card tap-sound" href="#play">
-          <div class="product-photo"><img src="assets/mascot-hero-poster.jpg" alt="The white SHUSH plushie in a black SHUSH hoodie, holding the monogram backpack"></div>
-          <div class="product-top"><span class="product-num">Play</span><span class="product-status">The Game · 150 Missions</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road</h3><p class="product-desc">Free the plushies. Break the crystals. Forge the key.</p></div>
-          <div class="product-bottom"><strong class="price">Free to Play</strong><span class="product-arrow">→</span></div>
-        </a>
+        
         <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
           <div class="product-photo"><img src="shush-bst-black.webp" alt="Black fur coat back with the crying-eyes SHUSH emblem"></div>
-          <div class="product-top"><span class="product-num">01</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">09</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">Blood, Sweat and Tears — Fur Coat</h3></div>
           <div class="product-bottom"><strong class="price">$350</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-black">
           <div class="product-photo"><img src="shush-fur-jacket-black-v2-front.webp" alt="Women\u2019s cropped black faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
-          <div class="product-top"><span class="product-num">02</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">10</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Black</h3></div>
           <div class="product-bottom"><strong class="price">$275</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-white">
           <div class="product-photo"><img src="shush-fur-jacket-white-v2-front.webp" alt="Women\u2019s cropped white faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
-          <div class="product-top"><span class="product-num">03</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">11</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — White</h3></div>
           <div class="product-bottom"><strong class="price">$275</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-lightgray">
           <div class="product-photo"><img src="shush-fur-jacket-lightgray-v2-front.webp" alt="Women\u2019s cropped light gray faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
-          <div class="product-top"><span class="product-num">04</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">12</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Light Gray</h3></div>
           <div class="product-bottom"><strong class="price">$275</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-darkbrown">
           <div class="product-photo"><img src="shush-fur-jacket-darkbrown-v2-front.webp" alt="Women\u2019s cropped dark brown faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
-          <div class="product-top"><span class="product-num">05</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">13</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Dark Brown</h3></div>
           <div class="product-bottom"><strong class="price">$275</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-cream">
           <div class="product-photo"><img src="shush-fur-jacket-cream-v2-front.webp" alt="Women\u2019s cropped cream faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
-          <div class="product-top"><span class="product-num">06</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">14</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Cream</h3></div>
           <div class="product-bottom"><strong class="price">$275</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-duffle">
           <div class="product-photo"><img src="assets/shush-duffle-cream.webp" alt="Cream wool SHUSH duffle bag with the name embroidered in black thread, a real metal zipper through the word and a brass SHUSH lock on the bag"></div>
-          <div class="product-top"><span class="product-num">07</span><span class="product-status">Only 10 Made</span></div>
+          <div class="product-top"><span class="product-num">15</span><span class="product-status">Only 10 Made</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3><p class="product-desc">A collector piece built to carry the weight of the movement.</p></div>
           <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-backpack">
           <div class="product-photo"><img src="assets/shush-backpack-black.webp" alt="Black canvas SHUSH backpack covered in the all-over SHUSH monogram with one oversized orange SHUSH signature on the front pocket"></div>
-          <div class="product-top"><span class="product-num">08</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">16</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Monogram Backpack</h3><p class="product-desc">Our own monogram, built from the word itself.</p></div>
           <div class="product-bottom"><strong class="price">$175</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-cap">
           <div class="product-photo"><img src="assets/shush-cap-cream.webp" alt="Cream felted wool SHUSH cap with the full word SHUSH embroidered in black across the crown and a real metal zipper underneath"></div>
-          <div class="product-top"><span class="product-num">09</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">17</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Wool Cap</h3><p class="product-desc">The full word, embroidered. The bag DNA, on your head.</p></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-zip-hoodies">
           <div class="product-photo"><img src="shush-zip-hoodie-black.webp" alt="SHUSH zip-up hoodie in Black — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right"></div>
-          <div class="product-top"><span class="product-num">10</span><span class="product-status">6 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">18</span><span class="product-status">6 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Zip Hoodie</h3></div>
           <div class="product-bottom"><strong class="price">$95</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-dark-grey">
-          <div class="product-photo"><img src="shush-fitted-hat-dark-grey-limited.webp" alt="Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">11</span><span class="product-status">SHUSH Collection</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Dark Grey</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-fitted-white">
-          <div class="product-photo"><img src="shush-fitted-hat-white-limited.webp" alt="White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">12</span><span class="product-status">SHUSH Collection</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — White</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
+        
+        
         <a class="product product-visual tap-sound" href="#product-shush-fitted-forest-green">
           <div class="product-photo"><img src="shush-fitted-hat-forest-green-limited.webp" alt="Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side"></div>
-          <div class="product-top"><span class="product-num">13</span><span class="product-status">Only 10 Made</span></div>
+          <div class="product-top"><span class="product-num">19</span><span class="product-status">Only 10 Made</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Forest Green</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound black" href="#product-shush-fur-bucket-black">
           <div class="product-photo"><img src="fur-bucket-black-gems.webp" alt="Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim"></div>
-          <div class="product-top"><span class="product-num">14</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">20</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Black</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-cream">
           <div class="product-photo"><img src="fur-bucket-cream-gems.webp" alt="Cream faux-fur SHUSH bucket hat with a black stacked SHUSH logo, clear crystal gem dangle and small gems along the front brim"></div>
-          <div class="product-top"><span class="product-num">15</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">21</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Cream</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-pink">
           <div class="product-photo"><img src="fur-bucket-pink-gems.webp" alt="Pink faux-fur SHUSH bucket hat with a white dripping logo, pink gem dangle and small pink gems along the front brim"></div>
-          <div class="product-top"><span class="product-num">16</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">22</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Pink</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-leopard">
           <div class="product-photo"><img src="shush-fur-bucket-leopard-gems.webp" alt="Leopard-print faux-fur SHUSH bucket hat with a clean black dripping logo face, amber gem dangle and small amber gems along the front brim"></div>
-          <div class="product-top"><span class="product-num">17</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">23</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Leopard</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product black tap-sound" href="#product-shush-dad-hat">
-          <div class="product-top"><span class="product-num">18</span><span class="product-color">Black</span></div>
+          <div class="product-top"><span class="product-num">24</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH — Hat</h3><p class="product-desc">An everyday signal for people who move with quiet purpose.</p></div>
           <div class="product-bottom"><strong class="price">$29.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-boxer-briefs">
           <div class="product-photo"><img src="shush-boxer-brief-black.webp" alt="SHUSH fitted boxer brief in black — plain solid black, wide waistband repeating SHUSH in orange dripping letters"></div>
-          <div class="product-top"><span class="product-num">19</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">25</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Boxer Briefs — 3-Pack</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-hipsters">
           <div class="product-photo"><img src="shush-hipster-pink.webp" alt="SHUSH women's hipster in Pink — SHUSH waistband, zipped-word mark on the hip"></div>
-          <div class="product-top"><span class="product-num">20</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">26</span><span class="product-status">12 Colors · Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Hipster</h3></div>
           <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-tee">
-          <div class="product-photo"><img src="wear-the-music-tee-black-engraved.webp" alt="Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">21</span><span class="product-status">3 Colors · Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee</h3></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound black" href="#product-wear-music-tee-black">
-          <div class="product-photo"><img src="wear-the-music-tee-black-engraved.webp" alt="Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">22</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Black (Engraved)</h3></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-wear-music-tee-dark-green">
-          <div class="product-photo"><img src="wear-the-music-tee-dark-green.webp" alt="Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">23</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Dark Green</h3></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-wear-music-tee-white">
-          <div class="product-photo"><img src="wear-the-music-tee-white.webp" alt="White T-shirt with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">24</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — White</h3></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound black" href="#product-wear-music-hoodie-black">
-          <div class="product-photo"><img src="wear-the-music-hoodie-black-engraved.webp" alt="Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">25</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Black (Engraved)</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-wear-music-hoodie-dark-green">
-          <div class="product-photo"><img src="wear-the-music-hoodie-dark-green.webp" alt="Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">26</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Dark Green</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-wear-music-hoodie-white">
-          <div class="product-photo"><img src="wear-the-music-hoodie-white.webp" alt="White hoodie with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">27</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — White</h3></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
-        </a>
+        
+        
+        
+        
+        
+        
+        
         <a class="product product-visual black tap-sound" href="#product-shush-tee">
           <div class="product-photo"><img src="shush-tee.webp" alt="Black T-shirt with the large orange SHUSH face print across the chest — dripping letters, crying eyes and a zipper mouth"></div>
-          <div class="product-top"><span class="product-num">28</span><span class="product-color">Black</span></div>
+          <div class="product-top"><span class="product-num">27</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH — T-Shirt</h3><p class="product-desc">The skull turns hidden pressure into a symbol of survival.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product black tap-sound" href="#product-shush-hoodie">
-          <div class="product-top"><span class="product-num">29</span><span class="product-color">Black</span></div>
+          <div class="product-top"><span class="product-num">28</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH — Hoodie</h3><p class="product-desc">Warmth, weight and the courage to carry what went unsaid.</p></div>
           <div class="product-bottom"><strong class="price">$49.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-cause-gold-pulse">
           <div class="product-photo"><img src="cause-gold-pulse-black.webp" alt="Black heavyweight tee with the gold pulse-heart line embroidered in raised gold thread"></div>
-          <div class="product-top"><span class="product-num">30</span><span class="product-color">Luxury</span></div>
+          <div class="product-top"><span class="product-num">29</span><span class="product-color">Luxury</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — Gold Pulse</h3><p class="product-desc">A heartbeat in gold thread — the promise, stitched.</p></div>
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-cause-matte-heart">
           <div class="product-photo"><img src="cause-matte-heart-black.webp" alt="Black heavyweight tee with a soft raised chenille heart stitched on the chest"></div>
-          <div class="product-top"><span class="product-num">31</span><span class="product-color">Luxury</span></div>
+          <div class="product-top"><span class="product-num">30</span><span class="product-color">Luxury</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — Matte Heart</h3><p class="product-desc">A heart you can feel — chenille, stitched, kept close.</p></div>
           <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-cause-3pack">
           <div class="product-photo"><img src="cause-luxury-package.webp" alt="The Cause I Care 3-Pack keepsake box with gold tissue"></div>
-          <div class="product-top"><span class="product-num">32</span><span class="product-color">Set of Three</span></div>
+          <div class="product-top"><span class="product-num">31</span><span class="product-color">Set of Three</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — The 3-Pack</h3><p class="product-desc">Gold Pulse in black, burgundy, and cream — boxed.</p></div>
           <div class="product-bottom"><strong class="price">$99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-cause-luxury">
           <div class="product-photo"><img src="cause-i-care-luxury.webp" alt="White T-shirt with a black serif Cause I Care chest print, the C drawn with a fine heart outline"></div>
-          <div class="product-top"><span class="product-num">33</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">32</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — The Promise Tee</h3><p class="product-desc">A quiet promise, carried where the world can see it.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="cause-shop-card tap-sound" href="#product-cause-heart">
-          <div class="product-top"><span class="product-num">34</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">33</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">Cause I Care — Heart</h3><p class="product-desc">The heart of a promise: stay present, even when love gets hard.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-share-luxury">
           <div class="product-photo"><img src="share-the-love-luxury.webp" alt="White T-shirt laid flat with a small black laurel wreath and Share The Love print at the left chest"></div>
-          <div class="product-top"><span class="product-num">35</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">34</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">Share The Love — Luxury</h3><p class="product-desc">Wear the belief that love can still pull people together.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product white tap-sound" href="#product-share-graffiti">
-          <div class="product-top"><span class="product-num">36</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
+          <div class="product-top"><span class="product-num">35</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
           <div class="product-copy"><h3 class="product-name">Share The Love — Graffiti</h3><p class="product-desc">A street-born message made loud enough to cross every wall.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual white tap-sound" href="#product-if-i-fall">
           <div class="product-photo"><img src="if-i-fall-rise-up.webp" alt="White T-shirt with a small black up-arrow and If I Fall print at the left chest"></div>
-          <div class="product-top"><span class="product-num">37</span><span class="product-color">White</span></div>
+          <div class="product-top"><span class="product-num">36</span><span class="product-color">White</span></div>
           <div class="product-copy"><h3 class="product-name">If I Fall — Rise Up</h3><p class="product-desc">A reminder that falling never gets the final word.</p></div>
           <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-sunset">
           <div class="product-photo"><img src="shush-shorts-sunset.webp" alt="Women\u2019s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
-          <div class="product-top"><span class="product-num">38</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">37</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset Ombré</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-aqua">
           <div class="product-photo"><img src="shush-shorts-aqua.webp" alt="Women\u2019s tie-dye denim cutoff shorts in a teal and white aqua marble wash with a silver chain of clear crystal gem drops and a small white SHUSH by the front pocket"></div>
-          <div class="product-top"><span class="product-num">39</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">38</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Aqua Marble</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-acid">
           <div class="product-photo"><img src="shush-shorts-acid.webp" alt="Women\u2019s black acid-wash denim cutoff shorts with bleach splatter, double-button waist, black chain with amber gem charms and orange SHUSH at the front hem"></div>
-          <div class="product-top"><span class="product-num">40</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">39</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Acid Black</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-grape">
           <div class="product-photo"><img src="shush-shorts-grape.webp" alt="Women\u2019s denim cutoff shorts in a grape-purple marble tie-dye wash with a frayed hem, a small white SHUSH by the front pocket and a silver chain of clear crystal gem drops at the belt loop"></div>
-          <div class="product-top"><span class="product-num">41</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-top"><span class="product-num">40</span><span class="product-status">Coming Soon</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Grape Marble</h3></div>
           <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
         </a>
         <a class="product product-visual tap-sound" href="#product-shush-ski-mask">
           <div class="product-photo"><img src="shush-ski-mask.webp" alt="Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth"></div>
-          <div class="product-top"><span class="product-num">42</span><span class="product-color">Black</span></div>
+          <div class="product-top"><span class="product-num">41</span><span class="product-color">Black</span></div>
           <div class="product-copy"><h3 class="product-name">SHUSH Ski Mask</h3><p class="product-desc">The crying eyes and zipper mouth turn silence into armor.</p></div>
           <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
         </a>
@@ -2405,7 +2429,7 @@ footer{display:block;text-align:center}
   <script id="citydoor-script">
   (function(){
     var ROOMS = {
-      security: {x:31.9, y:32.4, short:"SECURITY", name:"The Stone Tower", company:"SECURITY",
+      security: {x:31.9, y:32.4, short:"LKAJ SECURITY", name:"LKAJ Security Services LLC", company:"SECURITY — THE STONE TOWER",
                  img:"assets/city-b-security.webp", target:null,
                  line:"The tower stands guard over the whole city, and the orange jeep stays parked out front — tap it on the board.",
                  greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"Holds this door day and night. The city's first employee — collectible in this building's store."}},
@@ -2421,9 +2445,9 @@ footer{display:block;text-align:center}
                  img:"assets/city-b-shush.webp", target:"#label",
                  line:"The tallest building in the city — because the music is the tallest thing we do. Every song lives here, under the Salute My Product record label. One day, the artists this city believes in get towers of their own.",
                  greeter:{img:"assets/city-g-producer.webp", name:"The Producer", sub:"Headphones on, vinyl in paw. She runs the label floor in the tallest tower in the city."}},
-      jeep:     {x:29.6, y:52.4, short:"THE JEEP", name:"The Security Jeep", company:"SECURITY — ON POST", mini:true,
+      jeep:     {x:29.6, y:52.4, short:"", name:"SECURITY", company:"LKAJ SECURITY SERVICES LLC", mini:true,
                  img:"assets/city-jeep.webp", target:null,
-                 line:"The orange jeep never leaves its post in front of the Security Building. When this jeep rolls, the city knows somebody's working.",
+                 line:"The armored truck never leaves its post in front of the LKAJ tower — SECURITY lettered on its doors. When this truck rolls, the city knows somebody's working.",
                  greeter:{img:"assets/city-g-doorman.webp", name:"The Doorman", sub:"\u201CKeys are with me.\u201D"}},
       tattoo:   {x:66.0, y:60.0, short:"KARELESS INK", name:"KareLess INK", company:"TATTOO — FIRST TENANT",
                  img:"assets/city-g-artist.webp", target:null,
@@ -2490,7 +2514,7 @@ footer{display:block;text-align:center}
       b.setAttribute("aria-label", r.name + " — " + r.company);
       var dot = document.createElement("span"); dot.className = "citydoor-dot";
       var lbl = document.createElement("span"); lbl.className = "citydoor-lbl"; lbl.textContent = r.short;
-      b.appendChild(dot); b.appendChild(lbl);
+      b.appendChild(dot); if (r.short) b.appendChild(lbl);
       b.addEventListener("click", function(){
         b.classList.remove("squash"); void b.offsetWidth; b.classList.add("squash");
         puff(r.x, r.y);
