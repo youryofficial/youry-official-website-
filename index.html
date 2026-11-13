@@ -501,16 +501,22 @@ footer{display:block;text-align:center}
     .cityshow{height:min(64vh,600px);min-height:360px}
     .cityshow-slide{width:min(84vw,400px);top:50%}
   </style>
+  <style>
+    /* Pack 10.9 — room-top diet (Youry's laptop review, Nov 13): room headers stop eating the first screen */
+    .catalog-page>section:first-of-type{padding-top:32px;padding-bottom:24px}
+    .catalog-page>section{padding-top:44px}
+    .product-detail-page>section:first-of-type{padding-top:32px}
+    .catalog-page .section-head{margin-bottom:26px}
+    .ticker{padding:10px 0}
+    /* Pack 10.10 — glowing building signs restored (Youry's ruling, Nov 13) + no enter gate (Ceci's call) */
+    .citydoor-signs{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+    .citydoor-signs use{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .sg-halo{stroke:#17e0cf;opacity:.30;filter:blur(5px)}
+    .sg-mid{stroke:#45f2e2;opacity:.85}
+    .sg-core{stroke:#eafffa}
+  </style>
 </head>
 <body>
-  <button class="enter" id="enter" aria-label="Enter Youry's website and start background audio">
-    <span class="enter-inner">
-      <span class="enter-word">Tap to</span>
-      <span class="enter-word outline">Enter</span>
-      <span class="enter-note">Sound on</span>
-      <span class="enter-pulse"></span>
-    </span>
-  </button>
 
   <nav aria-label="Primary navigation">
     <a class="logo tap-sound" href="#top">YOURY</a>
@@ -546,6 +552,18 @@ footer{display:block;text-align:center}
           <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-25" y="-23.8" width="50" height="26.3"/><animate attributeName="opacity" values="0;0.9;0.9" keyTimes="0;0.12;1" dur="12s" begin="-11s" repeatCount="indefinite"/><animateMotion dur="12s" begin="-11s" repeatCount="indefinite" rotate="auto"><mpath href="#hwyDn" xlink:href="#hwyDn"/></animateMotion></g>
           <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-25" y="-25.6" width="50" height="28.1"/><animateMotion dur="10s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
           <g opacity="0.9"><ellipse cx="0" cy="2.5" rx="30" ry="11" fill="url(#pshadow)"/><ellipse cx="0" cy="2.5" rx="17" ry="6.5" fill="#05070c" opacity="0.55"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-25" y="-26.3" width="50" height="28.8"/><animateMotion dur="11s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
+        </svg>
+        <svg class="citydoor-signs" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <g id="sign-clef"><path d="M59 12 C70 19 69 33 60 40 C49 48 46 62 47 80 C48 95 50 105 50 114 C50 136 49 150 41 161 C33 172 20 169 21 158 C22 149 32 145 39 150"/><path d="M74 114 A24 24 0 1 1 50 90 A17.5 17.5 0 1 0 67.5 114"/></g>
+            <g id="sign-bag"><path d="M24 40 H76 L81 91 Q81.5 100 72.5 100 H27.5 Q18.5 100 19 91 Z"/><path d="M37 41 C37 19 63 19 63 41"/></g>
+            <g id="sign-shield"><path d="M50 6 L88 19 V50 C88 78 72 94 50 104 C28 94 12 78 12 50 V19 Z"/><path d="M33 52 L45 64 L68 38"/></g>
+            <g id="sign-drop"><path d="M50 12 C50 12 84 62 84 92 A34 34 0 1 1 16 92 C16 62 50 12 50 12 Z"/><path d="M35 92 A15 15 0 0 0 50 107"/></g>
+          </defs>
+          <g transform="translate(1478 46) scale(0.46)"><use href="#sign-clef" class="sg-halo" stroke-width="17.4"/><use href="#sign-clef" class="sg-mid" stroke-width="8.3"/><use href="#sign-clef" class="sg-core" stroke-width="3.9"/></g>
+          <g transform="translate(575 307) scale(0.74)"><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g>
+          <g transform="translate(499 825) scale(0.84)"><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g>
+          <g transform="translate(1254 670) scale(0.54)"><use href="#sign-drop" class="sg-halo" stroke-width="14.8"/><use href="#sign-drop" class="sg-mid" stroke-width="7.0"/><use href="#sign-drop" class="sg-core" stroke-width="3.3"/></g>
         </svg>
       <div class="city-air" aria-hidden="true">
         <div class="air-plane"><img src="assets/city-jet.png" alt="" width="640" height="179"></div>
@@ -2183,11 +2201,9 @@ footer{display:block;text-align:center}
           resumeAmbient();
         });
       }
-      enter.addEventListener('click',function(){
-        safePlay(ambientAudio).catch(function(){showToast('Tap the sound button to start audio')});
-        enter.classList.add('is-gone');
-        setTimeout(function(){enter.hidden=true},850);
-      });
+      var unlockAudio=function(){document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio);safePlay(ambientAudio).catch(function(){})};
+      document.addEventListener('pointerdown',unlockAudio);
+      document.addEventListener('keydown',unlockAudio);
       soundToggle.addEventListener('click',function(){ambientWanted=!ambientWanted;soundToggle.dataset.muted=String(!ambientWanted);soundToggle.setAttribute('aria-label',ambientWanted?'Mute background sound':'Play background sound');soundToggle.title=ambientWanted?'Mute background sound':'Play background sound';if(ambientWanted)resumeAmbient();else pauseAmbient()});
       document.querySelectorAll('.tap-sound').forEach(function(el){el.addEventListener('click',playTap)});
       function fmt(n){if(!isFinite(n))return '0:00';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
