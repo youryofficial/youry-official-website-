@@ -464,11 +464,13 @@ footer{display:block;text-align:center}
     @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
     .plush{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 
-    .coin-fountain{position:absolute;left:50.4%;top:44%;z-index:2;pointer-events:none}
-    .coin{position:absolute;left:0;top:0;width:clamp(9px,1.15vw,17px);height:clamp(9px,1.15vw,17px);margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffeeb8,#f3b93e 55%,#c07f16);box-shadow:inset 0 0 0 2px rgba(146,90,10,.55),0 1px 3px rgba(0,0,0,.4);opacity:0;animation:coinburst 8s ease-out infinite;animation-delay:var(--d)}
-    @keyframes coinburst{0%{transform:translate(0,0) rotate(0deg) scale(.45);opacity:0}5%{opacity:1}24%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:1}31%{transform:translate(calc(var(--dx)*1.12),calc(var(--dy) + 26px)) rotate(var(--r)) scale(.92);opacity:0}100%{transform:translate(calc(var(--dx)*1.12),calc(var(--dy) + 26px));opacity:0}}
-    .coin-pile{position:absolute;left:50.4%;top:57.4%;width:clamp(26px,3.4vw,52px);height:clamp(9px,1.1vw,16px);transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffe9a8,#dfa02c 60%,#9c6b12);box-shadow:0 2px 6px rgba(0,0,0,.45);opacity:.92;animation:pilepulse 8s ease-in-out infinite}
-    @keyframes pilepulse{0%,100%{transform:translateX(-50%) scale(1)}7%{transform:translateX(-50%) scale(1.14)}16%{transform:translateX(-50%) scale(1.03)}26%{transform:translateX(-50%) scale(1)}}
+    .coin-fountain{position:absolute;left:50.4%;top:50.5%;z-index:2;pointer-events:none}
+    .coin-fountain::before{content:"";position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.4) 0%,rgba(255,190,60,.13) 45%,rgba(255,190,60,0) 70%);opacity:0;animation:fountainglow 8s ease-out infinite}
+    @keyframes fountainglow{0%{opacity:0;transform:scale(.5)}6%{opacity:.5;transform:scale(.95)}20%{opacity:0;transform:scale(1.15)}100%{opacity:0;transform:scale(1.15)}}
+    .coin{position:absolute;left:0;top:0;width:clamp(11px,1.35vw,20px);height:clamp(11px,1.35vw,20px);margin:-10px 0 0 -10px;border-radius:50%;background:url("assets/coin.png") center/cover no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) brightness(1.12) saturate(1.15);opacity:0;animation:coinburst 8s ease-out infinite;animation-delay:var(--d)}
+    .coin::after{content:"";position:absolute;left:6%;top:0%;width:56%;height:56%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 68%);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);opacity:0;animation:glintflash 8s linear infinite;animation-delay:var(--d)}
+    @keyframes glintflash{0%,9%{opacity:0;transform:scale(.35) rotate(0deg)}15%{opacity:.95;transform:scale(1) rotate(35deg)}24%,100%{opacity:0;transform:scale(.5) rotate(70deg)}}
+    @keyframes coinburst{0%{transform:translate(0,0) rotate(0deg) scale(.18);opacity:0}5%{opacity:1}13%{transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55)) rotate(calc(var(--r)*.55)) scale(1.14);opacity:1}25%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:1}33%{transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 30px)) rotate(var(--r)) scale(.9);opacity:0}100%{transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + 30px)) rotate(var(--r)) scale(.9);opacity:0}}
 
     /* Pack 8 v3: the shop floor — compact heads, products up top */
     #shopPage .section-head{margin-bottom:10px}
@@ -481,7 +483,17 @@ footer{display:block;text-align:center}
     #shopPage{padding-top:30px}
     #shopPage>section{padding-top:58px}
     #shopPage section section{padding-top:30px}
-    @media (prefers-reduced-motion: reduce){ .city-air{display:none} .coin{display:none} }
+    @media (prefers-reduced-motion: reduce){ .city-air{display:none} .coin{display:none} .coin-fountain::before{display:none} }
+  </style>
+
+  <style>
+    /* Pack 9 — living city pass (Youry's live review, Nov 12 eve): real jet, plush cast, street-true traffic, quieter type */
+    .air-plane img{width:clamp(88px,11.5vw,158px);height:auto;display:block;animation:bob 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+    h2{font-size:clamp(23px,3.2vw,42px);font-weight:800;letter-spacing:-.028em;line-height:.9}
+    .section-head{margin-bottom:clamp(26px,4.2vw,50px)}
+    .section-no{font-size:clamp(15px,1.8vw,24px);opacity:.55}
+    #booking .section-head h2{font-size:clamp(22px,2.6vw,34px)}
+    #shopPage .section-head h2{font-size:clamp(20px,2.1vw,29px)}
   </style>
 </head>
 <body>
@@ -516,60 +528,50 @@ footer{display:block;text-align:center}
         <img class="citydoor-board" src="assets/city-board.webp" alt="The Salute My Product city at dusk — six landmark buildings, one city" fetchpriority="high">
         <svg class="citydoor-traffic" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
           <defs>
-            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#ffd98a" stop-opacity="0.30"/>
-              <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
-            </linearGradient>
-            <path id="rAup" d="M 760 1292 C 835 1198, 945 1092, 1052 978 C 1142 882, 1182 792, 1242 702 C 1298 618, 1395 642, 1520 622" fill="none"/>
-            <path id="rAdn" d="M 1528 660 C 1402 680, 1312 655, 1252 740 C 1192 825, 1152 912, 1062 1012 C 952 1132, 848 1228, 792 1292" fill="none"/>
-            <path id="rBup" d="M 205 1132 C 285 1062, 345 1008, 385 958" fill="none"/>
-            <path id="rBdn" d="M 400 966 C 360 1014, 300 1068, 220 1138" fill="none"/>
-            <path id="rCup" d="M 1505 645 C 1620 690, 1700 760, 1770 880 C 1830 985, 1865 1080, 1885 1180" fill="none"/>
-            <path id="rCdn" d="M 1855 1195 C 1835 1090, 1800 995, 1742 892 C 1675 772, 1598 702, 1492 682" fill="none"/>
-          <path id="pSkate" d="M 690 1215 C 800 1140, 920 1050, 1015 985 C 935 1085, 815 1180, 715 1245 C 700 1232, 692 1224, 690 1215 Z" fill="none"/>
-          <path id="pTravel" d="M 300 1006 C 420 1024, 540 1042, 655 1102 C 545 1076, 425 1052, 305 1032 C 292 1020, 292 1012, 300 1006 Z" fill="none"/>
-          <path id="pWalk" d="M 1475 1052 C 1380 1005, 1290 972, 1248 958 C 1330 990, 1420 1022, 1462 1032 C 1472 1038, 1478 1045, 1475 1052 Z" fill="none"/>
+            <radialGradient id="pshadow"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".7" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <path id="rAup" d="M 996 1280 C 1085 1205, 1170 1145, 1230 1100 C 1300 1050, 1338 985, 1325 920 C 1310 858, 1272 812, 1228 768 C 1212 730, 1192 700, 1182 672" fill="none"/>
+            <path id="rAdn" d="M 1110 672 C 1122 700, 1130 722, 1148 752 C 1180 800, 1228 855, 1248 925 C 1268 995, 1245 1040, 1150 1085 C 1060 1128, 960 1170, 885 1218 C 855 1245, 840 1262, 828 1280" fill="none"/>
+            <path id="rBup" d="M 490 742 C 545 838, 640 935, 730 980 C 835 1014, 985 1012, 1120 992" fill="none"/>
+            <path id="rBdn" d="M 1128 1016 C 990 1034, 840 1030, 738 996 C 645 950, 552 858, 498 764" fill="none"/>
+            <path id="rCup" d="M 1078 1268 C 1165 1230, 1250 1202, 1330 1188 C 1365 1182, 1390 1180, 1408 1184" fill="none"/>
+            <path id="rCdn" d="M 1418 1208 C 1398 1202, 1372 1204, 1338 1212 C 1258 1226, 1175 1252, 1095 1278" fill="none"/>
+          <path id="pSkate" d="M 520 790 C 560 860, 640 935, 730 982 C 800 1008, 900 1038, 985 1048 C 1025 1052, 1060 1050, 1095 1045 C 1000 1070, 880 1064, 762 1020 C 668 978, 582 892, 532 818 C 527 806, 522 797, 520 790 Z" fill="none"/>
+          <path id="pTravel" d="M 588 870 C 612 905, 628 928, 655 955 C 685 982, 712 990, 742 988 C 712 1006, 682 1008, 652 985 C 625 962, 602 918, 594 886 C 592 879, 590 874, 588 870 Z" fill="none"/>
+          <path id="pWalk" d="M 1478 1084 C 1540 1088, 1610 1090, 1680 1094 C 1615 1100, 1545 1100, 1488 1094 C 1484 1091, 1480 1087, 1478 1084 Z" fill="none"/>
           </defs>
-          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
-          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="19s" begin="-10s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
-          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="23s" begin="-17s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
-          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="21s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
-          <g opacity="0.92"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="21s" begin="-15s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
-          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="13s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rBup" xlink:href="#rBup"/></animateMotion></g>
-          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="14s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#rBdn" xlink:href="#rBdn"/></animateMotion></g>
-          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="17s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
-          <g opacity="0.9"><polygon points="20,-6 64,0 20,6" fill="url(#beam)"/><rect x="-19" y="-7" width="38" height="14" rx="6" fill="#14161d" stroke="rgba(255,190,90,.4)"/><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#2b3242"/><circle cx="19" cy="0" r="3.6" fill="#ffd98a"/><circle cx="19" cy="0" r="8.5" fill="#ffd98a" opacity="0.28"/><circle cx="-19" cy="0" r="2.8" fill="#ff5a4a" opacity="0.85"/><animateMotion dur="18s" begin="-12s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
+          <g opacity="0.92"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="19s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="19s" begin="-10s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="23s" begin="-17s" repeatCount="indefinite" rotate="auto"><mpath href="#rAup" xlink:href="#rAup"/></animateMotion></g>
+          <g opacity="0.92"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="21s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
+          <g opacity="0.92"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="21s" begin="-15s" repeatCount="indefinite" rotate="auto"><mpath href="#rAdn" xlink:href="#rAdn"/></animateMotion></g>
+          <g opacity="0.9"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="13s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rBup" xlink:href="#rBup"/></animateMotion></g>
+          <g opacity="0.9"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-sedan.png" xlink:href="assets/car-sedan.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="14s" begin="-9s" repeatCount="indefinite" rotate="auto"><mpath href="#rBdn" xlink:href="#rBdn"/></animateMotion></g>
+          <g opacity="0.9"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-coupe.png" xlink:href="assets/car-coupe.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="10s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#rCup" xlink:href="#rCup"/></animateMotion></g>
+          <g opacity="0.9"><ellipse cx="0" cy="1.5" rx="25" ry="10" fill="url(#pshadow)"/><image href="assets/car-suv.png" xlink:href="assets/car-suv.png" x="-23" y="-10.5" width="46" height="21"/><animateMotion dur="11s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#rCdn" xlink:href="#rCdn"/></animateMotion></g>
         
           <g class="plush" opacity="0.97"><animateMotion dur="30s" repeatCount="indefinite"><mpath href="#pSkate" xlink:href="#pSkate"/></animateMotion>
+            <ellipse cx="1" cy="2.5" rx="24" ry="5.5" fill="url(#pshadow)"/>
             <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.55s" repeatCount="indefinite"/>
-              <rect x="-17" y="1" width="38" height="5" rx="2.5" fill="#37414f"/><circle cx="-9" cy="9" r="2.8" fill="#14161d"/><circle cx="13" cy="9" r="2.8" fill="#14161d"/>
-              <rect x="-9" y="-8" width="6" height="10" rx="3" fill="#8a5a1d"/><rect x="4" y="-8" width="6" height="10" rx="3" fill="#8a5a1d"/>
-              <ellipse cx="0" cy="-19" rx="11.5" ry="13" fill="#f2c14e"/><circle cx="-4" cy="-36" r="8.6" fill="#f2c14e"/><circle cx="-9" cy="-43" r="3.1" fill="#f2c14e"/><circle cx="2" cy="-44" r="3.1" fill="#f2c14e"/>
-              <path d="M -13 -38 A 9 9 0 0 1 6 -40 L 12 -37 L -12 -34 Z" fill="#d94f30"/>
-              <circle cx="-6" cy="-36" r="1.3" fill="#26221c"/><circle cx="0" cy="-36" r="1.3" fill="#26221c"/>
+              <image href="assets/plush-producer.png" xlink:href="assets/plush-producer.png" x="-21.2" y="-59.6" width="44.4" height="61.6"/>
             </g></g>
           <g class="plush" opacity="0.97"><animateMotion dur="46s" repeatCount="indefinite"><mpath href="#pTravel" xlink:href="#pTravel"/></animateMotion>
+            <ellipse cx="0.7" cy="2.5" rx="14" ry="4.5" fill="url(#pshadow)"/>
             <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="0.8s" repeatCount="indefinite"/>
-              <rect x="13" y="-17" width="13" height="17" rx="3" fill="#b5542d"/><rect x="17.5" y="-22" width="4" height="6" rx="2" fill="none" stroke="#7a3a1e" stroke-width="1.6"/><circle cx="17" cy="2.4" r="2.2" fill="#14161d"/><circle cx="23" cy="2.4" r="2.2" fill="#14161d"/>
-              <rect x="-8" y="-7" width="5.6" height="9" rx="2.8" fill="#2e5f4c"/><rect x="3" y="-7" width="5.6" height="9" rx="2.8" fill="#2e5f4c"/>
-              <ellipse cx="0" cy="-18" rx="11" ry="12.6" fill="#7fd1ae"/><circle cx="0" cy="-34" r="8.4" fill="#7fd1ae"/><circle cx="-6" cy="-41" r="3" fill="#7fd1ae"/><circle cx="6" cy="-41" r="3" fill="#7fd1ae"/>
-              <circle cx="-3" cy="-34" r="1.3" fill="#20302a"/><circle cx="3" cy="-34" r="1.3" fill="#20302a"/>
+              <image href="assets/plush-clerk.png" xlink:href="assets/plush-clerk.png" x="-9.8" y="-48.3" width="28.1" height="50.3"/>
             </g></g>
           <g class="plush" opacity="0.97"><animateMotion dur="52s" repeatCount="indefinite"><mpath href="#pWalk" xlink:href="#pWalk"/></animateMotion>
+            <ellipse cx="-1" cy="2.5" rx="27" ry="5" fill="url(#pshadow)"/>
             <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.4;0 0" dur="0.7s" repeatCount="indefinite"/>
-              <ellipse cx="-13" cy="-16" rx="10" ry="11.6" fill="#ef8fb5"/><circle cx="-13" cy="-31" r="7.8" fill="#ef8fb5"/><circle cx="-18" cy="-37" r="2.8" fill="#ef8fb5"/><circle cx="-8" cy="-37" r="2.8" fill="#ef8fb5"/>
-              <circle cx="-15.5" cy="-31" r="1.2" fill="#33222b"/><circle cx="-10.5" cy="-31" r="1.2" fill="#33222b"/>
-              <ellipse cx="13" cy="-15" rx="9.6" ry="11" fill="#8fb8ef"/><circle cx="13" cy="-29.6" r="7.5" fill="#8fb8ef"/><circle cx="8" cy="-35.6" r="2.7" fill="#8fb8ef"/><circle cx="18" cy="-35.6" r="2.7" fill="#8fb8ef"/>
-              <circle cx="10.5" cy="-29.6" r="1.2" fill="#22303f"/><circle cx="15.5" cy="-29.6" r="1.2" fill="#22303f"/>
+              <image href="assets/plush-walkpair.png" xlink:href="assets/plush-walkpair.png" x="-30" y="-44.9" width="57.9" height="46.9"/>
             </g></g>
         </svg>
       <div class="city-air" aria-hidden="true">
-        <div class="air-plane"><svg viewBox="0 0 120 40" width="92" height="31"><path d="M4 23 L38 19 L57 7 L64 7 L56 19 L90 16 L117 20.5 L90 25 L57 25 L64 34 L57 34 L39 25 L12 27 Z" fill="#e9eef5"/><circle cx="98" cy="20" r="2.2" fill="#ff5a4a"><animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/></circle></svg></div>
+        <div class="air-plane"><img src="assets/city-jet.png" alt="" width="640" height="179"></div>
         <div class="air-heli"><svg viewBox="0 0 110 46" width="76" height="32"><g><line x1="14" y1="7" x2="96" y2="7" stroke="#cfd8e3" stroke-width="2.4"><animateTransform attributeName="transform" type="rotate" from="0 55 7" to="360 55 7" dur="0.28s" repeatCount="indefinite"/></line></g><ellipse cx="48" cy="24" rx="17" ry="10.5" fill="#232a35"/><path d="M63 21 L96 15 L97 20 L65 27 Z" fill="#232a35"/><rect x="86" y="10" width="4" height="12" fill="#232a35"/><rect x="36" y="33" width="24" height="3" rx="1.5" fill="#39424f"/><circle cx="42" cy="23" r="3.4" fill="#ffd98a" opacity="0.9"/></svg></div>
       </div>
       <div class="citydoor-brand" aria-hidden="true">SALUTE MY PRODUCT</div>
       <div class="citydoor-truckmark" aria-hidden="true">SECURITY</div>
-      <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:4px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:0px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div><span class="coin-pile" aria-hidden="true"></span>
+      <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:26px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:30px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div>
 
         </div>
       </div>
