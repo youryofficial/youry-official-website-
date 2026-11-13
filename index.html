@@ -116,17 +116,17 @@
     .sound-toggle{position:fixed;right:18px;bottom:18px;z-index:45;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);background:#050505;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.26)}
     .sound-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
     .sound-toggle[data-muted="true"] .wave{display:none}
-    .hero{position:relative;min-height:88svh;background:var(--hero);color:var(--hero-ink);display:grid;place-items:end center;overflow:hidden}
+    .hero{position:relative;min-height:74svh;background:var(--hero);color:var(--hero-ink);display:grid;place-items:end center;overflow:hidden}
     .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.18)}
     .hero-video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 44px rgba(0,0,0,.45))}
     @media(min-width:900px){.hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
-    .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(44px,8vh,90px);text-align:center}
+    .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(30px,5vh,56px);text-align:center}
     .origin{margin:0 0 14px;color:#d2d2d2;text-transform:uppercase;font-size:10px;letter-spacing:.5em}
-    h1{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;font-size:clamp(54px,13vw,180px);line-height:.7;letter-spacing:-.085em;text-indent:-.06em;text-shadow:0 2px 70px rgba(0,0,0,.4)}
+    h1{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.5vw,118px);line-height:.7;letter-spacing:-.085em;text-indent:-.06em;text-shadow:0 2px 70px rgba(0,0,0,.4)}
     h1 .outline{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2.5px) #fff}
-    .tagline{margin:30px auto 0;max-width:700px;font-size:clamp(18px,2.4vw,30px);font-weight:300;line-height:1.3}
-    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .tagline{margin:18px auto 0;max-width:700px;font-size:clamp(16px,1.8vw,23px);font-weight:300;line-height:1.3}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
     .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;padding:0 25px;border:1px solid #fff;transition:background .2s,color .2s}
     .btn.primary{background:#fff;color:#050505}
     .btn.primary:hover{background:transparent;color:#fff}
@@ -433,7 +433,7 @@ footer{display:block;text-align:center}
 .citydoor-close{position:absolute;top:6px;right:10px;background:none;border:none;color:#9a958a;font-size:20px;cursor:pointer;line-height:1;padding:6px}
 @media(min-width:760px){.citydoor-card{margin:18px auto 8px;max-width:680px}.citydoor-hint{text-align:center}}
 .cityshow{position:absolute;inset:0;overflow:hidden;perspective:1100px;z-index:0}
-.cityshow-slide{position:absolute;left:50%;top:41%;width:min(58vw,300px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid rgba(201,164,92,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);text-decoration:none;color:#fff;background:#0c0c12;transition:transform .8s cubic-bezier(.22,.9,.28,1),opacity .8s ease}
+.cityshow-slide{position:absolute;left:50%;top:39%;width:min(58vw,300px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid rgba(201,164,92,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);text-decoration:none;color:#fff;background:#0c0c12;transition:transform .8s cubic-bezier(.22,.9,.28,1),opacity .8s ease}
 .cityshow-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cityshow-cap{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));text-align:left}
 .cityshow-kick{display:block;font-size:9.5px;letter-spacing:.3em;color:#e8c97a;text-transform:uppercase}
@@ -601,7 +601,7 @@ footer{display:block;text-align:center}
         <a class="cityshow-slide fit tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
         <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-plaza-label.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>Record Label</strong><em>Every song lives here.</em></span></a>
         <a class="cityshow-slide fit tap-sound" href="#product-shush-cap"><img src="assets/shush-cap-blackred.webp" alt="SHUSH Wool Cap — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">Headwear · Wool</span><strong>The Cap</strong><em>Embroidery you can spot across the street.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-plaza-crystal.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
+        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-crystal-slide.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
         <a class="cityshow-slide fit tap-sound" href="#product-shush-gem-shorts"><img src="shush-shorts-acid.webp" alt="SHUSH Gem Shorts — Acid Black"><span class="cityshow-cap"><span class="cityshow-kick">Bottoms · 4 colors</span><strong>Gem Shorts</strong><em>Marble, ombr&eacute;, acid — pick your loud.</em></span></a>
         <a class="cityshow-slide fit tap-sound" href="#product-shush-backpack"><img src="assets/shush-backpack-black.webp" alt="SHUSH Monogram Backpack — Black"><span class="cityshow-cap"><span class="cityshow-kick">The monogram</span><strong>Monogram Bags</strong><em>The pattern that signs itself.</em></span></a>
       </div>
