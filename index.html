@@ -492,6 +492,53 @@ footer{display:block;text-align:center}
     .section-head h2{font-size:clamp(20px,2.4vw,32px);letter-spacing:.02em;line-height:1.08}
     h2 .outline{color:inherit;-webkit-text-stroke:0}
     .ticker{display:none}
+    /* PACK 22 — FRONT INDEX */
+    .front-index{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) max(20px,4vw)}
+    .front-row{display:grid;grid-template-columns:52px 1fr auto 28px;align-items:baseline;gap:18px;padding:22px 4px;border-top:1px solid var(--line);text-decoration:none}
+    .front-index .front-row:last-child{border-bottom:1px solid var(--line)}
+    .front-no{font-size:12px;letter-spacing:.28em;color:var(--muted)}
+    .front-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,40px);text-transform:uppercase;letter-spacing:.01em}
+    .front-desc{color:var(--muted);font-size:14px}
+    .front-arrow{font-size:20px}
+    @media(max-width:640px){.front-row{grid-template-columns:34px 1fr 22px}.front-desc{display:none}}
+    /* PACK 23 — WORDS LIKE THE REFERENCE: SMALL, PLAIN, ROOM TO BREATHE */
+    .front-name{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:20px;text-transform:none;letter-spacing:0}
+    .front-no{font-size:11px}
+    .front-arrow{font-size:15px;color:var(--muted)}
+    .front-row{padding:17px 4px;grid-template-columns:40px 1fr 22px}
+    .menu-btn{display:none;background:none;border:0;color:inherit;cursor:pointer;padding:6px}
+    @media(max-width:860px){.nav-links{display:none}.menu-btn{display:block}}
+    .menu-overlay{position:fixed;inset:0;background:var(--paper);color:var(--ink);z-index:300;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;padding:22px max(20px,4vw);overflow-y:auto}
+    .menu-overlay.open{opacity:1;visibility:visible}
+    .menu-top{display:flex;align-items:center;justify-content:space-between}
+    .menu-close{background:none;border:0;font-size:16px;cursor:pointer;padding:8px;color:var(--ink)}
+    .menu-word{font-family:"Archivo",sans-serif;font-weight:900;font-size:14px;letter-spacing:.35em}
+    .menu-spacer{width:32px}
+    .menu-list{margin-top:42px;display:flex;flex-direction:column;position:static;mix-blend-mode:normal;color:var(--ink)}
+    .menu-list a{text-decoration:none;font-size:21px;font-weight:500;padding:13px 0;display:flex;justify-content:space-between;align-items:baseline;color:var(--ink)}
+    .menu-list a span{color:var(--muted);font-size:15px}
+    .menu-help{margin-top:46px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px;line-height:1.7}
+    .menu-help a{color:var(--ink)}
+    /* PACK 24 — THE ENTRANCE */
+    .entrance{position:relative;min-height:100svh;display:block;overflow:hidden;background:#050505}
+    .entrance-bg{position:absolute;inset:0}
+    .entrance-bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    @media (prefers-reduced-motion: no-preference){ .entrance-bg img{animation:entrancebreathe 26s ease-in-out infinite alternate} }
+    @keyframes entrancebreathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+    .entrance-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.18) 46%,rgba(0,0,0,.28) 100%);pointer-events:none}
+    .entrance-copy{position:absolute;left:0;right:0;bottom:0;padding:0 max(22px,4vw) clamp(44px,7vh,72px);color:#fff;z-index:2}
+    .entrance-kick{margin:0 0 14px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#e8c97a}
+    .entrance-copy h1{margin:0}
+    .entrance-line{margin:14px 0 0;font-size:clamp(17px,2.2vw,23px);font-style:italic;color:rgba(255,255,255,.92)}
+    .entrance-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+    .entrance-actions .btn{padding:13px 26px;font-size:12px;letter-spacing:.22em}
+    .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65)}
+    .entrance .scroll-mark{position:absolute;right:max(22px,4vw);bottom:clamp(44px,7vh,72px);left:auto;z-index:2}
+    @media(min-width:861px){ .entrance-bg img{object-position:24% center} }
+    @media(min-width:861px) and (prefers-reduced-motion: no-preference){ .entrance-bg img{animation-name:entrancebreathewide} }
+    @keyframes entrancebreathewide{from{transform:scale(1.18)}to{transform:scale(1.26)}}
+    @media(min-width:861px) and (prefers-reduced-motion: reduce){ .entrance-bg img{transform:scale(1.18)} }
+    @media(max-width:640px){ .entrance .scroll-mark{display:none} .entrance-bg img{object-position:62% center} }
   </style>
 
   <style>
@@ -551,6 +598,7 @@ footer{display:block;text-align:center}
 
   <nav aria-label="Primary navigation">
     <a class="logo tap-sound" href="#top">YOURY</a>
+    <button class="menu-btn tap-sound" id="menuBtn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="nav-links">
       <a class="tap-sound" href="#label">Music</a>
       <a class="nav-shop tap-sound" href="#shop">Shop</a>
@@ -559,37 +607,52 @@ footer{display:block;text-align:center}
       <a class="tap-sound" href="#cause">About</a>
     </div>
   </nav>
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-top"><button class="menu-close tap-sound" id="menuClose" aria-label="Close menu">✕</button><span class="menu-word">YOURY</span><span class="menu-spacer"></span></div>
+    <div class="menu-list" role="navigation" aria-label="Menu">
+      <a class="tap-sound" href="#label">Music <span>→</span></a>
+      <a class="tap-sound" href="#shop">Shop <span>→</span></a>
+      <a class="tap-sound" href="#kids">Kids <span>→</span></a>
+      <a class="tap-sound" href="#city">The City <span>→</span></a>
+      <a class="tap-sound" href="#play">Play Crystal Road <span>→</span></a>
+      <a class="tap-sound" href="#cause">About <span>→</span></a>
+      <a class="tap-sound" href="#booking">Booking <span>→</span></a>
+    </div>
+    <div class="menu-help">Can we help you?<br><a href="mailto:salutemyproduct@gmail.com">salutemyproduct@gmail.com</a></div>
+  </div>
+
 
   <button class="sound-toggle" id="soundToggle" data-muted="false" aria-label="Mute background sound" title="Mute background sound">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wave" d="M16 9c1.3 1.6 1.3 4.4 0 6M19 6c3.5 3.4 3.5 8.6 0 12"/></svg>
   </button>
 
-  <main id="heroPage" class="page-view">
-<section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <div class="cityshow" id="cityShow" aria-label="The commercial — everything Salute My Product is about">
-        <a class="cityshow-slide tap-sound" href="#cause"><img src="assets/mascot-hero-poster.jpg" alt="Youry in the studio"><span class="cityshow-cap"><span class="cityshow-kick">Salute My Product · Philadelphia</span><strong>YOURY</strong><em>For anyone who&rsquo;s ever felt alone.</em></span></a>
-        <a class="cityshow-slide fit tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="#label"><img src="assets/city-plaza-label.webp" alt="The Glass Tower — the Record Label"><span class="cityshow-cap"><span class="cityshow-kick">The tallest tower</span><strong>Record Label</strong><em>Every song lives here.</em></span></a>
-        <a class="cityshow-slide fit tap-sound" href="#product-shush-cap"><img src="assets/shush-cap-blackred.webp" alt="SHUSH Wool Cap — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">Headwear · Wool</span><strong>The Cap</strong><em>Embroidery you can spot across the street.</em></span></a>
-        <a class="cityshow-slide tap-sound" href="shush-crystal-road.html"><img src="assets/city-crystal-slide.webp" alt="The Crystal Spire — Crystal Road the game"><span class="cityshow-cap"><span class="cityshow-kick">The game</span><strong>Crystal Road</strong><em>Rescue the plushies. The road is live.</em></span></a>
-        <a class="cityshow-slide fit tap-sound" href="#product-shush-gem-shorts"><img src="shush-shorts-acid.webp" alt="SHUSH Gem Shorts — Acid Black"><span class="cityshow-cap"><span class="cityshow-kick">Bottoms · 4 colors</span><strong>Gem Shorts</strong><em>Marble, ombr&eacute;, acid — pick your loud.</em></span></a>
-        <a class="cityshow-slide fit tap-sound" href="#product-shush-backpack"><img src="assets/shush-backpack-black.webp" alt="SHUSH Monogram Backpack — Black"><span class="cityshow-cap"><span class="cityshow-kick">The monogram</span><strong>Monogram Bags</strong><em>The pattern that signs itself.</em></span></a>
-      </div>
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="origin">Salute My Product · Philadelphia</p>
+  <main id="homePage" class="page-view">
+<section class="hero entrance" id="top" aria-label="Youry — For anyone who's ever felt alone">
+      <div class="entrance-bg"><img src="assets/mascot-hero-poster.jpg" alt="Youry — Salute My Product"></div>
+      <div class="entrance-shade"></div>
+      <div class="entrance-copy">
+        <p class="entrance-kick">Salute My Product · Philadelphia</p>
         <h1>YO<span class="outline">URY</span></h1>
-        <p class="tagline">For anyone who's ever felt alone</p>
-        <div class="hero-actions">
-          <a class="btn primary tap-sound" href="#shop">Shop Merch</a>
-          <a class="btn secondary tap-sound" href="#label">Listen</a>
+        <p class="entrance-line">For anyone who&rsquo;s ever felt alone</p>
+        <div class="entrance-actions">
+          <a class="btn primary tap-sound" href="#label">Listen</a>
+          <a class="btn ghost tap-sound" href="#shop">Shop</a>
         </div>
       </div>
       <span class="scroll-mark">Scroll</span>
     </section>
+
+    <section class="front-index" aria-labelledby="frontIndexTitle">
+      <header class="section-head"><div><p class="eyebrow">Salute My Product</p><h2 id="frontIndexTitle">Sections</h2></div></header>
+      <a class="front-row tap-sound" href="#label"><span class="front-no">01</span><span class="front-name">Music</span><span class="front-desc">Every song, every story — listen</span><span class="front-arrow">→</span></a>
+      <a class="front-row tap-sound" href="#shop"><span class="front-no">02</span><span class="front-name">Shop</span><span class="front-desc">The full merch line</span><span class="front-arrow">→</span></a>
+      <a class="front-row tap-sound" href="#kids"><span class="front-no">03</span><span class="front-name">Kids</span><span class="front-desc">Magic Out Of The Blue</span><span class="front-arrow">→</span></a>
+      <a class="front-row tap-sound" href="#city"><span class="front-no">04</span><span class="front-name">The City</span><span class="front-desc">Crystal Road — the game world</span><span class="front-arrow">→</span></a>
+      <a class="front-row tap-sound" href="#booking"><span class="front-no">05</span><span class="front-name">Booking</span><span class="front-desc">Work with Youry</span><span class="front-arrow">→</span></a>
+    </section>
 </main>
 
-<main id="labelPage" class="page-view catalog-page">
+<main id="labelPage" class="page-view catalog-page" hidden>
     <section id="label" aria-labelledby="labelTitle">
       <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product — The Record Label</p><h2 id="labelTitle">The Record <span class="outline">Label</span></h2></div><span class="section-no">01</span></header>
@@ -642,7 +705,7 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-<main id="catalogPage" class="page-view catalog-page">
+<main id="catalogPage" class="page-view catalog-page" hidden>
     <section id="catalog" aria-labelledby="catalogTitle">
       <a class="catalog-back tap-sound" href="#featured"><span>←</span> Back to featured music</a>
       <header class="section-head"><div><p class="eyebrow">Every release</p><h2 id="catalogTitle">Full <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
@@ -666,7 +729,7 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-<main id="shopPage" class="page-view catalog-page">
+<main id="shopPage" class="page-view catalog-page" hidden>
     <section id="shop" aria-labelledby="shopTitle">
       <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
@@ -732,6 +795,12 @@ footer{display:block;text-align:center}
         
       </div>
     </section>
+    <div class="cityshow" id="cityShow" aria-label="The showcase — the flagship pieces">
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-cap"><img src="assets/shush-cap-blackred.webp" alt="SHUSH Wool Cap — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">Headwear · Wool</span><strong>The Cap</strong><em>Embroidery you can spot across the street.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-gem-shorts"><img src="shush-shorts-acid.webp" alt="SHUSH Gem Shorts — Acid Black"><span class="cityshow-cap"><span class="cityshow-kick">Bottoms · 4 colors</span><strong>Gem Shorts</strong><em>Marble, ombr&eacute;, acid — pick your loud.</em></span></a>
+        <a class="cityshow-slide fit tap-sound" href="#product-shush-backpack"><img src="assets/shush-backpack-black.webp" alt="SHUSH Monogram Backpack — Black"><span class="cityshow-cap"><span class="cityshow-kick">The monogram</span><strong>Monogram Bags</strong><em>The pattern that signs itself.</em></span></a>
+      </div>
       <div class="merch-grid">
         
         <a class="product product-visual tap-sound" href="#product-shush-bst-coat">
@@ -958,7 +1027,7 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-<main id="kidsPage" class="page-view catalog-page">
+<main id="kidsPage" class="page-view catalog-page" hidden>
     <section id="kids" aria-labelledby="kidsTitle">
       <header class="section-head"><div><p class="eyebrow">Salute My Product · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
       <div class="merch-intro">
@@ -1036,7 +1105,7 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-<main id="cityPage" class="page-view">
+<main id="cityPage" class="page-view" hidden>
 <section class="citydoor" id="city" aria-label="The City — every building is a business">
       <header class="section-head"><div><p class="eyebrow">Crystal Road · The Game World</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
       <div class="citydoor-stage" id="cityStage">
@@ -1075,7 +1144,7 @@ footer{display:block;text-align:center}
     </section>
 </main>
 
-<main id="playPage" class="page-view catalog-page">
+<main id="playPage" class="page-view catalog-page" hidden>
     <section id="play" aria-labelledby="playTitle">
       <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">SHUSH · The Game</p><h2 id="playTitle">SHUSH Crystal <span class="outline">Road</span></h2></div><span class="section-no">150</span></header>
@@ -1098,7 +1167,7 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-<main id="bookingPage" class="page-view">
+<main id="bookingPage" class="page-view" hidden>
 <section class="contact" id="booking">
       <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
       <div class="contact-list">
@@ -2077,15 +2146,24 @@ footer{display:block;text-align:center}
       }
       function showPageForHash(){
         var hash=window.location.hash,legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
-        var flowIds=['heroPage','labelPage','catalogPage','shopPage','kidsPage','cityPage','playPage','bookingPage'];
-        for(var i=0;i<flowIds.length;i++){var m=document.getElementById(flowIds[i]);if(m)m.hidden=!!(showLegal||showProduct);}
-        legalPage.hidden=!showLegal;
-        productPage.hidden=!showProduct;
-        if(showLegal||showProduct){ window.scrollTo(0,0); return; }
-        document.title='Youry — Salute My Product';
-        if(hash==='#play'){ initPlayRoom(); }
-        if(hash){ var t=document.getElementById(hash.slice(1)); if(t) window.requestAnimationFrame(function(){ t.scrollIntoView(); }); }
-        else{ window.scrollTo(0,0); }
+        var view='home';
+        if(showLegal) view='legal'; else if(showProduct) view='product';
+        else if(hash==='#label'||hash==='#featured'||hash==='#cause'||hash==='#videos'||hash==='#catalog') view='label';
+        else if(hash==='#shop'||hash==='#merch'||hash==='#drop') view='shop';
+        else if(hash==='#kids') view='kids';
+        else if(hash==='#city') view='city';
+        else if(hash==='#play') view='play';
+        else if(hash==='#booking') view='booking';
+        var views={home:['homePage'],label:['labelPage','catalogPage'],shop:['shopPage'],kids:['kidsPage'],city:['cityPage'],play:['playPage'],booking:['bookingPage'],legal:['legalPage'],product:['productPage']};
+        var all=['homePage','labelPage','catalogPage','shopPage','kidsPage','cityPage','playPage','bookingPage','legalPage','productPage'];
+        for(var i=0;i<all.length;i++){var m=document.getElementById(all[i]); if(m) m.hidden = views[view].indexOf(all[i])===-1;}
+        if(view==='legal'||view==='product'){ window.scrollTo(0,0); return; }
+        document.title = view==='label' ? 'The Record Label — Salute My Product' : view==='shop' ? 'Shop — Salute My Product' : view==='kids' ? 'Kids — Salute My Product' : view==='city' ? 'The City — Salute My Product' : view==='play' ? 'Play — SHUSH Crystal Road | Salute My Product' : 'Youry — Salute My Product';
+        if(view==='play'){ initPlayRoom(); }
+        var scrollIds={label:'label',featured:'featured',cause:'cause',videos:'videos',catalog:'catalog',shop:'shop',merch:'merch',drop:'drop',kids:'kids',city:'city',play:'play',booking:'booking',top:'top'};
+        var sid=scrollIds[hash.slice(1)];
+        if(sid){ var t=document.getElementById(sid); if(t){ window.requestAnimationFrame(function(){ t.scrollIntoView(); }); return; } }
+        window.scrollTo(0,0);
       }
       window.addEventListener('hashchange',showPageForHash);
       showPageForHash();
@@ -2393,6 +2471,7 @@ footer{display:block;text-align:center}
       function fromScroll(){
         var home=document.getElementById('homePage');
         if(!home||home.hidden)return;
+        var cz=document.getElementById('cause'); if(!cz||cz.offsetParent===null){setActive('');return;}
         var y=window.scrollY+window.innerHeight*0.4;
         if(y>=topOf(document.getElementById('cause')))setActive('#cause');
         else if(y>=topOf(document.getElementById('merch')))setActive('#shop');
@@ -2530,6 +2609,15 @@ footer{display:block;text-align:center}
     stage.addEventListener("pointerup", endDrag);
     stage.addEventListener("pointercancel", endDrag);
     render(); restart();
+  })();
+  </script>
+  <script>
+  (function(){
+    var ov=document.getElementById('menuOverlay'),openB=document.getElementById('menuBtn'),closeB=document.getElementById('menuClose');
+    function set(o){ ov.classList.toggle('open',o); ov.setAttribute('aria-hidden',String(!o)); document.body.style.overflow=o?'hidden':''; }
+    openB.addEventListener('click',function(){ set(true); });
+    closeB.addEventListener('click',function(){ set(false); });
+    ov.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
   })();
   </script>
 </body>
