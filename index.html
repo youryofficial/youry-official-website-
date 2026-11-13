@@ -120,8 +120,9 @@
     .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.18)}
     .hero-video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 44px rgba(0,0,0,.45))}
     @media(min-width:900px){.hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}}
-    .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
+    .hero-shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
     .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(30px,5vh,56px);text-align:center}
+    .hero-copy{pointer-events:none}.hero-copy a{pointer-events:auto}
     .origin{margin:0 0 14px;color:#d2d2d2;text-transform:uppercase;font-size:10px;letter-spacing:.5em}
     h1{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.5vw,118px);line-height:.7;letter-spacing:-.085em;text-indent:-.06em;text-shadow:0 2px 70px rgba(0,0,0,.4)}
     h1 .outline{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2.5px) #fff}
@@ -432,7 +433,9 @@ footer{display:block;text-align:center}
 .citydoor-enter[disabled]{border-color:rgba(201,164,92,.4);color:rgba(201,164,92,.75);cursor:default}
 .citydoor-close{position:absolute;top:6px;right:10px;background:none;border:none;color:#9a958a;font-size:20px;cursor:pointer;line-height:1;padding:6px}
 @media(min-width:760px){.citydoor-card{margin:18px auto 8px;max-width:680px}.citydoor-hint{text-align:center}}
-.cityshow{position:absolute;inset:0;overflow:hidden;perspective:1100px;z-index:0}
+.cityshow{position:absolute;inset:0;overflow:hidden;perspective:1100px;z-index:0;touch-action:pan-y;cursor:grab}
+    .cityshow.dragging{cursor:grabbing}
+    .cityshow.dragging .cityshow-slide{transition:none}
 .cityshow-slide{position:absolute;left:50%;top:39%;width:min(58vw,300px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid rgba(201,164,92,.45);box-shadow:0 30px 60px rgba(0,0,0,.55);text-decoration:none;color:#fff;background:#0c0c12;transition:transform .8s cubic-bezier(.22,.9,.28,1),opacity .8s ease}
 .cityshow-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cityshow-cap{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));text-align:left}
@@ -485,6 +488,10 @@ footer{display:block;text-align:center}
     #shopPage>section{padding-top:58px}
     #shopPage section section{padding-top:30px}
     @media (prefers-reduced-motion: reduce){ .city-air{display:none} .coin{display:none} .coin-fountain::before{display:none} }
+    /* PACK 21 — QUIET PASS: smaller solid section titles, no marquee */
+    .section-head h2{font-size:clamp(20px,2.4vw,32px);letter-spacing:.02em;line-height:1.08}
+    h2 .outline{color:inherit;-webkit-text-stroke:0}
+    .ticker{display:none}
   </style>
 
   <style>
@@ -513,17 +520,17 @@ footer{display:block;text-align:center}
     .citydoor-signs use{fill:none;stroke-linecap:round;stroke-linejoin:round}
     .citydoor-signs a{pointer-events:auto;cursor:pointer}
     .citydoor-signs a rect{pointer-events:all}
-    .sg-halo{stroke:#17e0cf;opacity:.30;filter:blur(5px)}
-    .sg-mid{stroke:#45f2e2;opacity:.85}
+    .sg-halo{stroke:#17e0cf;opacity:.16;filter:blur(4px)}
+    .sg-mid{stroke:#45f2e2;opacity:.7}
     .sg-core{stroke:#eafffa}
     /* Pack 10.11 — photoreal helicopter (Ceci's note, Nov 13): the cartoon SVG is out */
     .air-heli img{width:clamp(74px,9vw,126px);height:auto;display:block;animation:bob 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 9px rgba(0,0,0,.4))}
       /* Pack 11 fix — product slides show the whole piece (Youry's circled screenshot, Nov 13) */
     .cityshow-slide.fit img{object-fit:contain;background:#f3f0e9}
     /* Pack 11 — KareLess: TATTOO on the building like RECORD LABEL on the tower; gun sign (Youry, Nov 13) */
-    .citydoor-tatsign{position:absolute;left:84.6%;top:77.6%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:clamp(9px,1.75vw,27px);color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap}
+    .citydoor-tatsign{position:absolute;left:84.6%;top:77.6%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:clamp(9px,1.75vw,27px);color:#eafffa;text-shadow:0 0 5px rgba(69,242,226,.8),0 0 13px rgba(23,224,207,.5);white-space:nowrap}
     /* Pack 12 — plaza life (Youry, Nov 13): names in lights on every building, parked cars, a few plushies */
-    .citydoor-signtext{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap;text-align:center}
+    .citydoor-signtext{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;color:#eafffa;text-shadow:0 0 5px rgba(69,242,226,.8),0 0 13px rgba(23,224,207,.5);white-space:nowrap;text-align:center}
     .signtext-label{left:79.7%;top:40%;writing-mode:vertical-rl;letter-spacing:.32em;font-size:clamp(12px,2.5vw,38px)}
     .signtext-crystal{left:50%;top:80.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(9px,1.8vw,28px)}
     .signtext-shush{left:26%;top:61.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(12px,2.4vw,37px)}
@@ -548,6 +555,7 @@ footer{display:block;text-align:center}
       <a class="tap-sound" href="#label">Music</a>
       <a class="nav-shop tap-sound" href="#shop">Shop</a>
       <a class="tap-sound" href="#kids">Kids</a>
+      <a class="tap-sound" href="#city">City</a>
       <a class="tap-sound" href="#cause">About</a>
     </div>
   </nav>
@@ -556,46 +564,8 @@ footer{display:block;text-align:center}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wave" d="M16 9c1.3 1.6 1.3 4.4 0 6M19 6c3.5 3.4 3.5 8.6 0 12"/></svg>
   </button>
 
-  <main id="homePage" class="page-view">
-    <section class="citydoor" id="city" aria-label="The City — every building is a business">
-      <header class="section-head"><div><p class="eyebrow">Salute My Product · One city</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
-      <div class="citydoor-stage" id="cityStage">
-        <div class="citydoor-world" id="cityWorld">
-        <img class="citydoor-board" src="assets/city-plaza4.webp" alt="The Salute My Product buildings on a clear plaza — six landmarks, nothing else" fetchpriority="high">
-        <svg class="citydoor-signs" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
-          <defs>
-            <g id="sign-note"><path d="M38 24 L88 13 M38 24 V126 M88 13 V116"/><ellipse cx="28" cy="134" rx="14.5" ry="10.5" transform="rotate(-16 28 134)"/><ellipse cx="78" cy="124" rx="14.5" ry="10.5" transform="rotate(-16 78 124)"/></g>
-            <g id="sign-bag"><path d="M24 40 H76 L81 91 Q81.5 100 72.5 100 H27.5 Q18.5 100 19 91 Z"/><path d="M37 41 C37 19 63 19 63 41"/></g>
-            <g id="sign-shield"><path d="M50 6 L88 19 V50 C88 78 72 94 50 104 C28 94 12 78 12 50 V19 Z"/><path d="M33 52 L45 64 L68 38"/></g>
-            <g id="sign-pad"><rect x="8" y="22" width="84" height="52" rx="24"/><path d="M30 38 V58 M20 48 H40"/><circle cx="66" cy="42" r="3.4"/><circle cx="77" cy="55" r="3.4"/></g>
-          <path id="crystal-arc" d="M 745 810 A 215 295 0 0 1 1175 810" fill="none"/>
-            <g id="sign-gun"><circle cx="75" cy="17" r="8"/><path d="M68 24 L82 31 L47 81 L29 90 L35 69 Z"/><path d="M52 53 L65 60"/><path d="M29 90 L22 106"/><circle cx="20" cy="111" r="2.6"/></g>
-          </defs>
-          <a href="#label" class="tap-sound" aria-label="Record Label — enter"><g transform="translate(1492 14) scale(0.66)"><rect x="-6" y="-6" width="112" height="158" fill="#fff" opacity="0"/><use href="#sign-note" class="sg-halo" stroke-width="13.8"/><use href="#sign-note" class="sg-mid" stroke-width="6.6"/><use href="#sign-note" class="sg-core" stroke-width="3.1"/></g></a>
-          <a href="shush-crystal-road.html" class="tap-sound" aria-label="Crystal Road — play the game"><g transform="translate(935 605) scale(0.65)"><rect x="-4" y="10" width="108" height="76" fill="#fff" opacity="0"/><use href="#sign-pad" class="sg-halo" stroke-width="9.4"/><use href="#sign-pad" class="sg-mid" stroke-width="4.5"/><use href="#sign-pad" class="sg-core" stroke-width="2.1"/></g><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#45f2e2" opacity="0.75" style="filter:blur(7px)"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#eafffa" stroke="rgba(10,160,145,.85)" stroke-width="6" paint-order="stroke"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text></a>
-          <a href="#city" class="tap-sound" aria-label="LKAJ Security"><g transform="translate(214 398) scale(0.95)"><rect x="-8" y="-8" width="116" height="126" fill="#fff" opacity="0"/><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g></a>
-          <a href="#shop" class="tap-sound" aria-label="Shopping Center — enter"><g transform="translate(545 830) scale(1.0)"><rect x="4" y="8" width="92" height="102" fill="#fff" opacity="0"/><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g></a>
-          <a href="#city" class="tap-sound" aria-label="KareLess INK"><g transform="translate(1588 838) scale(0.66)"><rect x="-2" y="-2" width="104" height="122" fill="#fff" opacity="0"/><use href="#sign-gun" class="sg-halo" stroke-width="12.1"/><use href="#sign-gun" class="sg-mid" stroke-width="5.8"/><use href="#sign-gun" class="sg-core" stroke-width="2.7"/></g></a>
-        </svg>
-      <div class="city-air" aria-hidden="true">
-        <div class="air-plane"><img src="assets/city-jet.png" alt="" width="640" height="179"></div>
-        <div class="air-heli"><img src="assets/city-heli.png" alt="" width="760" height="320"></div>
-      </div>
-      
-      
-      <div class="citydoor-tatsign" aria-hidden="true">TATTOO</div>
-      <div class="citydoor-signtext signtext-label" aria-hidden="true">RECORD LABEL</div>
-      <div class="citydoor-signtext signtext-shush" aria-hidden="true">SHUSH</div>
-      <img class="plaza-item plaza-woman" src="assets/plaza-woman.png" alt="" aria-hidden="true">
-      <img class="plaza-item plaza-man" src="assets/plaza-man.png" alt="" aria-hidden="true">
-      <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:26px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:30px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div>
-
-        </div>
-      </div>
-      <p class="citydoor-hint">Every building is a business. Tap one to step inside.</p>
-    </section>
-
-    <section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
+  <main id="heroPage" class="page-view">
+<section class="hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
       <div class="cityshow" id="cityShow" aria-label="The commercial — everything Salute My Product is about">
         <a class="cityshow-slide tap-sound" href="#cause"><img src="assets/mascot-hero-poster.jpg" alt="Youry in the studio"><span class="cityshow-cap"><span class="cityshow-kick">Salute My Product · Philadelphia</span><strong>YOURY</strong><em>For anyone who&rsquo;s ever felt alone.</em></span></a>
         <a class="cityshow-slide fit tap-sound" href="#product-shush-duffle"><img src="assets/shush-duffle-blackred.webp" alt="SHUSH Duffle Bag — Black / Red"><span class="cityshow-cap"><span class="cityshow-kick">The flagship · 12 colors</span><strong>Hottest Bags</strong><em>The duffle everybody asks about.</em></span></a>
@@ -612,41 +582,16 @@ footer{display:block;text-align:center}
         <p class="tagline">For anyone who's ever felt alone</p>
         <div class="hero-actions">
           <a class="btn primary tap-sound" href="#shop">Shop Merch</a>
-          <a class="btn secondary tap-sound" href="#cause">Listen</a>
+          <a class="btn secondary tap-sound" href="#label">Listen</a>
         </div>
       </div>
       <span class="scroll-mark">Scroll</span>
     </section>
+</main>
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    <section class="contact" id="booking">
-      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
-      <div class="contact-list">
-        <a class="contact-row tap-sound" href="mailto:salutemyproduct@gmail.com"><span>Email</span><strong class="contact-value">salutemyproduct@gmail.com</strong><span class="arrow">↗</span></a>
-        <a class="contact-row tap-sound" href="https://www.instagram.com/youryofficial/" target="_blank" rel="noopener"><span>Instagram</span><strong class="contact-value">@youryofficial</strong><span class="arrow">↗</span></a>
-        <a class="contact-row tap-sound" href="https://salutemyproduct.com" target="_blank" rel="noopener"><span>Website</span><strong class="contact-value">salutemyproduct.com</strong><span class="arrow">↗</span></a>
-      </div>
-    </section>
-  </main>
-
-  <main id="labelPage" class="page-view catalog-page" hidden>
-    <section aria-labelledby="labelTitle">
-      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
+<main id="labelPage" class="page-view catalog-page">
+    <section id="label" aria-labelledby="labelTitle">
+      <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product — The Record Label</p><h2 id="labelTitle">The Record <span class="outline">Label</span></h2></div><span class="section-no">01</span></header>
       <p class="merch-intro">Every song, every story, every film — the music lives in this tower, and nowhere else on the site.</p>
     </section>
@@ -697,8 +642,8 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-  <main id="catalogPage" class="page-view catalog-page" hidden>
-    <section aria-labelledby="catalogTitle">
+<main id="catalogPage" class="page-view catalog-page">
+    <section id="catalog" aria-labelledby="catalogTitle">
       <a class="catalog-back tap-sound" href="#featured"><span>←</span> Back to featured music</a>
       <header class="section-head"><div><p class="eyebrow">Every release</p><h2 id="catalogTitle">Full <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="catalog">
@@ -721,86 +666,9 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-  <main id="kidsPage" class="page-view catalog-page" hidden>
-    <section aria-labelledby="kidsTitle">
-      <header class="section-head"><div><p class="eyebrow">Salute My Product · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
-      <div class="merch-intro">
-        <p>The kids' line — the friends big and the magic up front. Every piece in eight colors. Tap a piece to read its story.</p>
-        <a class="btn shop-btn tap-sound" href="#subscribe">Join The List →</a>
-      </div>
-      <div class="merch-grid">
-        <a class="product product-visual tap-sound" href="#product-shush-kids-shorts">
-          <div class="product-photo"><img src="shush-kids-shorts-butter.webp" alt="SHUSH kids shorts in Butter Yellow — the laughing light-gray friend printed big on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">21</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Shorts</h3></div>
-          <div class="product-bottom"><strong class="price">$28</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-tee">
-          <div class="product-photo"><img src="shush-kids-tee-black.webp" alt="SHUSH kids Magic tee in Black — the friends printed big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">22</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Magic Tee</h3></div>
-          <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-joggers">
-          <div class="product-photo"><img src="shush-kids-joggers-black.webp" alt="SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">23</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Cargo Joggers</h3></div>
-          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-hoodie">
-          <div class="product-photo"><img src="shush-kids-hoodie-cream.webp" alt="SHUSH kids pullover hoodie in Cream — the laughing friend big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">24</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pullover Hoodie</h3></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie">
-          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">25</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
-          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
-        </a>
-<a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie-2">
-          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
-          <div class="product-top"><span class="product-num">26</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
-          <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-pajamas">
-          <div class="product-photo"><img src="shush-kids-pajamas-midnight.webp" alt="SHUSH kids pajamas in Midnight Navy — the sleepy light-gray friend hugging a crescent moon under gold stars, Magic Out of the Blue in gold"></div>
-          <div class="product-top"><span class="product-num">27</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pajamas</h3></div>
-          <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-bucket-hat">
-          <div class="product-photo"><img src="shush-kids-bucket-cream.webp" alt="SHUSH kids bucket hat in Cream — the light-gray friend and orange stars embroidered in thread on the front, nothing glued on"></div>
-          <div class="product-top"><span class="product-num">28</span><span class="product-status">Embroidered · 8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Bucket Hat</h3></div>
-          <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-backpack">
-          <div class="product-photo"><img src="shush-kids-backpack.webp" alt="SHUSH kids mini backpack in Light Gray — the laughing light-gray friend on the front pocket over a tiny Magic Out of the Blue banner"></div>
-          <div class="product-top"><span class="product-num">29</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Kids Mini Backpack</h3></div>
-          <div class="product-bottom"><strong class="price">$38</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-family-set">
-          <div class="product-photo"><img src="shush-kids-family-black.webp" alt="SHUSH family matching set in Black, folded in a stack — dad tee, mom tee, kids tee and the cream baby onesie, each with its friend and Magic Out of the Blue in gold"></div>
-          <div class="product-top"><span class="product-num">30</span><span class="product-status">8 Colors · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Family Matching Set</h3></div>
-          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-kids-storybook">
-          <div class="product-photo"><img src="shush-kids-storybook.webp" alt="Magic Out of the Blue — the SHUSH storybook cover: all six friends together on the hill, Little Gray in front with the first gold spark"></div>
-          <div class="product-top"><span class="product-num">31</span><span class="product-status">A SHUSH Story · Coming Soon</span></div>
-          <div class="product-copy"><h3 class="product-name">Magic Out Of The Blue — The Storybook</h3></div>
-          <div class="product-bottom"><strong class="price">$20</strong><span class="product-arrow">→</span></div>
-        </a>
-      </div>
-    </section>
-  </main>
-  <main id="shopPage" class="page-view catalog-page" hidden>
-    <section aria-labelledby="shopTitle">
-      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
+<main id="shopPage" class="page-view catalog-page">
+    <section id="shop" aria-labelledby="shopTitle">
+      <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">13</span></header>
       <div class="merch-intro">
         <p>The full Salute My Product collection — the SHUSH line, the song tees and Wear The Music™. Every piece, every color, in order.</p>
@@ -1090,18 +958,126 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-  
-  <main id="legalPage" hidden>
-    <div class="legal-wrap">
-      <h1 id="legalTitle"></h1>
-      <p class="legal-date" id="legalDate"></p>
-      <div id="legalBody"></div>
-    </div>
+<main id="kidsPage" class="page-view catalog-page">
+    <section id="kids" aria-labelledby="kidsTitle">
+      <header class="section-head"><div><p class="eyebrow">Salute My Product · Kids</p><h2 id="kidsTitle">Magic Out Of <span class="outline">The Blue</span></h2></div><span class="section-no">07</span></header>
+      <div class="merch-intro">
+        <p>The kids' line — the friends big and the magic up front. Every piece in eight colors. Tap a piece to read its story.</p>
+        <a class="btn shop-btn tap-sound" href="#subscribe">Join The List →</a>
+      </div>
+      <div class="merch-grid">
+        <a class="product product-visual tap-sound" href="#product-shush-kids-shorts">
+          <div class="product-photo"><img src="shush-kids-shorts-butter.webp" alt="SHUSH kids shorts in Butter Yellow — the laughing light-gray friend printed big on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">21</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Shorts</h3></div>
+          <div class="product-bottom"><strong class="price">$28</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-tee">
+          <div class="product-photo"><img src="shush-kids-tee-black.webp" alt="SHUSH kids Magic tee in Black — the friends printed big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">22</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Magic Tee</h3></div>
+          <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-joggers">
+          <div class="product-photo"><img src="shush-kids-joggers-black.webp" alt="SHUSH kids cargo joggers in Black — the laughing light-gray friend on the leg, Magic Out of the Blue underneath, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">23</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Cargo Joggers</h3></div>
+          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-hoodie">
+          <div class="product-photo"><img src="shush-kids-hoodie-cream.webp" alt="SHUSH kids pullover hoodie in Cream — the laughing friend big on the chest, Magic Out of the Blue in gold, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">24</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pullover Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie">
+          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">25</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
+        </a>
+<a class="product product-visual tap-sound" href="#product-shush-kids-zip-hoodie-2">
+          <div class="product-photo"><img src="shush-kids-ziphoodie-black.webp" alt="SHUSH kids zip hoodie in Black — the zipper completes the word across the chest, a tiny SHUSH label at the hem"></div>
+          <div class="product-top"><span class="product-num">26</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-pajamas">
+          <div class="product-photo"><img src="shush-kids-pajamas-midnight.webp" alt="SHUSH kids pajamas in Midnight Navy — the sleepy light-gray friend hugging a crescent moon under gold stars, Magic Out of the Blue in gold"></div>
+          <div class="product-top"><span class="product-num">27</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Pajamas</h3></div>
+          <div class="product-bottom"><strong class="price">$32</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-bucket-hat">
+          <div class="product-photo"><img src="shush-kids-bucket-cream.webp" alt="SHUSH kids bucket hat in Cream — the light-gray friend and orange stars embroidered in thread on the front, nothing glued on"></div>
+          <div class="product-top"><span class="product-num">28</span><span class="product-status">Embroidered · 8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Bucket Hat</h3></div>
+          <div class="product-bottom"><strong class="price">$25</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-backpack">
+          <div class="product-photo"><img src="shush-kids-backpack.webp" alt="SHUSH kids mini backpack in Light Gray — the laughing light-gray friend on the front pocket over a tiny Magic Out of the Blue banner"></div>
+          <div class="product-top"><span class="product-num">29</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Kids Mini Backpack</h3></div>
+          <div class="product-bottom"><strong class="price">$38</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-family-set">
+          <div class="product-photo"><img src="shush-kids-family-black.webp" alt="SHUSH family matching set in Black, folded in a stack — dad tee, mom tee, kids tee and the cream baby onesie, each with its friend and Magic Out of the Blue in gold"></div>
+          <div class="product-top"><span class="product-num">30</span><span class="product-status">8 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Family Matching Set</h3></div>
+          <div class="product-bottom"><strong class="price">$85</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-kids-storybook">
+          <div class="product-photo"><img src="shush-kids-storybook.webp" alt="Magic Out of the Blue — the SHUSH storybook cover: all six friends together on the hill, Little Gray in front with the first gold spark"></div>
+          <div class="product-top"><span class="product-num">31</span><span class="product-status">A SHUSH Story · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">Magic Out Of The Blue — The Storybook</h3></div>
+          <div class="product-bottom"><strong class="price">$20</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <main id="playPage" class="page-view catalog-page" hidden>
-    <section aria-labelledby="playTitle">
-      <a class="catalog-back tap-sound" href="#city"><span>←</span> Back to the city</a>
+<main id="cityPage" class="page-view">
+<section class="citydoor" id="city" aria-label="The City — every building is a business">
+      <header class="section-head"><div><p class="eyebrow">Crystal Road · The Game World</p><h2>The <span class="outline">City</span></h2></div><span class="section-no">00</span></header>
+      <div class="citydoor-stage" id="cityStage">
+        <div class="citydoor-world" id="cityWorld">
+        <img class="citydoor-board" src="assets/city-plaza5.webp" alt="The Salute My Product buildings on a clear plaza — six landmarks, nothing else" fetchpriority="high">
+        <svg class="citydoor-signs" viewBox="0 0 1920 1280" preserveAspectRatio="none" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <g id="sign-note"><path d="M38 24 L88 13 M38 24 V126 M88 13 V116"/><ellipse cx="28" cy="134" rx="14.5" ry="10.5" transform="rotate(-16 28 134)"/><ellipse cx="78" cy="124" rx="14.5" ry="10.5" transform="rotate(-16 78 124)"/></g>
+            <g id="sign-bag"><path d="M24 40 H76 L81 91 Q81.5 100 72.5 100 H27.5 Q18.5 100 19 91 Z"/><path d="M37 41 C37 19 63 19 63 41"/></g>
+            <g id="sign-shield"><path d="M50 6 L88 19 V50 C88 78 72 94 50 104 C28 94 12 78 12 50 V19 Z"/><path d="M33 52 L45 64 L68 38"/></g>
+            <g id="sign-pad"><rect x="8" y="22" width="84" height="52" rx="24"/><path d="M30 38 V58 M20 48 H40"/><circle cx="66" cy="42" r="3.4"/><circle cx="77" cy="55" r="3.4"/></g>
+          <path id="crystal-arc" d="M 745 810 A 215 295 0 0 1 1175 810" fill="none"/>
+            <g id="sign-gun"><circle cx="75" cy="17" r="8"/><path d="M68 24 L82 31 L47 81 L29 90 L35 69 Z"/><path d="M52 53 L65 60"/><path d="M29 90 L22 106"/><circle cx="20" cy="111" r="2.6"/></g>
+          </defs>
+          <a href="#label" class="tap-sound" aria-label="Record Label — enter"><g transform="translate(1492 14) scale(0.66)"><rect x="-6" y="-6" width="112" height="158" fill="#fff" opacity="0"/><use href="#sign-note" class="sg-halo" stroke-width="13.8"/><use href="#sign-note" class="sg-mid" stroke-width="6.6"/><use href="#sign-note" class="sg-core" stroke-width="3.1"/></g></a>
+          <a href="shush-crystal-road.html" class="tap-sound" aria-label="Crystal Road — play the game"><text x="968" y="662" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="30" letter-spacing="7" fill="#45f2e2" opacity="0.32" style="filter:blur(4px)">GAME</text><text x="968" y="662" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="30" letter-spacing="7" fill="#eafffa" opacity="0.95">GAME</text><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#45f2e2" opacity="0.38" style="filter:blur(6px)"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text><text font-family="Archivo, sans-serif" font-weight="800" font-size="47" letter-spacing="10" fill="#eafffa" stroke="rgba(10,160,145,.45)" stroke-width="4" paint-order="stroke"><textPath href="#crystal-arc" startOffset="50%" text-anchor="middle">CRYSTAL ROAD</textPath></text></a>
+          <a href="#city" class="tap-sound" aria-label="LKAJ Security"><g transform="translate(214 398) scale(0.95)"><rect x="-8" y="-8" width="116" height="126" fill="#fff" opacity="0"/><use href="#sign-shield" class="sg-halo" stroke-width="10.8"/><use href="#sign-shield" class="sg-mid" stroke-width="5.1"/><use href="#sign-shield" class="sg-core" stroke-width="2.4"/></g></a>
+          <a href="#shop" class="tap-sound" aria-label="Shopping Center — enter"><g transform="translate(545 830) scale(1.0)"><rect x="4" y="8" width="92" height="102" fill="#fff" opacity="0"/><use href="#sign-bag" class="sg-halo" stroke-width="9.5"/><use href="#sign-bag" class="sg-mid" stroke-width="4.5"/><use href="#sign-bag" class="sg-core" stroke-width="2.1"/></g></a>
+          <a href="#city" class="tap-sound" aria-label="KareLess INK"><g transform="translate(1588 838) scale(0.66)"><rect x="-2" y="-2" width="104" height="122" fill="#fff" opacity="0"/><use href="#sign-gun" class="sg-halo" stroke-width="12.1"/><use href="#sign-gun" class="sg-mid" stroke-width="5.8"/><use href="#sign-gun" class="sg-core" stroke-width="2.7"/></g></a>
+        </svg>
+      <div class="city-air" aria-hidden="true">
+        <div class="air-plane"><img src="assets/city-jet.png" alt="" width="640" height="179"></div>
+        <div class="air-heli"><img src="assets/city-heli.png" alt="" width="760" height="320"></div>
+      </div>
+      
+      
+      <div class="citydoor-tatsign" aria-hidden="true">TATTOO</div>
+      <div class="citydoor-signtext signtext-label" aria-hidden="true">RECORD LABEL</div>
+      <div class="citydoor-signtext signtext-shush" aria-hidden="true">SHUSH</div>
+      <img class="plaza-item plaza-woman" src="assets/plaza-woman2.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-man" src="assets/plaza-man2.png" alt="" aria-hidden="true">
+
+        </div>
+      </div>
+      <p class="citydoor-hint">Every building is a business. Tap one to step inside.</p>
+    </section>
+</main>
+
+<main id="playPage" class="page-view catalog-page">
+    <section id="play" aria-labelledby="playTitle">
+      <a class="catalog-back tap-sound" href="#top"><span>↑</span> Back to top</a>
       <header class="section-head"><div><p class="eyebrow">SHUSH · The Game</p><h2 id="playTitle">SHUSH Crystal <span class="outline">Road</span></h2></div><span class="section-no">150</span></header>
       <div class="merch-intro">
         <p>The road is open. Free the plushies, break the crystals, forge the key — all 150 missions, right here in the house. Free to play.</p>
@@ -1122,7 +1098,26 @@ footer{display:block;text-align:center}
     </section>
   </main>
 
-  <main id="productPage" class="page-view product-detail-page" hidden>
+<main id="bookingPage" class="page-view">
+<section class="contact" id="booking">
+      <header class="section-head"><div><p class="eyebrow">Booking & contact</p><h2>Let's <span class="outline">Work</span></h2></div><span class="section-no">06</span></header>
+      <div class="contact-list">
+        <a class="contact-row tap-sound" href="mailto:salutemyproduct@gmail.com"><span>Email</span><strong class="contact-value">salutemyproduct@gmail.com</strong><span class="arrow">↗</span></a>
+        <a class="contact-row tap-sound" href="https://www.instagram.com/youryofficial/" target="_blank" rel="noopener"><span>Instagram</span><strong class="contact-value">@youryofficial</strong><span class="arrow">↗</span></a>
+        <a class="contact-row tap-sound" href="https://salutemyproduct.com" target="_blank" rel="noopener"><span>Website</span><strong class="contact-value">salutemyproduct.com</strong><span class="arrow">↗</span></a>
+      </div>
+    </section>
+</main>
+
+<main id="legalPage" hidden>
+    <div class="legal-wrap">
+      <h1 id="legalTitle"></h1>
+      <p class="legal-date" id="legalDate"></p>
+      <div id="legalBody"></div>
+    </div>
+  </main>
+
+<main id="productPage" class="page-view product-detail-page" hidden>
     <section aria-labelledby="detailTitle">
       <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to full merch catalog</a>
       <div class="product-detail-layout">
@@ -2081,24 +2076,16 @@ footer{display:block;text-align:center}
         }
       }
       function showPageForHash(){
-        var hash=window.location.hash,showCatalog=hash==='#catalog',showShop=hash==='#shop'||hash==='#merch'||hash==='#drop',showLabel=hash==='#label'||hash==='#featured'||hash==='#cause'||hash==='#videos',showKids=hash==='#kids',showPlay=hash==='#play',legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
-        homePage.hidden=showCatalog||showShop||showKids||showProduct||showLegal||showPlay||showLabel;
-        catalogPage.hidden=!showCatalog;
+        var hash=window.location.hash,legalKey=hash.indexOf('#page-')===0?hash.slice(6):'',showLegal=legalKey&&renderLegalPage(legalKey),productKey=hash.indexOf('#product-')===0?hash.slice(9):'',showProduct=!showLegal&&productKey&&renderProductDetail(productKey);
+        var flowIds=['heroPage','labelPage','catalogPage','shopPage','kidsPage','cityPage','playPage','bookingPage'];
+        for(var i=0;i<flowIds.length;i++){var m=document.getElementById(flowIds[i]);if(m)m.hidden=!!(showLegal||showProduct);}
         legalPage.hidden=!showLegal;
-        shopPage.hidden=!showShop;kidsPage.hidden=!showKids;playPage.hidden=!showPlay;labelPage.hidden=!showLabel;
         productPage.hidden=!showProduct;
-        if(showCatalog||showShop||showKids||showProduct||showLegal||showPlay||showLabel){
-          window.scrollTo(0,0);
-          if(showLabel){document.title='The Record Label — Salute My Product';var lt=document.getElementById(hash.slice(1));if(lt&&hash!=='#label')window.requestAnimationFrame(function(){lt.scrollIntoView()});}
-          if(showShop&&(hash==='#merch'||hash==='#drop')){var st=document.getElementById(hash.slice(1));if(st)window.requestAnimationFrame(function(){st.scrollIntoView()});}
-          if(showPlay){document.title='Play — SHUSH Crystal Road | Salute My Product';initPlayRoom();}
-        }else{
-          document.title='Youry — Salute My Product';
-          if(hash){
-            var target=document.getElementById(hash.slice(1));
-            if(target)window.requestAnimationFrame(function(){target.scrollIntoView()});
-          }
-        }
+        if(showLegal||showProduct){ window.scrollTo(0,0); return; }
+        document.title='Youry — Salute My Product';
+        if(hash==='#play'){ initPlayRoom(); }
+        if(hash){ var t=document.getElementById(hash.slice(1)); if(t) window.requestAnimationFrame(function(){ t.scrollIntoView(); }); }
+        else{ window.scrollTo(0,0); }
       }
       window.addEventListener('hashchange',showPageForHash);
       showPageForHash();
@@ -2497,7 +2484,7 @@ footer{display:block;text-align:center}
     var stage = document.getElementById("cityShow");
     if(!stage) return;
     var slides = Array.prototype.slice.call(stage.querySelectorAll(".cityshow-slide"));
-    var n = slides.length, active = 0, timer = null;
+    var n = slides.length, active = 0, timer = null, dragPx = 0;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function offset(i){
       var o = i - active;
@@ -2508,7 +2495,7 @@ footer{display:block;text-align:center}
     function render(){
       slides.forEach(function(s, i){
         var o = offset(i), a = Math.abs(o);
-        s.style.transform = "translate(-50%,-50%) translateX(" + (o*78) + "%) translateZ(" + (-a*150) + "px) rotateY(" + (o*-31) + "deg) scale(" + (1 - a*0.07) + ")";
+        s.style.transform = "translate(-50%,-50%) translateX(" + (o*78) + "%) translateZ(" + (-a*150) + "px) rotateY(" + (o*-31) + "deg) scale(" + (1 - a*0.07) + ") translateX(" + dragPx + "px)";
         s.style.zIndex = String(20 - a);
         s.style.opacity = a > 2 ? "0" : String(1 - a*0.22);
         s.style.pointerEvents = a > 2 ? "none" : "auto";
@@ -2517,7 +2504,6 @@ footer{display:block;text-align:center}
     }
     function restart(){
       if(timer) clearInterval(timer);
-      if(!reduce){ timer = setInterval(function(){ active = (active + 1) % n; render(); }, 4200); }
     }
     function go(i){ active = (i + n) % n; render(); restart(); }
     var swiped = false;
@@ -2526,13 +2512,23 @@ footer{display:block;text-align:center}
         if(swiped){ e.preventDefault(); swiped = false; }
       });
     });
-    var downX = null;
-    stage.addEventListener("pointerdown", function(e){ downX = e.clientX; });
-    stage.addEventListener("pointerup", function(e){
+    var downX = null, dragging = false;
+    stage.addEventListener("pointerdown", function(e){ downX = e.clientX; dragging = false; try{ stage.setPointerCapture(e.pointerId); }catch(_){} });
+    stage.addEventListener("pointermove", function(e){
+      if(downX === null) return;
+      var dx = e.clientX - downX;
+      if(Math.abs(dx) > 6){ dragging = true; stage.classList.add("dragging"); }
+      if(dragging){ dragPx = dx; render(); }
+    });
+    function endDrag(e){
       if(downX === null) return;
       var dx = e.clientX - downX; downX = null;
-      if(Math.abs(dx) > 42){ swiped = true; setTimeout(function(){ swiped = false; }, 350); go(active + (dx < 0 ? 1 : -1)); }
-    });
+      var was = dragging; dragging = false; stage.classList.remove("dragging"); dragPx = 0;
+      if(was && Math.abs(dx) > 42){ swiped = true; setTimeout(function(){ swiped = false; }, 350); go(active + (dx < 0 ? 1 : -1)); }
+      else { render(); restart(); }
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
     render(); restart();
   })();
   </script>
