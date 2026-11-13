@@ -522,6 +522,20 @@ footer{display:block;text-align:center}
     .cityshow-slide.fit img{object-fit:contain;background:#f3f0e9}
     /* Pack 11 — KareLess: TATTOO on the building like RECORD LABEL on the tower; gun sign (Youry, Nov 13) */
     .citydoor-tatsign{position:absolute;left:84.6%;top:77.6%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:clamp(9px,1.75vw,27px);color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap}
+    /* Pack 12 — plaza life (Youry, Nov 13): names in lights on every building, parked cars, a few plushies */
+    .citydoor-signtext{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;font-family:"Archivo",sans-serif;font-weight:800;color:#eafffa;text-shadow:0 0 6px rgba(69,242,226,.95),0 0 16px rgba(23,224,207,.75),0 0 34px rgba(23,224,207,.5);white-space:nowrap;text-align:center}
+    .signtext-label{left:79.7%;top:40%;writing-mode:vertical-rl;letter-spacing:.32em;font-size:clamp(12px,2.5vw,38px)}
+    .signtext-crystal{left:50%;top:80.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(9px,1.8vw,28px)}
+    .signtext-shush{left:19.5%;top:60.5%;letter-spacing:.3em;text-indent:.3em;font-size:clamp(12px,2.4vw,37px)}
+    .plaza-item{position:absolute;transform:translate(-50%,-100%);z-index:2;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(20,26,38,.35))}
+    .plaza-car1{left:56.5%;top:93.5%;width:clamp(92px,10.5vw,162px)}
+    .plaza-car2{left:6.5%;top:97.5%;width:clamp(100px,11.5vw,176px)}
+    .plaza-car3{left:94%;top:98.5%;width:clamp(98px,11vw,170px)}
+    .plaza-shop1{left:14.5%;top:92.5%;width:clamp(40px,4.6vw,68px);animation:walkbob 1.15s ease-in-out infinite}
+    .plaza-shop2{left:23.5%;top:94%;width:clamp(46px,5.4vw,80px);animation:walkbob 1.3s ease-in-out .25s infinite}
+    .plaza-tattoo{left:71.5%;top:96.5%;width:clamp(74px,8.4vw,126px)}
+    @keyframes walkbob{0%,100%{transform:translate(-50%,-100%) rotate(-1.4deg)}50%{transform:translate(-50%,-103%) rotate(1.4deg)}}
+    @media (prefers-reduced-motion: reduce){ .plaza-shop1,.plaza-shop2{animation:none} }
   </style>
 </head>
 <body>
@@ -567,6 +581,15 @@ footer{display:block;text-align:center}
       
       
       <div class="citydoor-tatsign" aria-hidden="true">TATTOO</div>
+      <div class="citydoor-signtext signtext-label" aria-hidden="true">RECORD LABEL</div>
+      <div class="citydoor-signtext signtext-crystal" aria-hidden="true">CRYSTAL ROAD</div>
+      <div class="citydoor-signtext signtext-shush" aria-hidden="true">SHUSH</div>
+      <img class="plaza-item plaza-car1" src="assets/car-coupe.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-car2" src="assets/car-sedan.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-car3" src="assets/car-suv.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-shop1" src="assets/citizen-flower-seller.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-shop2" src="assets/citizen-dreamer.png" alt="" aria-hidden="true">
+      <img class="plaza-item plaza-tattoo" src="assets/plaza-tattoo.png" alt="" aria-hidden="true">
       <div class="coin-fountain" aria-hidden="true"><span class="coin" style="--dx:-52px;--dy:-30px;--r:-160deg;--d:0.0s"></span><span class="coin" style="--dx:52px;--dy:-34px;--r:150deg;--d:0.07s"></span><span class="coin" style="--dx:-30px;--dy:-52px;--r:-90deg;--d:0.14s"></span><span class="coin" style="--dx:34px;--dy:-56px;--r:80deg;--d:0.05s"></span><span class="coin" style="--dx:-64px;--dy:26px;--r:-200deg;--d:0.11s"></span><span class="coin" style="--dx:66px;--dy:30px;--r:190deg;--d:0.17s"></span><span class="coin" style="--dx:-16px;--dy:-70px;--r:-40deg;--d:0.09s"></span><span class="coin" style="--dx:18px;--dy:-72px;--r:45deg;--d:0.15s"></span><span class="coin" style="--dx:0px;--dy:-84px;--r:10deg;--d:0.02s"></span></div>
 
         </div>
