@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#050505">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -87,11 +87,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
   <style>
     :root{
-      color-scheme:light dark;
+      color-scheme:light;
       --paper:#f2f2ef;--ink:#090909;--muted:#5f5f5a;--line:#c7c7c0;--panel:#e5e5df;
       --hero:#050505;--hero-ink:#fff;--hero-muted:#c5c5c5;--focus:#fff;
     }
-    @media(prefers-color-scheme:dark){:root{--paper:#080808;--ink:#f4f4f0;--muted:#92928b;--line:#292929;--panel:#111;--focus:#fff}}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;background:var(--paper)}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}
@@ -380,6 +379,41 @@ footer{display:block;text-align:center}
 .footer-meta span{display:inline-block}
 
 .hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}
+
+    /* PACK 30 — THE GALAXY DOOR, SETTLED: clear universe, eclipse worlds, atmosphere glow, 3D swipe, wind. */
+    .galaxy{position:relative;height:calc(100svh - 57px);min-height:540px;background:#010102;color:#e8e8ec;overflow:hidden}
+    .galaxy .gd-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .galaxy .gd-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(0,0,0,.5) 100%);pointer-events:none;z-index:1}
+    .galaxy .seal{position:absolute;top:72px;left:50%;transform:translateX(-50%);text-align:center;z-index:5;pointer-events:none}
+    .galaxy .seal svg{width:92px;height:92px;filter:drop-shadow(0 0 16px rgba(185,188,196,.22))}
+    .galaxy .doorline{margin-top:9px;font-family:"Archivo",sans-serif;font-size:8.5px;letter-spacing:.52em;text-indent:.52em;color:rgba(232,232,236,.62);text-transform:uppercase;white-space:nowrap}
+    .galaxy .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;z-index:2;padding:0 16vw}
+    .galaxy .track::-webkit-scrollbar{display:none}
+    .galaxy .slide{min-width:68vw;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-align:center;padding:0}
+    .galaxy .pwrap{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform,filter;padding-top:64px}
+    .galaxy .pwrap::before{content:"";position:absolute;top:calc(64px - 3.2vw);left:50%;transform:translateX(-50%);width:62.5vw;height:62.5vw;max-width:300px;max-height:300px;border-radius:50%;z-index:0;filter:blur(4px);animation:gdhalo 7s ease-in-out infinite alternate;pointer-events:none}
+    @keyframes gdhalo{from{opacity:.6;transform:translateX(-50%) scale(1)}to{opacity:1;transform:translateX(-50%) scale(1.02)}}
+    .galaxy .slide:nth-child(1) .pwrap::before{background:radial-gradient(circle,transparent 57%,rgba(255,196,92,.40) 62.5%,rgba(255,196,92,.12) 68%,transparent 76%)}
+    .galaxy .slide:nth-child(2) .pwrap::before{background:radial-gradient(circle,transparent 57%,rgba(216,220,228,.36) 62.5%,rgba(216,220,228,.11) 68%,transparent 76%)}
+    .galaxy .slide:nth-child(3) .pwrap::before{background:radial-gradient(circle,transparent 57%,rgba(255,164,84,.36) 62.5%,rgba(255,164,84,.11) 68%,transparent 76%)}
+    .galaxy .slide:nth-child(4) .pwrap::before{background:radial-gradient(circle,transparent 57%,rgba(80,175,255,.42) 62.5%,rgba(80,175,255,.13) 68%,transparent 76%)}
+    .galaxy .slide:nth-child(5) .pwrap::before{background:radial-gradient(circle,transparent 57%,rgba(190,210,240,.34) 62.5%,rgba(190,210,240,.10) 68%,transparent 76%)}
+    .galaxy .planet{position:relative;z-index:1;display:block;width:min(56vw,268px);height:min(56vw,268px);border-radius:50%;background-repeat:repeat-x;background-size:210% 100%;overflow:hidden;flex:none}
+    .galaxy .planet::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 22%,rgba(255,242,214,.20),rgba(255,242,214,.05) 27%,transparent 48%),radial-gradient(circle at 50% 50%,transparent 52%,rgba(0,0,0,.42) 82%,rgba(0,0,0,.88) 100%),linear-gradient(112deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.38) 78%,rgba(0,0,0,.72) 100%)}
+    .galaxy .p-music{background-image:url("assets/planet-music.jpg");box-shadow:inset -34px -18px 60px rgba(0,0,0,.88),inset 10px 8px 34px rgba(255,255,255,.10),0 0 46px 5px rgba(255,196,92,.15),0 30px 70px rgba(0,0,0,.65)}
+    .galaxy .p-merch{background-image:url("assets/planet-merch.jpg");box-shadow:inset -34px -18px 60px rgba(0,0,0,.88),inset 10px 8px 34px rgba(255,255,255,.10),0 0 46px 5px rgba(216,220,228,.14),0 30px 70px rgba(0,0,0,.65)}
+    .galaxy .p-videos{background-image:url("assets/planet-videos.jpg");box-shadow:inset -34px -18px 60px rgba(0,0,0,.88),inset 10px 8px 34px rgba(255,255,255,.10),0 0 46px 5px rgba(255,164,84,.14),0 30px 70px rgba(0,0,0,.65)}
+    .galaxy .p-game{background-image:url("assets/planet-game.jpg");box-shadow:inset -34px -18px 60px rgba(0,0,0,.88),inset 10px 8px 34px rgba(255,255,255,.10),0 0 46px 5px rgba(80,175,255,.16),0 30px 70px rgba(0,0,0,.65)}
+    .galaxy .p-kids{background-image:url("assets/planet-kids.jpg");box-shadow:inset -34px -18px 60px rgba(0,0,0,.88),inset 10px 8px 34px rgba(255,255,255,.10),0 0 46px 5px rgba(190,210,240,.13),0 30px 70px rgba(0,0,0,.65)}
+    .galaxy .pname{margin-top:30px;font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(22px,6.4vw,30px);letter-spacing:.08em;text-transform:uppercase;color:#e8e8ec}
+    .galaxy .pdesc{margin-top:9px;font-size:12.5px;color:#9a958e;letter-spacing:.06em;font-family:"Archivo",sans-serif}
+    .galaxy .penter{margin-top:16px;font-size:9.5px;letter-spacing:.44em;text-indent:.44em;color:#b9bcc4;text-transform:uppercase;border:1px solid rgba(185,188,196,.4);padding:10px 18px;border-radius:999px;font-family:"Archivo",sans-serif}
+    .galaxy .hud{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:5;pointer-events:none}
+    .galaxy .hint{font-size:9px;letter-spacing:.5em;text-indent:.5em;color:#6d6a61;text-transform:uppercase;font-family:"Archivo",sans-serif}
+    .galaxy .soundhint{margin-top:8px;font-size:8px;letter-spacing:.4em;text-indent:.4em;color:rgba(185,188,196,.5);text-transform:uppercase;font-family:"Archivo",sans-serif;transition:opacity .8s}
+    .galaxy .dots{margin-top:11px;display:flex;gap:8px;justify-content:center}
+    .galaxy .dots i{width:5px;height:5px;border-radius:50%;background:#3a3a40;display:block;transition:all .35s}
+    .galaxy .dots i.on{background:#e8e8ec;transform:scale(1.3);box-shadow:0 0 10px rgba(232,232,236,.7)}
 </style>
 <style>
 /* --- Play room (SHUSH Crystal Road) --- additive block --- */
@@ -648,20 +682,26 @@ footer{display:block;text-align:center}
   </button>
 
   <main id="homePage" class="page-view">
-<section class="hero orig-hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/mascot-hero-poster.jpg" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="origin">Salute My Product · Philadelphia</p>
-        <h1>YO<span class="outline">URY</span></h1>
-        <p class="tagline">For anyone who&rsquo;s ever felt alone</p>
-        <div class="hero-actions">
-          <a class="btn primary tap-sound" href="#shop">Shop Merch</a>
-          <a class="btn secondary tap-sound" href="#label">Listen</a>
-        </div>
+<section class="galaxy" id="galaxyDoor" aria-label="Choose a world">
+      <canvas class="gd-sky" id="gdSky" aria-hidden="true"></canvas>
+      <div class="gd-vignette"></div>
+      <div class="seal">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="gdRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#b9bcc4" stroke-width="1" opacity="0.85"/><circle cx="60" cy="60" r="35" fill="none" stroke="#b9bcc4" stroke-width="0.75" opacity="0.6"/>
+          <text font-family="Archivo,sans-serif" font-size="10.2" letter-spacing="2.6" fill="#cfd2d9"><textPath href="#gdRing">SALUTE MY PRODUCT &#183; SALUTE MY PRODUCT &#183;</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-family="Playfair Display,serif" font-weight="800" font-size="21" fill="#e8e8ec">S<tspan fill="#b9bcc4">M</tspan>P</text>
+          <g stroke="#b9bcc4" stroke-width="1.4"><line x1="60" y1="76" x2="60" y2="86"/><line x1="57.5" y1="79" x2="62.5" y2="79"/><line x1="57.5" y1="82.5" x2="62.5" y2="82.5"/></g></svg>
+        <div class="doorline">The door to the universe</div>
       </div>
-      <span class="scroll-mark">Scroll</span>
+      <div class="track" id="galaxyTrack">
+        <button class="slide" type="button" data-goto="#label"><span class="pwrap"><span class="planet p-music"></span><span class="pname">Music</span><span class="pdesc">Every song, every story</span><span class="penter">Tap to land</span></span></button>
+        <button class="slide" type="button" data-goto="#shop"><span class="pwrap"><span class="planet p-merch"></span><span class="pname">The Merch</span><span class="pdesc">SHUSH &amp; the collections</span><span class="penter">Tap to land</span></span></button>
+        <button class="slide" type="button" data-goto="#label"><span class="pwrap"><span class="planet p-videos"></span><span class="pname">Videos</span><span class="pdesc">Films &amp; visuals</span><span class="penter">Tap to land</span></span></button>
+        <button class="slide" type="button" data-goto="shush-crystal-road.html"><span class="pwrap"><span class="planet p-game"></span><span class="pname">The Game</span><span class="pdesc">Crystal Road — race the light</span><span class="penter">Tap to play</span></span></button>
+        <button class="slide" type="button" data-goto="#kids"><span class="pwrap"><span class="planet p-kids"></span><span class="pname">The Kids' World</span><span class="pdesc">Blu &amp; Nova — Magic Out of the Blue</span><span class="penter">Tap to land</span></span></button>
+      </div>
+      <div class="hud"><div class="hint">Swipe to travel</div><div class="dots" id="galaxyDots"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="soundhint" id="gdSoundHint">Tap anywhere — the wind starts</div></div>
+      <audio id="gdWind" src="assets/wind.m4a" loop preload="none"></audio>
     </section>
 
     <section class="front-index" aria-labelledby="frontIndexTitle">
@@ -2636,5 +2676,107 @@ footer{display:block;text-align:center}
   <script>
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ var doorVideo=document.querySelector('.vdoor-bg video'); if(doorVideo){ doorVideo.removeAttribute('autoplay'); doorVideo.pause(); } }
   </script>
+
+<script>
+  (function(){
+    var section = document.getElementById('galaxyDoor');
+    var track = document.getElementById('galaxyTrack');
+    if(!section || !track) return;
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var wraps = slides.map(function(s){ return s.querySelector('.pwrap'); });
+    var planets = slides.map(function(s){ return s.querySelector('.planet'); });
+    var dots = document.querySelectorAll('#galaxyDots i');
+    slides.forEach(function(sl){
+      sl.addEventListener('click', function(){
+        var go = sl.getAttribute('data-goto');
+        if(!go) return;
+        if(go.charAt(0) === '#'){ location.hash = go; }
+        else { location.href = go; }
+      });
+    });
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var spin = 0;
+    function update(){
+      var mid = track.scrollLeft + track.clientWidth/2;
+      var best = 0, bestD = 1e18;
+      slides.forEach(function(card, i){
+        var c = card.offsetLeft + card.clientWidth/2;
+        var rel = (c - mid) / card.clientWidth;
+        var a = Math.min(Math.abs(rel), 1.4);
+        wraps[i].style.transform = 'perspective(900px) rotateY(' + (rel*-26) + 'deg) scale(' + (1 - a*0.20) + ') translateY(' + (a*16) + 'px)';
+        wraps[i].style.filter = 'brightness(' + (1 - a*0.42) + ')';
+        planets[i].style.backgroundPosition = ((spin + rel*46 + i*30) % 200) + '% 50%';
+        if(Math.abs(c - mid) < bestD){ bestD = Math.abs(c - mid); best = i; }
+      });
+      dots.forEach(function(dt, i){ dt.classList.toggle('on', i === best); });
+    }
+    track.addEventListener('scroll', function(){ requestAnimationFrame(update); }, {passive:true});
+    if(!reduced){ setInterval(function(){ spin += 0.055; update(); }, 50); }
+    update();
+    /* the clear-universe sky */
+    var cv = document.getElementById('gdSky'), cx = cv.getContext('2d');
+    var W = 0, H = 0, stars = [], motes = [], visible = true;
+    function size(){
+      var r = section.getBoundingClientRect();
+      W = cv.width = Math.max(320, Math.round(r.width));
+      H = cv.height = Math.max(320, Math.round(r.height));
+      stars = Array.from({length:26}, function(){ return {x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.3+0.3, p:Math.random()*6.28, s:0.4+Math.random()*1.2}; });
+      motes = Array.from({length:14}, function(){ return {a:Math.random()*6.28, rad:40+Math.random()*Math.min(W,H)*0.62, sp:0.00012+Math.random()*0.00035, r:Math.random()*1.8+0.4, hue:[45,38,48,40][Math.floor(Math.random()*4)]}; });
+    }
+    size();
+    window.addEventListener('resize', size);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }, {threshold:0.02}).observe(section); }
+    function frame(t){
+      requestAnimationFrame(frame);
+      if(!visible || !W) return;
+      cx.clearRect(0,0,W,H);
+      var grd = cx.createRadialGradient(W/2,H*0.44,0,W/2,H*0.44,Math.max(W,H)*0.75);
+      grd.addColorStop(0,'#0a0a10'); grd.addColorStop(0.55,'#040406'); grd.addColorStop(1,'#010102');
+      cx.fillStyle = grd; cx.fillRect(0,0,W,H);
+      var breathe = 0.5 + 0.5*Math.sin(t*0.00021);
+      var clouds = [
+        {x:0.24+0.03*Math.sin(t*0.00007), y:0.30, r:0.62, c:'46,40,34', a:(0.34+0.13*breathe)*0.07},
+        {x:0.80, y:0.24+0.03*Math.cos(t*0.00006), r:0.55, c:'30,28,26', a:(0.30+0.12*(1-breathe))*0.07},
+        {x:0.62, y:0.78, r:0.58, c:'60,46,18', a:(0.20+0.09*breathe)*0.07},
+        {x:0.16, y:0.82, r:0.44, c:'20,20,22', a:(0.13+0.06*(1-breathe))*0.07}
+      ];
+      for(var ci = 0; ci < clouds.length; ci++){
+        var cl = clouds[ci];
+        var g = cx.createRadialGradient(W*cl.x, H*cl.y, 0, W*cl.x, H*cl.y, Math.max(W,H)*cl.r);
+        g.addColorStop(0, 'rgba(' + cl.c + ',' + cl.a + ')'); g.addColorStop(1, 'rgba(' + cl.c + ',0)');
+        cx.fillStyle = g; cx.fillRect(0,0,W,H);
+      }
+      for(var mi = 0; mi < motes.length; mi++){
+        var m = motes[mi];
+        m.a += m.sp * 16;
+        var wob = Math.sin(t*0.0004 + m.rad)*6;
+        var x = W/2 + Math.cos(m.a)*(m.rad+wob);
+        var y = H*0.46 + Math.sin(m.a)*(m.rad+wob)*0.82;
+        cx.beginPath(); cx.arc(x, y, m.r, 0, 6.29);
+        cx.fillStyle = 'hsla(' + m.hue + ',70%,76%,' + (0.05+0.05*Math.sin(t*0.001+m.rad)) + ')'; cx.fill();
+      }
+      for(var si = 0; si < stars.length; si++){
+        var s = stars[si];
+        var tw = 0.35 + 0.65*Math.abs(Math.sin(t*0.001*s.s + s.p));
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29);
+        cx.fillStyle = 'rgba(232,232,240,' + (0.42*tw) + ')'; cx.fill();
+      }
+    }
+    if(!reduced){ requestAnimationFrame(frame); }
+    /* the wind — starts on the visitor's first tap, fades in */
+    var wind = document.getElementById('gdWind');
+    var windStarted = false;
+    document.addEventListener('pointerdown', function(){
+      if(windStarted || !wind) return;
+      windStarted = true;
+      wind.volume = 0;
+      var p = wind.play();
+      if(p && p.catch) p.catch(function(){});
+      var iv = setInterval(function(){ wind.volume = Math.min(0.85, wind.volume + 0.06); if(wind.volume >= 0.85) clearInterval(iv); }, 120);
+      var hint = document.getElementById('gdSoundHint');
+      if(hint) hint.style.opacity = '0';
+    });
+  })();
+</script>
 </body>
 </html>
