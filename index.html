@@ -538,6 +538,24 @@ footer{display:block;text-align:center}
     @media(min-width:861px) and (prefers-reduced-motion: no-preference){ .entrance-bg img{animation-name:entrancebreathewide} }
     @keyframes entrancebreathewide{from{transform:scale(1.18)}to{transform:scale(1.26)}}
     @media(min-width:861px) and (prefers-reduced-motion: reduce){ .entrance-bg img{transform:scale(1.18)} }
+    /* PACK 28 — THE ORIGINAL FRONT, restored from the Nov 9 pack (pre-city) */
+    .orig-hero{position:relative;min-height:100svh;background:#0a0a0a;color:#fff;display:grid;place-items:end center;overflow:hidden}
+    .orig-hero .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.45) saturate(1.1);transform:scale(1.18)}
+    .orig-hero .hero-video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 44px rgba(0,0,0,.45))}
+    @media(min-width:900px){.orig-hero .hero-video{left:0;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}}
+    .orig-hero .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
+    .orig-hero .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(44px,8vh,90px);text-align:center}
+    .orig-hero .origin{margin:0 0 14px;color:#d2d2d2;text-transform:uppercase;font-size:10px;letter-spacing:.5em}
+    .orig-hero h1{text-shadow:0 2px 70px rgba(0,0,0,.4)}
+    .orig-hero .tagline{margin:30px auto 0;max-width:700px;font-size:clamp(18px,2.4vw,30px);font-weight:300;line-height:1.3;font-style:normal;color:#fff}
+    .orig-hero .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .orig-hero .scroll-mark{position:absolute;z-index:3;right:max(16px,3vw);bottom:28px;left:auto;font-size:9px;letter-spacing:.35em;text-transform:uppercase;writing-mode:vertical-rl;color:#aaa}
+    @media(max-width:640px){.orig-hero .hero-copy{padding-inline:14px}.orig-hero .tagline{max-width:330px}.orig-hero .scroll-mark{display:none}}
+    /* PACK 27 — THE OLD BAR: no dropdown, no hamburger; the links sit in the open at every width */
+    .menu-btn{display:none!important}
+    @media(max-width:860px){ .nav-links{display:flex} }
+    @media(max-width:640px){ .nav-links{gap:9px} .nav-links a{padding:7px 5px;letter-spacing:.1em} }
+    @media(max-width:390px){ .nav-links a:nth-child(2){display:block} }
     /* PACK 26 — THE VIDEO DOOR: the original workshop movie back at the front */
     .vdoor-bg video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
     /* PACK 25 — THE GALLERY ENTRANCE: no plushies, one flagship piece, quiet type */
@@ -615,7 +633,6 @@ footer{display:block;text-align:center}
 
   <nav aria-label="Primary navigation">
     <a class="logo tap-sound" href="#top">YOURY</a>
-    <button class="menu-btn tap-sound" id="menuBtn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="nav-links">
       <a class="tap-sound" href="#label">Music</a>
       <a class="nav-shop tap-sound" href="#shop">Shop</a>
@@ -624,19 +641,6 @@ footer{display:block;text-align:center}
       <a class="tap-sound" href="#cause">About</a>
     </div>
   </nav>
-  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-    <div class="menu-top"><button class="menu-close tap-sound" id="menuClose" aria-label="Close menu">✕</button><span class="menu-word">YOURY</span><span class="menu-spacer"></span></div>
-    <div class="menu-list" role="navigation" aria-label="Menu">
-      <a class="tap-sound" href="#label">Music <span>→</span></a>
-      <a class="tap-sound" href="#shop">Shop <span>→</span></a>
-      <a class="tap-sound" href="#kids">Kids <span>→</span></a>
-      <a class="tap-sound" href="#city">The City <span>→</span></a>
-      <a class="tap-sound" href="#play">Play Crystal Road <span>→</span></a>
-      <a class="tap-sound" href="#cause">About <span>→</span></a>
-      <a class="tap-sound" href="#booking">Booking <span>→</span></a>
-    </div>
-    <div class="menu-help">Can we help you?<br><a href="mailto:salutemyproduct@gmail.com">salutemyproduct@gmail.com</a></div>
-  </div>
 
 
   <button class="sound-toggle" id="soundToggle" data-muted="false" aria-label="Mute background sound" title="Mute background sound">
@@ -644,16 +648,17 @@ footer{display:block;text-align:center}
   </button>
 
   <main id="homePage" class="page-view">
-<section class="hero entrance" id="top" aria-label="Youry — For anyone who's ever felt alone">
-      <div class="entrance-bg vdoor-bg"><video autoplay muted loop playsinline preload="auto" poster="assets/mascot-hero-poster.jpg" aria-label="The SHUSH workshop — the mascots at work"><source src="assets/mascot-hero.mp4" type="video/mp4"></video></div>
-      <div class="entrance-shade"></div>
-      <div class="entrance-copy">
-        <p class="entrance-kick">Salute My Product · Philadelphia</p>
+<section class="hero orig-hero" id="top" aria-label="Youry — For anyone who's ever felt alone">
+      <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/mascot-hero-poster.jpg" aria-hidden="true"><source src="assets/mascot-hero.mp4" type="video/mp4"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="origin">Salute My Product · Philadelphia</p>
         <h1>YO<span class="outline">URY</span></h1>
-        <p class="entrance-line">For anyone who&rsquo;s ever felt alone</p>
-        <div class="entrance-actions">
-          <a class="btn primary tap-sound" href="#label">Listen</a>
-          <a class="btn ghost tap-sound" href="#shop">Shop</a>
+        <p class="tagline">For anyone who&rsquo;s ever felt alone</p>
+        <div class="hero-actions">
+          <a class="btn primary tap-sound" href="#shop">Shop Merch</a>
+          <a class="btn secondary tap-sound" href="#label">Listen</a>
         </div>
       </div>
       <span class="scroll-mark">Scroll</span>
@@ -2629,13 +2634,6 @@ footer{display:block;text-align:center}
   })();
   </script>
   <script>
-  (function(){
-    var ov=document.getElementById('menuOverlay'),openB=document.getElementById('menuBtn'),closeB=document.getElementById('menuClose');
-    function set(o){ ov.classList.toggle('open',o); ov.setAttribute('aria-hidden',String(!o)); document.body.style.overflow=o?'hidden':''; }
-    openB.addEventListener('click',function(){ set(true); });
-    closeB.addEventListener('click',function(){ set(false); });
-    ov.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
-  })();
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ var doorVideo=document.querySelector('.vdoor-bg video'); if(doorVideo){ doorVideo.removeAttribute('autoplay'); doorVideo.pause(); } }
   </script>
 </body>
