@@ -1,0 +1,14 @@
+PACK 30 — THE GALAXY DOOR, SETTLED (built on Pack 29, which stays untouched)
+The front door becomes the universe Youry designed on Nov 14:
+clear black sky, eclipse planets with breathing atmosphere glow, 3D-feel swipe,
+the Platinum seal, wind on first tap — and a fifth world, THE GAME (Crystal Road).
+Also fixed: the dark-mode flip that made the site render dark on dark-mode screens
+(color-scheme locked to light; the dark variable block removed).
+
+UPLOAD (GitHub web UI, repo root):
+  Replace:  index.html
+  Replace:  assets/planet-music.jpg, assets/planet-merch.jpg,
+            assets/planet-videos.jpg, assets/planet-kids.jpg   (eclipse grades)
+  Add:      assets/planet-game.jpg
+  Add:      assets/wind.m4a
+Everything else in the repo stays exactly as it is.
