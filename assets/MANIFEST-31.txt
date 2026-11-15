@@ -1,0 +1,30 @@
+PACK 31 — THE WANDERING COSMOS (built Nov 14, 2026, on Pack 30)
+Built on Pack 30 (index md5 64b440c76ed5394700552c4ce9db604f). Index-only pack — no asset changes.
+
+WHAT CHANGED (two fixes, both from Youry's live-site photos):
+1. THE DOOR FILLS THE SCREEN: the galaxy door is now full viewport height
+   (100svh) — no strip of the next section peeks underneath it.
+2. THE WHITE INDEX IS NOW THE COSMOS: the section under the door (was the
+   white "Sections" list) wears the universe's sky — clear black, a sparse
+   field of stars that drifts very slowly (the wandering cosmos), a whisper
+   of gold at the top. Header now reads "Salute My Product · The Universe /
+   THE WORLDS". The five rows (Music / Shop / Kids / The City / Booking)
+   are big platinum serif names; the description sits on ONE line at the
+   right (the old layout squeezed it into a word-by-word column — fixed);
+   on phones the description sits under the name. Each row lights in its
+   world's color when touched/hovered (Music gold, Shop platinum, Kids
+   soft blue, The City crystal blue, Booking warm ivory).
+
+UPLOAD (GitHub web UI, your taps):
+  1. Upload index.html at the repo ROOT (replaces Pack 30's index) → commit.
+  Nothing else. No assets change in this pack.
+
+VERIFY (Mr, after your "Done"):
+  live index md5 must equal 99d3a85b28ca550b575db636b4eade4e
+
+LOCAL VERIFICATION (done before packaging):
+  Desktop 1280×800: door fills the first screen edge-to-edge, no white band;
+  cosmos index full-bleed black, 5 rows, descriptions one line (300px),
+  Music row tap → #label; zero page errors.
+  Phone 402×874: door clean; cosmos rows stack name-over-description, all
+  five descriptions visible.
