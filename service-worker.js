@@ -1,4 +1,4 @@
-var CACHE_NAME='youry-app-shell-v26';
+var CACHE_NAME='youry-app-shell-v2';
 var ROOT_URL=new URL('../',self.location.href).href;
 var CORE_ASSETS=[
   ROOT_URL,
@@ -6,6 +6,7 @@ var CORE_ASSETS=[
   new URL('youry-icon-192.png',self.location.href).href,
   new URL('youry-icon-512.png',self.location.href).href,
   new URL('youry-apple-touch-icon.png',self.location.href).href,
+  new URL('spotlight-mic-door.jpg',self.location.href).href,
   new URL('if-i-fall-cover.jpg',self.location.href).href,
   new URL('love-dont-fade-poster.jpg',self.location.href).href
 ];
@@ -47,11 +48,8 @@ self.addEventListener('fetch',function(event){
       if(cached)return cached;
       return fetch(request).then(function(response){
         if(response&&response.ok){
-          var type=response.headers.get('content-type')||'';
-          if(type.indexOf('text/html')===-1){
-            var copy=response.clone();
-            caches.open(CACHE_NAME).then(function(cache){cache.put(request,copy)});
-          }
+          var copy=response.clone();
+          caches.open(CACHE_NAME).then(function(cache){cache.put(request,copy)});
         }
         return response;
       });
