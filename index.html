@@ -171,6 +171,9 @@
     .product-detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .product-detail-media{position:sticky;top:86px;align-self:start;height:calc(100vh - 86px);min-height:620px;margin:0;background:#080808;overflow:hidden}
     .product-detail-media img{display:block;width:100%;height:100%;object-fit:cover}
+    .product-detail-media video{display:block;width:100%;height:100%;object-fit:cover;background:#080808}
+    .product-detail-media.no-image video{display:none}
+    .product-detail-media img[hidden],.product-detail-media video[hidden]{display:none}
     .product-detail-media.no-image{display:grid;place-items:center;padding:clamp(30px,6vw,80px);background:#140f07;color:var(--gold-hi)}
     .product-detail-media.no-image img{display:none}
     .product-detail-art{display:none;width:100%;max-width:620px;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;font-size:clamp(62px,9vw,145px);line-height:.78;letter-spacing:-.075em;text-transform:uppercase;overflow-wrap:anywhere}
@@ -265,6 +268,34 @@
     }
     @media(max-width:390px){.nav-links a:nth-child(2){display:none}.btn{width:100%}.player{grid-template-columns:54px 1fr auto}.round-play{width:52px;height:52px}.progress{grid-column:1/-1}.merch-grid{grid-template-columns:1fr}.product,.product.product-visual{min-height:270px;grid-column:auto}.product.wear-product{min-height:420px}.contact-row{grid-template-columns:1fr auto}.contact-row span:first-child{grid-column:1/-1}.arrow{grid-row:2;grid-column:2}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}.door{transition:none}.smoke-particle{animation:smoke-soft .7s ease-out var(--delay) forwards}.smoke-ember{display:none}}
+
+    .slideshow{position:sticky;top:86px;align-self:start;height:calc(100vh - 86px);min-height:620px;background:#080808;overflow:hidden}
+    .slideshow .product-detail-media{position:absolute;inset:0;height:100%;min-height:0;aspect-ratio:auto;opacity:0;pointer-events:none;transition:opacity .45s ease}
+    .slideshow .product-detail-media.active{opacity:1;pointer-events:auto}
+    .slideshow-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .slideshow-ui[hidden]{display:none}
+    .slideshow-label{position:absolute;top:16px;left:16px;background:rgba(8,8,8,.72);color:#fff;padding:8px 13px;border-radius:999px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .slideshow-arrow{pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(8,8,8,.15);background:rgba(255,255,255,.88);color:#111;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit}
+    .slideshow-prev{left:14px}.slideshow-next{right:14px}
+    .slideshow-dots{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px}
+    .slideshow-dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(8,8,8,.35);background:rgba(255,255,255,.65);padding:0;cursor:pointer}
+    .slideshow-dot.active{background:#111}
+    @media(max-width:760px){.slideshow{position:relative;top:auto;height:auto;min-height:0;aspect-ratio:4/5}}
+    .pack-strip{margin-top:38px}
+    .pack-head h3{font-family:"Archivo",sans-serif;font-size:clamp(20px,3vw,28px);font-weight:850;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 6px}
+    .pack-head p{max-width:640px;margin:0 0 16px;color:var(--muted);line-height:1.55}
+    .pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .pack-grid figure{margin:0;border:1px solid var(--line);overflow:hidden;background:#0a0a0a}
+    .pack-grid img{width:100%;display:block}
+    .pack-grid figcaption{font-size:12.5px;padding:8px 10px;color:var(--ink)}
+    .subscribe-section{text-align:center}
+    .subscribe-form{display:flex;gap:10px;justify-content:center;max-width:480px;margin:30px auto 0;flex-wrap:wrap}
+    .subscribe-form input[type=email]{flex:1;min-width:220px;padding:15px 18px;border:1px solid var(--line);background:#0a0703;color:var(--ink);font:inherit;font-size:14px}
+    .subscribe-form input[type=email]:focus{outline:2px solid var(--gold-hi);outline-offset:2px}
+    .subscribe-form button{padding:15px 28px;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));color:#171106;border:1px solid var(--gold-hi);cursor:pointer;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;transition:opacity .2s}
+    .subscribe-form button:hover{opacity:.85}
+    .subscribe-form button:disabled{opacity:.5;cursor:default}
+    .subscribe-msg{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
   </style>
 </head>
 <body>
@@ -313,8 +344,68 @@
       <span class="scroll-mark">Scroll</span>
     </section>
 
+    <section id="merch">
+      <header class="section-head"><div><p class="eyebrow">SHUSH · The first drop</p><h2>The <span class="outline">Drop</span></h2></div><span class="section-no">01</span></header>
+      <div class="merch-grid">
+        <a class="product product-visual tap-sound black" href="#product-shush-fur-bucket">
+          <div class="product-photo"><img src="assets/fur-bucket-black-gems.webp" alt="Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">01</span><span class="product-status">4 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-boxers-case">
+          <div class="product-photo"><img src="assets/shush-boxers-black.webp" alt="SHUSH classic loose-fit boxer in black, laid flat — orange SHUSH jacquard waistband"></div>
+          <div class="product-top"><span class="product-num">02</span><span class="product-status">3-Pack · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Classic Boxers — 3-Pack</h3></div>
+          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts">
+          <div class="product-photo"><img src="assets/shush-shorts-sunset.webp" alt="Women’s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
+          <div class="product-top"><span class="product-num">03</span><span class="product-status">3 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket">
+          <div class="product-photo"><img src="assets/shush-fur-jacket-black-v2-front.webp" alt="Women’s cropped black faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
+          <div class="product-top"><span class="product-num">04</span><span class="product-status">3 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-hipsters">
+          <div class="product-photo"><img src="assets/shush-hipster-pink.webp" alt="SHUSH women’s hipster in Pink — SHUSH waistband, zipped-word mark on the hip"></div>
+          <div class="product-top"><span class="product-num">05</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Hipster</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-zip-hoodies">
+          <div class="product-photo"><img src="assets/shush-zip-hoodie-black.webp" alt="SHUSH zip-up hoodie in Black — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right"></div>
+          <div class="product-top"><span class="product-num">06</span><span class="product-status">6 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product black tap-sound play-card play-card-wide" href="#play">
+          <div class="product-top"><span class="product-num">Play Room</span><span class="product-color">SHUSH</span></div><span class="product-type" aria-hidden="true">Play</span>
+          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road — Play</h3><p class="product-desc">Puzzle the SHUSH. The game lives here, inside the SHUSH collection.</p></div>
+          <div class="product-bottom"><strong class="price">150 Missions</strong><span class="product-arrow">→</span></div>
+        </a>
+      </div>
+      <div class="merch-intro">
+        <p>Limited pieces, made in small batches — each one arrives in the zippered keepsake case with a numbered collector card. The drop opens to the list first.</p>
+        <a class="btn shop-btn tap-sound" href="#shop">Shop All Merch →</a>
+      </div>
+      <div class="pack-strip">
+        <div class="pack-head"><h3>The Unboxing</h3><p>Every piece in the drop arrives in the zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.</p></div>
+        <div class="pack-grid">
+          <figure><img src="assets/shush-case-closed.webp" alt="The matte black zippered SHUSH keepsake case, closed, with the orange dripping logo and crying eyes on the lid"><figcaption>The keepsake case</figcaption></figure>
+          <figure><img src="assets/shush-case-hat.webp" alt="Black faux-fur SHUSH bucket hat with an amber gem drop inside its black keepsake box with cracking-print lining and a numbered collector card"><figcaption>The hat, boxed — card 042/100</figcaption></figure>
+          <figure><img src="assets/shush-boxers-case.webp" alt="Three pairs of SHUSH classic loose-fit boxers in white, charcoal and black stacked inside the matte black zippered keepsake case with a numbered collector card"><figcaption>Boxers, stacked in the case</figcaption></figure>
+          <figure><img src="assets/shush-case-shorts-blush.webp" alt="Pink tie-dye SHUSH shorts with a pink gem necklace folded inside the blush zippered keepsake case with gold zipper, cracking-print lining and a pink collector card"><figcaption>For her — the blush case</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <section id="cause">
-      <header class="section-head"><div><p class="eyebrow">The promise song</p><h2>Cause I <span class="outline">Care</span></h2></div><span class="section-no">01</span></header>
+      <header class="section-head"><div><p class="eyebrow">The promise song</p><h2>Cause I <span class="outline">Care</span></h2></div><span class="section-no">02</span></header>
       <div class="cause-layout">
         <p class="promise">A promise to be there through it all.</p>
         <div>
@@ -332,7 +423,7 @@
     </section>
 
     <section id="featured">
-      <header class="section-head"><div><p class="eyebrow">Featured music</p><h2>On Re<span class="outline">peat</span></h2></div><span class="section-no">02</span></header>
+      <header class="section-head"><div><p class="eyebrow">Featured music</p><h2>On Re<span class="outline">peat</span></h2></div><span class="section-no">03</span></header>
       <div class="catalog">
         <article class="release featured"><span class="release-num">02 · New release</span><div><h3 class="release-name">If I Fall</h3><p class="release-meta">Friday, Oct 16, 2026</p></div><button class="release-action track-button" data-track="ifall" aria-label="Play If I Fall"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
         <article class="release" data-tone="rings"><span class="release-num">03</span><div><h3 class="release-name">Share The Love</h3><p class="release-meta">Single</p></div><button class="release-action track-button" data-track="share" aria-label="Play Share The Love"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
@@ -340,41 +431,6 @@
         <article class="release cover-release" style="--cover:url('assets/last-warning-cover.jpg')"><span class="release-num">05 · Website exclusive</span><div><h3 class="release-name">Last Warning</h3><p class="release-meta">Full track</p></div><button class="release-action track-button" data-track="lastwarning" aria-label="Play Last Warning"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></article>
       </div>
       <div class="catalog-link-row"><a class="btn catalog-link tap-sound" href="#catalog">Browse Full Music Catalog →</a></div>
-    </section>
-
-    <section id="merch">
-      <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2>Wear The <span class="outline">Music</span></h2></div><span class="section-no">03</span></header>
-      <div class="merch-intro">
-        <p>Pieces built from the records — signature tees, the full SHUSH collection and everyday staples from Salute My Product.</p>
-        <a class="btn shop-btn tap-sound" href="#shop">Shop All Merch →</a>
-      </div>
-      <div class="merch-grid">
-        <a class="product white tap-sound" href="#product-cause-luxury">
-          <div class="product-top"><span class="product-num">01</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Cause I Care — Luxury</h3><p class="product-desc">A quiet promise, carried where the world can see it.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-if-i-fall">
-          <div class="product-top"><span class="product-num">02</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">If I Fall — Rise Up</h3><p class="product-desc">A reminder that falling never gets the final word.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound" href="#product-shush-hoodie">
-          <div class="product-top"><span class="product-num">03</span><span class="product-color">Black</span></div><span class="product-type" aria-hidden="true">Hoodie</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH — Hoodie</h3><p class="product-desc">Warmth, weight and the courage to carry what went unsaid.</p></div>
-          <div class="product-bottom"><strong class="price">$49.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-share-graffiti">
-          <div class="product-top"><span class="product-num">04</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Share The Love — Graffiti</h3><p class="product-desc">A street-born message made loud enough to cross every wall.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound play-card play-card-wide" href="#play">
-          <div class="product-top"><span class="product-num">Play Room</span><span class="product-color">SHUSH</span></div><span class="product-type" aria-hidden="true">Play</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road — Play</h3><p class="product-desc">Puzzle the SHUSH. The game lives here, inside the SHUSH collection.</p></div>
-          <div class="product-bottom"><strong class="price">150 Missions</strong><span class="product-arrow">→</span></div>
-        </a>
-      </div>
     </section>
 
     <section id="videos">
@@ -419,128 +475,107 @@
     <section aria-labelledby="shopTitle">
       <a class="catalog-back tap-sound" href="#merch"><span>←</span> Back to featured merch</a>
       <header class="section-head"><div><p class="eyebrow">Salute My Product store</p><h2 id="shopTitle">Full Merch <span class="outline">Catalog</span></h2></div><span class="section-no">20</span></header>
-      <div class="merch-intro">
-        <p>Explore all 20 Salute My Product pieces — signature record tees, the full SHUSH collection and every Wear The Music™ colorway. Trademark pending.</p>
-        <a class="btn shop-btn tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Shop Store ↗</a>
-      </div>
       <div class="merch-grid">
-        <a class="product white tap-sound" href="#product-cause-luxury">
-          <div class="product-top"><span class="product-num">01</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Cause I Care — Luxury</h3><p class="product-desc">A quiet promise, carried where the world can see it.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-share-luxury">
-          <div class="product-top"><span class="product-num">02</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Share The Love — Luxury</h3><p class="product-desc">Wear the belief that love can still pull people together.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-if-i-fall">
-          <div class="product-top"><span class="product-num">03</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">If I Fall — Rise Up</h3><p class="product-desc">A reminder that falling never gets the final word.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound" href="#product-shush-tee">
-          <div class="product-top"><span class="product-num">04</span><span class="product-color">Black</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH — T-Shirt</h3><p class="product-desc">The skull turns hidden pressure into a symbol of survival.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound" href="#product-shush-hoodie">
-          <div class="product-top"><span class="product-num">05</span><span class="product-color">Black</span></div><span class="product-type" aria-hidden="true">Hoodie</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH — Hoodie</h3><p class="product-desc">Warmth, weight and the courage to carry what went unsaid.</p></div>
-          <div class="product-bottom"><strong class="price">$49.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound" href="#product-shush-dad-hat">
-          <div class="product-top"><span class="product-num">06</span><span class="product-color">Black</span></div><span class="product-type" aria-hidden="true">Hat</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH — Hat</h3><p class="product-desc">An everyday signal for people who move with quiet purpose.</p></div>
-          <div class="product-bottom"><strong class="price">$29.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product black tap-sound play-card" href="#play">
-          <div class="product-top"><span class="product-num">Play Room</span><span class="product-color">SHUSH</span></div><span class="product-type" aria-hidden="true">Play</span>
-          <div class="product-copy"><h3 class="product-name">SHUSH Crystal Road — Play</h3><p class="product-desc">Puzzle the SHUSH. The game lives here, inside the SHUSH collection.</p></div>
-          <div class="product-bottom"><strong class="price">150 Missions</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-cause-heart">
-          <div class="product-top"><span class="product-num">07</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Cause I Care — Heart</h3><p class="product-desc">The heart of a promise: stay present, even when love gets hard.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product white tap-sound" href="#product-share-graffiti">
-          <div class="product-top"><span class="product-num">08</span><span class="product-color">White</span></div><span class="product-type" aria-hidden="true">Tee</span>
-          <div class="product-copy"><h3 class="product-name">Share The Love — Graffiti</h3><p class="product-desc">A street-born message made loud enough to cross every wall.</p></div>
-          <div class="product-bottom"><strong class="price">$24.99</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-ski-mask">
-          <div class="product-photo"><img src="assets/shush-ski-mask.webp" alt="Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth"></div>
-          <div class="product-top"><span class="product-num">09</span><span class="product-color">Black</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Ski Mask</h3><p class="product-desc">The crying eyes and zipper mouth turn silence into armor.</p></div>
-          <div class="product-bottom"><strong class="price">$45</strong><span class="product-arrow">→</span></div>
-        </a>
-        <a class="product product-visual tap-sound" href="#product-shush-duffle">
-          <div class="product-photo"><img src="assets/shush-duffle-limited.webp" alt="Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece"></div>
-          <div class="product-top"><span class="product-num">10</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Duffle Bag</h3><p class="product-desc">A collector piece built to carry the weight of the movement.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-wool-duffle">
+          <div class="product-photo"><img src="assets/shush-wool-duffle-camel.webp" alt="SHUSH wool duffle bag in Camel — tan monogram wool, the orange SHUSH face, leather handles and brass lock"></div>
+          <div class="product-top"><span class="product-num">01</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Wool Duffle</h3></div>
           <div class="product-bottom"><strong class="price">$400</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual black tap-sound" href="#product-shush-fitted-black">
-          <div class="product-photo"><img src="assets/shush-fitted-hat-black-limited.webp" alt="Black SHUSH fitted hat with an all-over engraved skull pattern and white SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">11</span><span class="product-color">Black</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Black</h3><p class="product-desc">Black-on-black engraving with a sharp white centerpiece.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-zip-cap">
+          <div class="product-photo"><img src="assets/shush-zip-cap-burgundy-cream.webp" alt="SHUSH wool zipper cap in Burgundy / Cream — burgundy wool crown, cream brim, the dripping SHUSH word in cream above a working front zipper"></div>
+          <div class="product-top"><span class="product-num">02</span><span class="product-status">10 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Zipper Cap</h3></div>
+          <div class="product-bottom"><strong class="price">$29.99</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-backpack">
+          <div class="product-photo"><img src="assets/shush-backpack-black.webp" alt="SHUSH backpack in Black — the SHUSH monogram repeated all over, the SHUSH word in orange on the front pocket"></div>
+          <div class="product-top"><span class="product-num">03</span><span class="product-status">5 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Backpack</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound black" href="#product-shush-fur-bucket-black">
+          <div class="product-photo"><img src="assets/fur-bucket-black-gems.webp" alt="Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">04</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Black</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual dark-grey tap-sound" href="#product-shush-fitted-dark-grey">
-          <div class="product-photo"><img src="assets/shush-fitted-hat-dark-grey-limited.webp" alt="Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">12</span><span class="product-color">Dark Grey</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Dark Grey</h3><p class="product-desc">A dark charcoal colorway with tone-on-tone detail.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-cream">
+          <div class="product-photo"><img src="assets/fur-bucket-cream-gems.webp" alt="Cream faux-fur SHUSH bucket hat with a black stacked SHUSH logo, clear crystal gem dangle and small gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">05</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Cream</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual white tap-sound" href="#product-shush-fitted-white">
-          <div class="product-photo"><img src="assets/shush-fitted-hat-white-limited.webp" alt="White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece"></div>
-          <div class="product-top"><span class="product-num">13</span><span class="product-color">White</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — White</h3><p class="product-desc">Crisp white with bold black engraved detail.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-pink">
+          <div class="product-photo"><img src="assets/fur-bucket-pink-gems.webp" alt="Pink faux-fur SHUSH bucket hat with a white dripping logo, pink gem dangle and small pink gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">06</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Pink</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual dark-green tap-sound" href="#product-shush-fitted-forest-green">
-          <div class="product-photo"><img src="assets/shush-fitted-hat-forest-green-limited.webp" alt="Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side"></div>
-          <div class="product-top"><span class="product-num">14</span><span class="product-status">Only 10 Made</span></div>
-          <div class="product-copy"><h3 class="product-name">SHUSH Fitted Hat — Forest Green</h3><p class="product-desc">The rare forest green colorway finished with subtle gems.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-bucket-leopard">
+          <div class="product-photo"><img src="assets/shush-fur-bucket-leopard-gems.webp" alt="Leopard-print faux-fur SHUSH bucket hat with a clean black dripping logo face, amber gem dangle and small amber gems along the front brim"></div>
+          <div class="product-top"><span class="product-num">07</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Fur Bucket Hat — Leopard</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-tee-black">
-          <div class="product-photo"><img src="assets/wear-the-music-tee-black-engraved.webp" alt="Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">15</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Black</h3><p class="product-desc">Tone-on-tone lettering with an orange signature.</p></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-black">
+          <div class="product-photo"><img src="assets/shush-fur-jacket-black-v2-front.webp" alt="Women’s cropped black faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
+          <div class="product-top"><span class="product-num">08</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Black</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual dark-green tap-sound wear-product" href="#product-wear-music-tee-dark-green">
-          <div class="product-photo"><img src="assets/wear-the-music-tee-dark-green.webp" alt="Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">16</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — Dark Green</h3><p class="product-desc">Forest green with a clean white statement.</p></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-white">
+          <div class="product-photo"><img src="assets/shush-fur-jacket-white-v2-front.webp" alt="Women’s cropped white faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
+          <div class="product-top"><span class="product-num">09</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — White</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual white tap-sound wear-product" href="#product-wear-music-tee-white">
-          <div class="product-photo"><img src="assets/wear-the-music-tee-white.webp" alt="White T-shirt with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">17</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Tee — White</h3><p class="product-desc">Black lettering on white with an orange signature.</p></div>
-          <div class="product-bottom"><strong class="price">$40</strong><span class="product-arrow">→</span></div>
+        <a class="product product-visual tap-sound" href="#product-shush-fur-jacket-darkgray">
+          <div class="product-photo"><img src="assets/shush-fur-jacket-darkgray-v2-front.webp" alt="Women’s cropped dark charcoal gray faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper"></div>
+          <div class="product-top"><span class="product-num">10</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Cropped Fur Jacket — Dark Gray</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual black tap-sound wear-product" href="#product-wear-music-hoodie-black">
-          <div class="product-photo"><img src="assets/wear-the-music-hoodie-black-engraved.webp" alt="Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">18</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Black</h3><p class="product-desc">A deeper black layer with tone-on-tone lettering.</p></div>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-sunset">
+          <div class="product-photo"><img src="assets/shush-shorts-sunset.webp" alt="Women’s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop"></div>
+          <div class="product-top"><span class="product-num">11</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Sunset Ombré</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-aqua">
+          <div class="product-photo"><img src="assets/shush-shorts-aqua.webp" alt="Women’s tie-dye denim cutoff shorts in a teal and white aqua marble wash with a silver chain of clear crystal gem drops and a small white SHUSH by the front pocket"></div>
+          <div class="product-top"><span class="product-num">12</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Aqua Marble</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-gem-shorts-acid">
+          <div class="product-photo"><img src="assets/shush-shorts-acid.webp" alt="Women’s black acid-wash denim cutoff shorts with bleach splatter, double-button waist, black chain with amber gem charms and orange SHUSH at the front hem"></div>
+          <div class="product-top"><span class="product-num">13</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Gem Shorts — Acid Black</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
+        </a>
+        <a class="product product-visual tap-sound" href="#product-shush-boxers-case">
+          <div class="product-photo"><img src="assets/shush-boxers-black.webp" alt="SHUSH classic loose-fit boxer in black, laid flat — orange SHUSH jacquard waistband"></div>
+          <div class="product-top"><span class="product-num">14</span><span class="product-status">Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Classic Boxers — 3-Pack</h3></div>
           <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual dark-green tap-sound wear-product" href="#product-wear-music-hoodie-dark-green">
-          <div class="product-photo"><img src="assets/wear-the-music-hoodie-dark-green.webp" alt="Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">19</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — Dark Green</h3><p class="product-desc">Forest green warmth with a clear white statement.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        <a class="product product-visual tap-sound" href="#product-shush-zip-hoodies">
+          <div class="product-photo"><img src="assets/shush-zip-hoodie-black.webp" alt="SHUSH zip-up hoodie in Black — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right"></div>
+          <div class="product-top"><span class="product-num">15</span><span class="product-status">6 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Zip Hoodie</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
-        <a class="product product-visual white tap-sound wear-product" href="#product-wear-music-hoodie-white">
-          <div class="product-photo"><img src="assets/wear-the-music-hoodie-white.webp" alt="White hoodie with black Wear The Music lettering and orange Salute My Product text"></div>
-          <div class="product-top"><span class="product-num">20</span><span class="product-status">Trademark Pending</span></div>
-          <div class="product-copy"><h3 class="product-name">Wear The Music Hoodie — White</h3><p class="product-desc">A bright white layer with bold black lettering.</p></div>
-          <div class="product-bottom"><strong class="price">$75</strong><span class="product-arrow">→</span></div>
+        <a class="product product-visual tap-sound" href="#product-shush-hipsters">
+          <div class="product-photo"><img src="assets/shush-hipster-pink.webp" alt="SHUSH women’s hipster in Pink — SHUSH waistband, zipped-word mark on the hip"></div>
+          <div class="product-top"><span class="product-num">16</span><span class="product-status">12 Colors · Coming Soon</span></div>
+          <div class="product-copy"><h3 class="product-name">SHUSH Hipster</h3></div>
+          <div class="product-bottom"><strong class="price">Price at drop</strong><span class="product-arrow">→</span></div>
         </a>
+      </div>
+      <div class="merch-intro">
+        <p>Explore the SHUSH collection — every piece in the drop, every color shown, in order. Each piece arrives in the zippered keepsake case with a numbered collector card.</p>
+        <a class="btn shop-btn tap-sound" href="#subscribe">Join the Drop List →</a>
       </div>
     </section>
   </main>
@@ -564,7 +599,7 @@
         </div>
       </div>
       <div class="play-notes">
-        <div class="play-note"><span class="play-note-label">The prize</span><p>Reach 1,000,000 points and earn a real SHUSH duffle. <a class="tap-sound" href="#product-shush-duffle">See the duffle →</a></p></div>
+        <div class="play-note"><span class="play-note-label">The prize</span><p>Reach 1,000,000 points and earn a real SHUSH duffle.</p></div>
         <div class="play-note"><span class="play-note-label">The app</span><p>The full SHUSH Crystal Road app is coming — in review now.</p></div>
       </div>
     </section>
@@ -590,11 +625,35 @@
     <section aria-labelledby="detailTitle">
       <a class="catalog-back tap-sound" href="#shop"><span>←</span> Back to full merch catalog</a>
       <div class="product-detail-layout">
+        <div class="slideshow" id="detailSlideshow">
         <figure class="product-detail-media" id="detailMedia">
-          <img id="detailImage" src="assets/shush-duffle-limited.webp" alt="">
+          <img id="detailImage" src="assets/fur-bucket-black-gems.webp" alt="">
+          <video id="detailVideo" autoplay muted loop playsinline preload="metadata" hidden></video>
           <div class="product-detail-art" id="detailArt" aria-hidden="true"></div>
           <figcaption class="product-detail-caption" id="detailCaption"></figcaption>
         </figure>
+        <figure class="product-detail-media product-detail-media-back" id="detailMedia2" hidden>
+          <img id="detailImage2" src="" alt="">
+          <video id="detailVideo2" autoplay muted loop playsinline preload="metadata" hidden></video>
+          <figcaption class="product-detail-caption" id="detailCaption2">Back view</figcaption>
+        </figure>
+        <figure class="product-detail-media product-detail-media-case" id="detailMedia3" hidden>
+          <img id="detailImage3" src="" alt="">
+          <video id="detailVideo3" autoplay muted loop playsinline preload="metadata" hidden></video>
+          <figcaption class="product-detail-caption" id="detailCaption3">The keepsake case</figcaption>
+        </figure>
+        <figure class="product-detail-media product-detail-media-case" id="detailMedia4" hidden>
+          <img id="detailImage4" src="" alt="">
+          <video id="detailVideo4" autoplay muted loop playsinline preload="metadata" hidden></video>
+          <figcaption class="product-detail-caption" id="detailCaption4">The keepsake case</figcaption>
+        </figure>
+        <div class="slideshow-ui" id="slideshowUi" hidden>
+          <span class="slideshow-label" id="slideshowLabel"></span>
+          <button type="button" class="slideshow-arrow slideshow-prev tap-sound" id="slideshowPrev" aria-label="Previous image">&#8249;</button>
+          <button type="button" class="slideshow-arrow slideshow-next tap-sound" id="slideshowNext" aria-label="Next image">&#8250;</button>
+          <div class="slideshow-dots" id="slideshowDots" role="group" aria-label="Product images"></div>
+        </div>
+        </div>
         <div class="product-detail-copy">
           <p class="product-detail-kicker" id="detailKicker">Salute My Product</p>
           <h2 class="product-detail-title" id="detailTitle"></h2>
@@ -606,6 +665,10 @@
             <span class="variant-label">Color: <strong id="variantName"></strong></span>
             <div class="variant-options" id="variantOptions" role="group" aria-label="Choose a color"></div>
           </div>
+          <div class="product-detail-actions">
+            <a class="btn detail-inquire tap-sound" id="detailInquire" href="mailto:salutemyproduct@gmail.com">Ask about this piece →</a>
+            <a class="btn detail-store tap-sound" id="detailStore" href="#subscribe">Join the drop list →</a>
+          </div>
           <p class="product-detail-lede" id="detailLede"></p>
           <div class="product-story">
             <div class="product-story-row"><h3 id="detailHeadingOne"></h3><p id="detailStoryOne"></p></div>
@@ -613,14 +676,21 @@
             <div class="product-story-row"><h3 id="detailHeadingThree"></h3><p id="detailStoryThree"></p></div>
             <div class="product-story-row"><h3 id="detailHeadingFour"></h3><p id="detailStoryFour"></p></div>
           </div>
-          <div class="product-detail-actions">
-            <a class="btn detail-inquire tap-sound" id="detailInquire" href="mailto:salutemyproduct@gmail.com">Ask about this piece →</a>
-            <a class="btn detail-store tap-sound" href="https://app.amazecommerce.com/shop/salutemyproduct" target="_blank" rel="noopener">Visit storefront ↗</a>
-          </div>
         </div>
       </div>
     </section>
   </main>
+
+  <section class="subscribe-section" id="subscribe" aria-labelledby="subscribeTitle">
+    <p class="eyebrow">Stay connected</p>
+    <h2 id="subscribeTitle">Get the <span class="outline">drops</span></h2>
+    <p class="story" style="margin:18px auto 0;max-width:520px;text-align:center">New music, merch, and shows — straight to your inbox. No spam, just Youry.</p>
+    <form class="subscribe-form" id="subscribeForm">
+      <input type="email" id="subscribeEmail" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit" id="subscribeBtn">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" id="subscribeMsg" role="status"></p>
+  </section>
 
   <footer><span>© 2026 Salute My Product</span><span>Philadelphia, PA</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -645,7 +715,7 @@
       var enter=document.getElementById('enter'),ambientAudio=document.getElementById('ambientAudio'),tapAudio=document.getElementById('tapAudio');
       var soundToggle=document.getElementById('soundToggle'),causePlay=document.getElementById('causePlay'),causeTime=document.getElementById('causeTime'),causeProgress=document.getElementById('causeProgress'),causeFill=document.getElementById('causeFill');
       var film=document.getElementById('film'),toast=document.getElementById('toast'),homePage=document.getElementById('homePage'),catalogPage=document.getElementById('catalogPage'),shopPage=document.getElementById('shopPage'),productPage=document.getElementById('productPage'),playPage=document.getElementById('playPage'),kidsPage=document.getElementById('kidsPage'),playFrame=document.getElementById('playFrame'),playFullscreen=document.getElementById('playFullscreen'),activeTrackKey='',ambientWanted=true,toastTimer;
-      var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire');
+      var detailMedia=document.getElementById('detailMedia'),detailImage=document.getElementById('detailImage'),detailMedia2=document.getElementById('detailMedia2'),detailImage2=document.getElementById('detailImage2'),detailMedia3=document.getElementById('detailMedia3'),detailImage3=document.getElementById('detailImage3'),detailArt=document.getElementById('detailArt'),detailCaption=document.getElementById('detailCaption'),detailKicker=document.getElementById('detailKicker'),detailTitle=document.getElementById('detailTitle'),detailPrice=document.getElementById('detailPrice'),detailBadge=document.getElementById('detailBadge'),detailLede=document.getElementById('detailLede'),detailInquire=document.getElementById('detailInquire'),detailStore=document.getElementById('detailStore');
       var variantPicker=document.getElementById('variantPicker'),variantName=document.getElementById('variantName'),variantOptions=document.getElementById('variantOptions'),activeProductGroup='';
       var detailHeadings=[document.getElementById('detailHeadingOne'),document.getElementById('detailHeadingTwo'),document.getElementById('detailHeadingThree'),document.getElementById('detailHeadingFour')],detailStories=[document.getElementById('detailStoryOne'),document.getElementById('detailStoryTwo'),document.getElementById('detailStoryThree'),document.getElementById('detailStoryFour')];
       var tracks={
@@ -662,132 +732,721 @@
         code:{name:'CODE',media:document.getElementById('trackCode'),duration:146.077},
         peace:{name:'Peace Of Mind',media:document.getElementById('trackPeace'),duration:111.517}
       };
-      var productDetails={
-        'cause-luxury':{
-          title:'Cause I Care — Luxury',price:'$24.99',kicker:'Cause I Care Collection · White',art:'Cause I\nCare',caption:'A wearable promise inspired by Youry’s “Cause I Care.”',lede:'For the person who needs more than words — a promise they can carry with them.',badge:'',image:'',alt:'',
-          headings:['Born from the music','What it carries','Made for real life','Part of the movement'],
-          story:['“Cause I Care” was written when love needed proof, not another easy answer. This piece carries the song’s promise to stay present through distance, pressure and every difficult season.','The clean luxury treatment gives that private promise a public form. It says care is not something you claim once; it is something you choose again and again.','Built on a premium-feeling unisex staple silhouette, the white canvas keeps the message direct and easy to wear from the studio to the street.','When you wear it, you carry a reminder that nobody should have to feel alone. That is the heart of Youry’s music and the foundation of Salute My Product.']
+            var productDetails={
+        'shush-fur-bucket-black':{
+          title:'SHUSH Fur Bucket Hat — Black',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Black',image:'assets/fur-bucket-black-gems.webp',alt:'Black faux-fur SHUSH bucket hat with an orange dripping logo, amber gem dangle and small gems along the front brim',caption:'Plush black fur · Orange face · Amber gems · Keepsake case',lede:'Plush black fur, a burning-orange face, and gems that catch the light when you move.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The SHUSH face — dripping letters, crying eyes, a mouth zipped around everything that went unsaid — embroidered into plush faux fur. The symbol stays heavy; the texture goes soft.','An amber gem dangle hangs from the face on a fine chain, with matching gems set along the front brim. Nothing loud — just light, caught at the right angles.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
         },
-        'share-luxury':{
-          title:'Share The Love — Luxury',price:'$24.99',kicker:'Share The Love Collection · White',art:'Share\nThe Love',caption:'A clean statement drawn from Youry’s call for unity.',lede:'A simple belief made visible: love still has the power to bring people back together.',badge:'',image:'',alt:'',
-          headings:['Born from the music','What it means','Made to move','Part of the movement'],
-          story:['Youry wrote “Share The Love” against a world full of division and conflict. The song asks people to hold on to what is right, find their humanity and choose connection over destruction.','The luxury treatment lets the message breathe. It is not decoration; it is a quiet declaration that compassion can still be strength.','The unisex staple shape and clean white ground make it an everyday piece with purpose — comfortable enough to live in, clear enough to start a conversation.','Salute My Product is being built to turn music into opportunity. Wearing this piece means carrying that mission into every room: make love visible and make space for others.']
+        'shush-fur-bucket-cream':{
+          title:'SHUSH Fur Bucket Hat — Cream',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Cream',image:'assets/fur-bucket-cream-gems.webp',alt:'Cream faux-fur SHUSH bucket hat with a black stacked SHUSH logo, clear crystal gem dangle and small gems along the front brim',caption:'Cream fur · Stacked black face · Crystal gems · Keepsake case',lede:'Soft cream fur with the stacked SHUSH face in black — quiet luxury, loud meaning.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The stacked SHUSH face in solid black — dripping letters over crying eyes over the zipper mouth — set into cream faux fur. It is the calmest colorway and somehow the boldest.','A clear crystal gem dangle hangs from the face, with matching crystals along the front brim that throw light like water.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
         },
-        'if-i-fall':{
-          title:'If I Fall — Rise Up',price:'$24.99',kicker:'If I Fall Collection · White',art:'Rise\nUp',caption:'Resilience from the record, made wearable.',lede:'Not a promise that you will never fall — a promise that the fall will not finish you.',badge:'',image:'',alt:'',
-          headings:['Born from the music','The reminder','Made for the climb','Part of the movement'],
-          story:['“If I Fall” is Youry’s record about meeting the ground and choosing to stand again. This tee turns its central truth — “I’ll get back up on my feet” — into something you can carry on hard days.','The rise-up design is for anyone rebuilding in public or in silence. It honors the bruises without letting them become the ending.','A premium-feeling unisex staple silhouette keeps the piece easy to reach for, whether you are working, creating or taking the next step nobody else can see.','Salute My Product is built by refusing to stay down. Wearing this means standing with a movement that believes struggle can become fuel and independence can be built one decision at a time.']
+        'shush-fur-bucket-pink':{
+          title:'SHUSH Fur Bucket Hat — Pink',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Pink',image:'assets/fur-bucket-pink-gems.webp',alt:'Pink faux-fur SHUSH bucket hat with a white dripping logo, pink gem dangle and small pink gems along the front brim',caption:'Blush fur · White face · Pink gems · Keepsake case',lede:'Blush fur, a white SHUSH face and pink gems — the softest way to carry a heavy symbol.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The SHUSH face in clean white — dripping letters, crying eyes, zipper mouth — floating on blush-pink faux fur. Sweet from a distance, serious up close.','A pink gem dangle hangs from the face on a fine chain, with matching pink gems along the front brim.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
         },
-        'shush-tee':{
-          title:'SHUSH — T-Shirt',price:'$24.99',kicker:'SHUSH Collection · Black',art:'SHUSH',caption:'The original SHUSH language in an everyday form.',lede:'The face says what silence feels like: pressure, pain and the decision to keep moving anyway.',badge:'',image:'',alt:'',
-          headings:['What the skull says','The design language','Made to be lived in','Part of the movement'],
-          story:['The dripping letters are emotion that refuses to stay contained. The crying eyes acknowledge what hurt. The zipper mouth represents the things survival taught you to hold in — and the power of deciding when your own truth gets heard.','Set against black, the SHUSH skull becomes a hard, immediate symbol: not weakness hidden away, but pain transformed into identity.','The premium-feeling unisex staple cut keeps the statement wearable every day. It is the entry point into SHUSH without stripping away the weight behind the artwork.','This is not a logo with nothing behind it. It belongs to Salute My Product — music, ownership and a future being built for artists who deserve a way forward.']
+        'shush-fur-bucket-leopard':{
+          title:'SHUSH Fur Bucket Hat — Leopard',price:'$75',kicker:'SHUSH Drop · Fur Bucket — Leopard',image:'assets/shush-fur-bucket-leopard-gems.webp',alt:'Leopard-print faux-fur SHUSH bucket hat with a clean black dripping logo face, amber gem dangle and small amber gems along the front brim',caption:'Leopard fur · Clean black face · Amber gems · Keepsake case',lede:'Leopard fur with a clean-faced black SHUSH and amber gems — wild print, controlled fire.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['What the face says','Gems with intention','Made in small batches','The unboxing'],
+          story:['The leopard print covers the crown, the sides and the brim — but the face itself stays clean: solid ground behind the dripping letters, the crying eyes and the zipper mouth, so the symbol reads sharp.','An amber gem dangle hangs from the zipper, with matching amber gems set along the front brim — warmth against the wild print.','This is not print-on-demand. The fur buckets are crafted in small batches for the drop, and when a colorway sells through, it is gone.','Every hat arrives in the matte-black zippered keepsake case — cracking print inside the lid, tissue wrap, and a numbered limited-edition collector card. A box you will not want to throw away.']
         },
-        'shush-hoodie':{
-          title:'SHUSH — Hoodie',price:'$49.99',kicker:'SHUSH Collection · Black',art:'SHUSH',caption:'A heavier layer for the story behind the skull.',lede:'Armor for the days when the world is loud and your strength has to come from within.',badge:'',image:'',alt:'',
-          headings:['What the skull says','Why it feels personal','Built with weight','Part of the movement'],
-          story:['The dripping SHUSH letters capture pressure that cannot stay clean or controlled. The eyes cry without apology. The zipper mouth holds the silence so many people learn before they are finally ready to speak.','On a hoodie, that story sits closer. The hood creates a private space; the skull on the outside tells the world that quiet does not mean empty and hurt does not mean defeated.','The heavy-blend build gives the piece warmth and substance, turning the artwork into a layer meant for long nights, early sessions and cold city blocks.','Every wear connects back to Salute My Product: an independent music brand becoming a platform, a label and a way forward for gifted Philadelphia artists.']
+        'shush-boxers-case':{
+          title:'SHUSH Classic Boxers — 3-Pack',price:'$75',kicker:'SHUSH Drop · Classic Loose Fit',image:'assets/shush-boxers-black.webp',alt:'SHUSH classic loose-fit boxer in black, laid flat — orange SHUSH jacquard waistband, small SHUSH face at the hem',label:'Black',image2:'assets/shush-boxers-charcoal.webp',alt2:'SHUSH classic loose-fit boxer in charcoal, laid flat — white SHUSH jacquard waistband, small SHUSH face at the hem',label2:'Charcoal',image3:'assets/shush-boxers-white.webp',alt3:'SHUSH classic loose-fit boxer in white, laid flat — black SHUSH jacquard waistband, small SHUSH face at the hem',label3:'White',image4:'assets/shush-boxers-case.webp',alt4:'Three pairs of SHUSH classic loose-fit boxers in black, charcoal and white inside the matte black zippered keepsake case with a numbered limited-edition collector card',label4:'The keepsake case',caption:'Black · Charcoal · White · Jacquard SHUSH waistband · Keepsake case',lede:'The classic loose fit, the way boxers are supposed to be cut — three pairs, one keepsake case.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The right cut','The waistband','Three pairs, one case','Part of the drop'],
+          story:['Classic loose-fit boxer shorts with a plain flat front — the traditional cut, chosen on purpose. No pouch panel, no gimmicks: room to move and a silhouette that has never gone out of style.','SHUSH is woven into the elastic waistband all the way around — black with an orange band, charcoal with white, white with black — and the small face sits at the hem.','All three pairs arrive stacked in the matte-black zippered keepsake case, with cracking print inside the lid and a numbered limited-edition collector card.','The boxers are made in small batches for this drop — not print-on-demand. Join the list and you will be first to know when the case opens.']
         },
-        'shush-dad-hat':{
-          title:'SHUSH — Hat',price:'$29.99',kicker:'SHUSH Collection · Black',art:'SHUSH',caption:'A low-key signature for people who move with intention.',lede:'Quiet on the surface, impossible to mistake once you understand the symbol.',badge:'',image:'',alt:'',
-          headings:['What the skull says','Quiet presence','Built for every day','Part of the movement'],
-          story:['The SHUSH skull holds three truths at once: letters dripping under pressure, eyes that refuse to hide pain and a zipper mouth shaped by everything left unsaid.','In the classic dad-hat form, the symbol becomes understated on purpose. It is for people who do not need to shout to prove that their story has weight.','The relaxed everyday profile makes it the easiest way to carry SHUSH into your routine — studio days, late shifts, travel and everything between.','Wearing it marks you as part of Salute My Product’s independent build: music turned into ownership, style turned into identity and ambition turned toward opening doors for others.']
+        'shush-gem-shorts-sunset':{
+          title:'SHUSH Gem Shorts — Sunset Ombré',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'assets/shush-shorts-sunset.webp',alt:'Women’s tie-dye denim cutoff shorts in a peach-to-hot-pink sunset ombre wash, SHUSH embroidered in white on the back pocket, gold chain with orange gem charms at the belt loop',caption:'Sunset ombré wash · Back-pocket embroidery · Gold gem chain',lede:'A sunset you can wear — peach melting into hot pink, with SHUSH stitched where they will see it when you walk away.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Each pair is tie-dyed in a sunset ombré — peach at the waist melting into hot pink at the frayed hem — so no two pairs ever come out exactly alike. SHUSH is embroidered in white across the back pocket.','A gold chain with orange gem charms dangles from the belt loop, matched to the wash. It is jewelry built into the garment — the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
         },
-        'cause-heart':{
-          title:'Cause I Care — Heart',price:'$24.99',kicker:'Cause I Care Collection · White',art:'I\nCare',caption:'The emotional center of “Cause I Care.”',lede:'A heart is easy to draw. Staying when love gets difficult is what gives it meaning.',badge:'',image:'',alt:'',
-          headings:['Born from a promise','The heart means work','Made to stay close','Part of the movement'],
-          story:['Youry wrote “Cause I Care” for the woman he loves after she told him she no longer felt his care. The song became a promise to show up through all of it, not only when life feels easy.','The heart design is not about perfect romance. It represents presence, repair and the courage to answer hurt with action.','The white unisex staple tee keeps the emotion open and direct. Its premium everyday feel lets the message live beyond a single moment.','This piece carries the most human side of Salute My Product: music that tells the truth, keeps a promise and gives someone else language for what they feel.']
+        'shush-gem-shorts-aqua':{
+          title:'SHUSH Gem Shorts — Aqua Marble',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'assets/shush-shorts-aqua.webp',alt:'Women’s tie-dye denim cutoff shorts in a teal and white aqua marble wash with a silver chain of clear crystal gem drops and a small white SHUSH by the front pocket',caption:'Aqua marble wash · Crystal gem chain · Front-pocket mark',lede:'Cool water colors, crystal drops, and a frayed edge — summer with the SHUSH signature.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Teal, ocean blue and white swirl through the denim like moving water, finished with a raw frayed hem. A small white SHUSH sits by the front pocket — quiet, until you look twice.','A silver chain with clear crystal drops dangles from the belt loop, matched to the cool wash. Jewelry built into the garment — the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
         },
-        'share-graffiti':{
-          title:'Share The Love — Graffiti',price:'$24.99',kicker:'Share The Love Collection · White',art:'Share\nLove',caption:'A message from the song, written in the language of the street.',lede:'Love is not meant to stay polished and private. Put it on the wall. Put it in the world.',badge:'',image:'',alt:'',
-          headings:['Born from the music','Why graffiti','Made to be seen','Part of the movement'],
-          story:['“Share The Love” looks at conflict and division, then chooses another direction. Youry’s message is direct: if people still know right from wrong, there is still a way back to one another.','The graffiti treatment gives that hope urgency. It feels like a message left where everybody can see it — raw, public and unwilling to be ignored.','A clean white unisex staple base gives the expressive artwork room to hit, with an easy premium feel made for regular rotation.','Salute My Product begins with music but reaches toward community. This tee lets the buyer carry that bridge: art with a message, style with responsibility and love with volume.']
+        'shush-gem-shorts-acid':{
+          title:'SHUSH Gem Shorts — Acid Black',price:'Price at drop',kicker:'SHUSH Drop · Tie-Dye Cutoffs',image:'assets/shush-shorts-acid.webp',alt:'Women’s black acid-wash denim cutoff shorts with bleach splatter, double-button waist, black chain with amber gem charms and orange SHUSH at the front hem',caption:'Acid black wash · Double-button waist · Amber gem chain',lede:'Bleach-splattered black denim and amber fire — the darkest colorway in the drop.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['Born to stand out','The gem chain','Made in small batches','The unboxing'],
+          story:['Black denim hit with a charcoal acid wash and bleach splatter, a double-button waist and a worn frayed hem. Orange SHUSH burns small at the front hem — the only color that needed to speak.','A black chain with amber gem charms dangles from the belt loop — fire drops against the dark wash. Jewelry built into the garment, the SHUSH signature across the whole drop.','The shorts are custom-made in small batches, not standard print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case with a numbered limited-edition collector card.']
         },
-        'shush-ski-mask':{
-          title:'SHUSH Ski Mask',price:'$45',kicker:'SHUSH Collection · Black',image:'assets/shush-ski-mask.webp',alt:'Black SHUSH ski mask with a full-face orange and gold skull graphic, aligned eye openings and zipper mouth',caption:'Full-face SHUSH skull · Precision-aligned eyes · Zipper mouth',lede:'Wear the face of everything you survived but never had the words to explain.',badge:'',art:'',
-          headings:['What the skull says','Why the mask','Crafted to transform','Part of the movement'],
-          story:['The dripping SHUSH letters are pressure spilling past the edges. The crying eyes make pain visible instead of pretending it never happened. The zipper mouth represents the moments you had to stay silent to survive — and the moment you reclaim the choice to speak.','A mask usually hides identity. This one reveals it. The full-face skull turns the wearer into the symbol, creating an immediate piece of performance, streetwear and emotional armor.','The premium close-fitting construction is built around precise graphic placement: eyes aligned with the wearer, the skull flowing across the face and the zipper mouth landing as the design’s final statement.','This is more than merch from a song or artist. It is a piece of the Salute My Product movement — built from pressure, self-ownership and the belief that what tried to silence you can become your signature.']
+        'shush-fur-jacket-black':{
+          title:'SHUSH Cropped Fur Jacket — Black',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — Black',image:'assets/shush-fur-jacket-black-v2-front.webp',alt:'Women’s cropped black faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper',image2:'assets/shush-fur-jacket-black-v2-back.webp',alt2:'Women’s cropped black faux-fur jacket, back view — clean plush fur with the word SHUSH written small in orange dripping letters at the bottom-left hem',image3:'assets/shush-fur-jacket-black-v2-case.webp',alt3:'Cropped black faux-fur SHUSH jacket folded inside its matching black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Black plush fur · Zipped shoulder mark · Signed at the hem',lede:'Quiet in the front, signed at the hem — plush black fur, the SHUSH word zipped shut small at the shoulder, and nothing on the back but the name, written small.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The zipped mark','Clean back, signed hem','Made in small batches','The unboxing'],
+          story:['From the front it is pure restraint: plush black faux fur, a clean collar, a zip front — and one small embroidered mark at the left shoulder: SHUSH in orange dripping letters, zipped shut by a silver zipper running through the word. The whole brand in one quiet gesture.','The back is clean fur, end to end. The only thing on it: the word SHUSH written small in orange dripping letters at the bottom-left, just above the hem — a signature in the corner, the way an artist signs a canvas. You find it when you look; it never shouts.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in a zippered keepsake case matched to its color — black for black — with a cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'shush-duffle':{
-          title:'SHUSH Duffle Bag',price:'$400',kicker:'SHUSH Limited Edition · Black',image:'assets/shush-duffle-limited.webp',alt:'Black SHUSH duffle bag with an all-over engraved skull pattern and large white skull centerpiece',caption:'Engraved all-over skull pattern · White SHUSH centerpiece · Only 10 made',lede:'Not a bag with a logo on it — a collector piece built to carry the weight of the entire vision.',badge:'Only 10 Made',art:'',
-          headings:['What the skull says','Crafted from every angle','Why only ten','Own the movement'],
-          story:['The SHUSH skull is what pressure looks like when it becomes power. Dripping letters hold emotion that could not stay contained, crying eyes honor pain without shame, and the zipper mouth remembers every truth that had to wait for its moment.','The all-over engraved pattern rewards a closer look, while the bold white centerpiece makes the symbol unmistakable. Premium materials, a structured silhouette and substantial carry details give the piece the presence its story deserves.','Only ten are being made because this was never designed to become anonymous mass merch. The small run protects its rarity, keeps the edition intentional and makes each owner part of the first circle that carried SHUSH into the world.','You are carrying more than what fits inside. You are carrying Salute My Product — the music, the independence and the plan to build a path for Philadelphia artists who have talent but have never been given a door.']
+        'shush-fur-jacket-white':{
+          title:'SHUSH Cropped Fur Jacket — White',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — White',image:'assets/shush-fur-jacket-white-v2-front.webp',alt:'Women’s cropped white faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper',image2:'assets/shush-fur-jacket-white-v2-back.webp',alt2:'Women’s cropped white faux-fur jacket, back view — clean plush fur with the word SHUSH written small in orange dripping letters at the bottom-left hem',image3:'assets/shush-fur-jacket-white-v2-case.webp',alt3:'Cropped white faux-fur SHUSH jacket folded inside its matching white zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'White plush fur · Zipped shoulder mark · Signed at the hem',lede:'Snow-white fur, one small orange signature — the cleanest piece in the drop, and somehow the boldest.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The zipped mark','Clean back, signed hem','Made in small batches','The unboxing'],
+          story:['From the front: clean white plush fur, a soft collar, a zip front, and the mark kept small at the left shoulder — SHUSH in orange dripping letters, zipped shut by a silver zipper through the word. Understated, until you look twice.','The back stays pure white and clean. Down at the bottom-left hem, the word SHUSH is written small in orange dripping letters — a signature in the corner of the canvas, not a billboard.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in a zippered keepsake case matched to its color — white for white — with a cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'shush-fitted-black':{
-          title:'SHUSH Fitted Hat — Black',price:'$75',kicker:'SHUSH Fitted Hat · Black',image:'assets/shush-fitted-hat-black-limited.webp',alt:'Black SHUSH fitted hat with an all-over engraved skull pattern, white SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · White centerpiece · Subtle side gems',lede:'Black-on-black restraint, a sharp white signal and just enough light to reveal the detail.',badge:'',art:'',
-          headings:['What the skull says','Crafted in the shadows','Built for the vision','Own the movement'],
-          story:['Dripping letters show pressure escaping the shape it was given. Crying eyes refuse to deny what hurt. The zipper mouth holds the tension between being silenced and choosing your own moment to speak.','A premium structured fitted silhouette carries an engraved all-over skull pattern beneath the white SHUSH centerpiece. A few subtle gems sit on the side — not covering the design, just catching light when the angle is right.','The structured silhouette and layered detailing make this a statement piece designed for the people who recognize the vision and carry it forward.','Wearing it puts you inside the Salute My Product story — independent music, uncompromised style and a label being built to create a real way forward for exceptional Philadelphia artists.']
+        'shush-fur-jacket-darkgray':{
+          title:'SHUSH Cropped Fur Jacket — Dark Gray',price:'Price at drop',kicker:'SHUSH Drop · Cropped Fur Jacket — Dark Gray',image:'assets/shush-fur-jacket-darkgray-v2-front.webp',alt:'Women’s cropped dark charcoal gray faux-fur jacket, front view — plush fur, zip front, and a small embroidered SHUSH mark at the left shoulder: the word SHUSH in orange dripping letters zipped shut by a silver zipper',image2:'assets/shush-fur-jacket-darkgray-v2-back.webp',alt2:'Women’s cropped dark charcoal gray faux-fur jacket, back view — clean plush fur with the word SHUSH written small in orange dripping letters at the bottom-left hem',image3:'assets/shush-fur-jacket-darkgray-v2-case.webp',alt3:'Cropped dark gray faux-fur SHUSH jacket folded inside its matching dark gray zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Charcoal plush fur · Zipped shoulder mark · Signed at the hem',lede:'Charcoal fur, one small zipped mark in orange — the one that looks like money.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The zipped mark','Clean back, signed hem','Made in small batches','The unboxing'],
+          story:['From the front: deep charcoal plush fur, a clean collar, a zip front, and at the left shoulder the small embroidered mark — SHUSH in orange dripping letters, zipped shut by a silver zipper running through the word. It whispers. On purpose.','Turn it around and the back is clean charcoal fur, nothing else — except the word SHUSH written small in orange dripping letters at the bottom-left hem. A signature, not a shout.','The jackets are crafted in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every jacket arrives in a zippered keepsake case matched to its color — dark gray for dark gray — with a cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'shush-fitted-dark-grey':{
-          title:'SHUSH Fitted Hat — Dark Grey',price:'$75',kicker:'SHUSH Fitted Hat · Dark Grey',image:'assets/shush-fitted-hat-dark-grey-limited.webp',alt:'Dark charcoal grey SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Tone-on-tone engraved skull pattern · Black centerpiece',lede:'For the person whose details do not announce themselves — they reveal themselves.',badge:'',art:'',
-          headings:['What the skull says','Tone-on-tone craft','Built for the vision','Own the movement'],
-          story:['The SHUSH face turns internal pressure into visual language: letters that drip, eyes that cry and a mouth zipped around the truths that survival once demanded you keep inside.','Dark grey and black let the craftsmanship speak slowly. The engraved all-over skull pattern shifts with light across a premium structured fitted silhouette, while the dark centerpiece keeps the expression controlled and exact.','The premium structure and restrained color make this a deliberate piece for people who notice the craft before it calls attention to itself.','This hat belongs to the larger Salute My Product mission — turning music into a self-owned world and using that world to create opportunity for Philadelphia talent that deserves to be heard.']
+        'shush-hipster-pink':{
+          title:'SHUSH Hipster — Pink',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-pink.webp',alt:'SHUSH women’s hipster in Pink — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'shush-fitted-white':{
-          title:'SHUSH Fitted Hat — White',price:'$75',kicker:'SHUSH Fitted Hat · White',image:'assets/shush-fitted-hat-white-limited.webp',alt:'White SHUSH fitted hat with an all-over engraved black skull pattern and black SHUSH centerpiece',caption:'Black engraved skull pattern · Black centerpiece',lede:'Nothing hidden. Every line of the story is exposed in black and white.',badge:'',art:'',
-          headings:['What the skull says','Contrast with purpose','Built for the vision','Own the movement'],
-          story:['The dripping letters capture emotion too real to stay neat. The crying eyes make room for grief. The zipper mouth stands for every time you were told to hold it in — and the strength it takes to decide that your voice belongs to you.','Against crisp white, the engraved black skull pattern becomes impossible to overlook. The premium structured fitted form and black centerpiece sharpen that contrast into a piece that reads from across the room.','The high-contrast finish and structured build give the design a direct presence for anyone who wants every detail to be seen.','Each hat is a piece of the Salute My Product build: an artist creating his own machine, protecting his vision and preparing to open a path for the next voices coming out of Philadelphia.']
+        'shush-hipster-black':{
+          title:'SHUSH Hipster — Black',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-black.webp',alt:'SHUSH women’s hipster in Black — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'shush-fitted-forest-green':{
-          title:'SHUSH Fitted Hat — Forest Green',price:'$75',kicker:'SHUSH Limited Edition · Forest Green',image:'assets/shush-fitted-hat-forest-green-limited.webp',alt:'Forest green SHUSH fitted hat with an all-over engraved skull pattern, black SHUSH centerpiece and three subtle gems on the side',caption:'Engraved skull pattern · Black centerpiece · Subtle side gems · Only 10 made',lede:'Rooted, rare and alive — a grounded colorway with a quiet flash at the edge.',badge:'Only 10 Made',art:'',
-          headings:['What the skull says','Craft with restraint','Why only ten','Own the movement'],
-          story:['The SHUSH skull carries pressure in every feature: letters melting beyond control, eyes honest enough to cry and a zipper mouth that remembers what it cost to stay quiet. It turns pain into a mark of endurance.','Forest green gives the engraved all-over pattern depth, while the black centerpiece anchors the face. A few subtle gems placed on the side add movement and light without overpowering the premium structured fitted silhouette.','Only ten are being made so the colorway remains a moment, not a mass-produced repeat. The limited run makes ownership personal — ten people carrying an early chapter of SHUSH forward.','This is Salute My Product in physical form: music, independence, Philadelphia ambition and the belief that a movement can begin with one artist refusing to wait for permission.']
+        'shush-hipster-white':{
+          title:'SHUSH Hipster — White',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-white.webp',alt:'SHUSH women’s hipster in White — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-tee-black':{
-          title:'Wear The Music Tee — Black (Engraved)',price:'$40',kicker:'Wear The Music™ Collection · Black',image:'assets/wear-the-music-tee-black-engraved.webp',alt:'Black T-shirt with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'For the ones who carry every lyric quietly until the light reveals it.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Hidden in the detail','Made to live in','Trademark status'],
-          story:['Wear The Music is for the fans who do more than press play. The records become memory, courage and identity — something lived deeply enough to carry into the world.','The embossed black-on-black lettering stays restrained until light moves across it. A small orange Salute My Product mark breaks through like the feeling inside a song that refuses to stay buried.','The tee turns the collection’s message into an everyday uniform: music close to the body, ready for studio nights, city days and every moment in between.','Wear The Music™ is a trademark-pending phrase from Salute My Product, created to name a community that does not just listen to the music — it lives it and wears it.']
+        'shush-hipster-gray':{
+          title:'SHUSH Hipster — Gray',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-gray.webp',alt:'SHUSH women’s hipster in Gray — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-tee-dark-green':{
-          title:'Wear The Music Tee — Dark Green',price:'$40',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/wear-the-music-tee-dark-green.webp',alt:'Dark forest green T-shirt with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Grounded color for fans who live the feeling long after the song ends.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Color with meaning','Made to live in','Trademark status'],
-          story:['A song can steady you, remind you who you are and stay with you long after the speakers go quiet. Wear The Music gives that private connection a visible form.','Deep forest green grounds the piece while the white statement rises cleanly from it. The black Salute My Product line underneath ties the message back to the independent movement that made it.','Built as an everyday tee, it belongs wherever the music follows you — through work, creation, recovery and the moments when a lyric says what you could not.','Wear The Music™ is a trademark-pending phrase from Salute My Product, made for people who do not just listen to the music — they live it and wear it.']
+        'shush-hipster-lightgray':{
+          title:'SHUSH Hipster — Light Gray',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-lightgray.webp',alt:'SHUSH women’s hipster in Light Gray — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-tee-white':{
-          title:'Wear The Music Tee — White',price:'$40',kicker:'Wear The Music™ Collection · White',image:'assets/wear-the-music-tee-white.webp',alt:'White T-shirt with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'A clear declaration that music is not background — it becomes part of you.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Clear by design','Made to live in','Trademark status'],
-          story:['This collection begins with a simple truth: the right song does not end when the track stops. It enters your story, shapes how you move and becomes something you carry.','Black Wear The Music lettering lands boldly on white, with orange Salute My Product text adding the pulse beneath it. The contrast makes the message impossible to miss.','The clean tee silhouette lets the words lead. It is an everyday piece for fans who want their connection to the music seen as clearly as they feel it.','Wear The Music™ is a trademark-pending phrase from Salute My Product, built around fans who do not just listen to the music — they live it and wear it.']
+        'shush-hipster-green':{
+          title:'SHUSH Hipster — Green',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-green.webp',alt:'SHUSH women’s hipster in Green — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-hoodie-black':{
-          title:'Wear The Music Hoodie — Black (Engraved)',price:'$75',kicker:'Wear The Music™ Collection · Black',image:'assets/wear-the-music-hoodie-black-engraved.webp',alt:'Black hoodie with tone-on-tone engraved Wear The Music lettering and small orange Salute My Product text',caption:'Tone-on-tone embossed lettering · Orange Salute My Product signature',lede:'A deeper layer for the records that became armor through the hardest nights.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Quiet strength','Made to carry weight','Trademark status'],
-          story:['Some music entertains. Some music holds you together. Wear The Music is for the songs that became protection, truth and company when you needed them most.','The engraved black-on-black words emerge with the light instead of shouting for attention. A small orange Salute My Product mark carries the spark underneath the restraint.','The hoodie gives the idea physical weight and warmth. It is a layer for late sessions, cold streets and the private moments when music feels like the only thing that understands.','Wear The Music™ is a trademark-pending phrase from Salute My Product, naming the bond of fans who do not just listen to the music — they live it and wear it.']
+        'shush-hipster-darkgreen':{
+          title:'SHUSH Hipster — Dark Green',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-darkgreen.webp',alt:'SHUSH women’s hipster in Dark Green — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-hoodie-dark-green':{
-          title:'Wear The Music Hoodie — Dark Green',price:'$75',kicker:'Wear The Music™ Collection · Dark Green',image:'assets/wear-the-music-hoodie-dark-green.webp',alt:'Dark forest green hoodie with white Wear The Music lettering and black Salute My Product text',caption:'Forest green body · White statement · Black Salute My Product signature',lede:'Built for the people who let the music root itself in how they move.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Rooted in feeling','Made to carry weight','Trademark status'],
-          story:['The music that matters becomes part of your foundation. It travels through heartbreak, rebuilding and every new beginning, giving you something solid to stand on.','Forest green brings that grounded feeling to the surface. White Wear The Music lettering carries the message clearly, while black Salute My Product text keeps it connected to its source.','As a hoodie, the collection’s idea becomes a protective layer — warmth for long nights and a visible sign that the songs you love live inside your everyday life.','Wear The Music™ is a trademark-pending phrase from Salute My Product, for the community that does not just listen to the music — it lives it and wears it.']
+        'shush-hipster-armygreen':{
+          title:'SHUSH Hipster — Army Green',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-armygreen.webp',alt:'SHUSH women’s hipster in Army Green — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
         },
-        'wear-music-hoodie-white':{
-          title:'Wear The Music Hoodie — White',price:'$75',kicker:'Wear The Music™ Collection · White',image:'assets/wear-the-music-hoodie-white.webp',alt:'White hoodie with black Wear The Music lettering and orange Salute My Product text',caption:'White body · Black statement · Orange Salute My Product signature',lede:'Wear the songs that found you, held you and helped you feel less alone.',badge:'Trademark Pending',art:'',
-          headings:['Wear the idea','Open and unmistakable','Made to carry weight','Trademark status'],
-          story:['Wear The Music is a statement of belonging. It honors the records that arrived at the right moment, gave language to what hurt and reminded you that somebody else felt it too.','The black lettering reads with full clarity on white, while the orange Salute My Product signature brings warmth beneath the declaration. Nothing about the connection is hidden.','The hoodie wraps that meaning into an everyday layer — a piece for fans who carry music through every season and want the world to see what moves them.','Wear The Music™ is a trademark-pending phrase from Salute My Product, created for people who do not just listen to the music — they live it and wear it.']
+        'shush-hipster-darkblue':{
+          title:'SHUSH Hipster — Dark Blue',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-darkblue.webp',alt:'SHUSH women’s hipster in Dark Blue — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-hipster-navy':{
+          title:'SHUSH Hipster — Navy',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-navy.webp',alt:'SHUSH women’s hipster in Navy — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-hipster-purple':{
+          title:'SHUSH Hipster — Purple',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-purple.webp',alt:'SHUSH women’s hipster in Purple — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-hipster-brown':{
+          title:'SHUSH Hipster — Brown',price:'Price at drop',kicker:'SHUSH · Ladies',image:'assets/shush-hipster-brown.webp',alt:'SHUSH women’s hipster in Brown — SHUSH waistband, zipped-word mark on the hip',image3:'assets/shush-hipster-case.webp',alt3:'SHUSH hipster folded in the blush zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Hipster cut · SHUSH repeat waistband · Zipped-word mark embroidered at the hip · 12 colors',lede:'The cut they asked for.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The cut','The mark','Made in small batches','The unboxing'],
+          story:['Cut as a hipster — sits on the hips, covered where it counts. Designed with the women who’d wear it.','Plain fabric, the SHUSH waistband, and the zipped-word mark small on the hip.','The hipsters are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every pair arrives in the blush zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-black':{
+          title:'SHUSH Zip Hoodie — Black',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-black.webp',alt:'SHUSH zip-up hoodie in Black — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-white':{
+          title:'SHUSH Zip Hoodie — White',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-white.webp',alt:'SHUSH zip-up hoodie in White — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-darkgray':{
+          title:'SHUSH Zip Hoodie — Dark Gray',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-darkgray.webp',alt:'SHUSH zip-up hoodie in Dark Gray — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-lightgray':{
+          title:'SHUSH Zip Hoodie — Light Gray',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-lightgray.webp',alt:'SHUSH zip-up hoodie in Light Gray — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-darkbrown':{
+          title:'SHUSH Zip Hoodie — Dark Brown',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-darkbrown.webp',alt:'SHUSH zip-up hoodie in Dark Brown — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-zip-hoodie-cream':{
+          title:'SHUSH Zip Hoodie — Cream',price:'Price at drop',kicker:'SHUSH · Zip Hoodie',image:'assets/shush-zip-hoodie-cream.webp',alt:'SHUSH zip-up hoodie in Cream — the word SHUSH split by the center zipper, SHU on the left panel and SH on the right',image3:'assets/shush-zip-hoodie-case.webp',alt3:'SHUSH zip hoodie folded in the matte black zippered keepsake case — cracking-print lid, tissue, numbered collector card',caption:'Split-word chest print · Silver center zipper · Kangaroo pockets · Clean back and hood · 6 colors',lede:'The word only holds together when it’s zipped shut.',badge:'Coming Soon',comingSoon:true,art:'',
+          headings:['The idea','The zipper','Made in small batches','The unboxing'],
+          story:['SHU on the left panel, SH on the right. Zipped up, the word reads whole across the chest. Unzip it, and even the word opens up.','A silver zipper down the center — the one print a pullover can’t do. No face, no tears: just the word and the hardware.','The zip hoodies are made in small batches for the drop, not print-on-demand. The price lands when the drop opens — and the list hears it first.','Every hoodie arrives in the matte black zippered keepsake case — cracking-print lid, tissue wrap, and a numbered limited-edition collector card.']
+        },
+        'shush-wool-duffle-camel':{
+          title:'SHUSH Wool Duffle — Camel',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Camel',
+          image:'assets/shush-wool-duffle-camel.webp',
+          alt:'SHUSH wool duffle bag in Camel — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in orange, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-camel.mp4',
+          alt2:'The SHUSH wool duffle in Camel, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          image3:'assets/shush-wool-duffle-camel-2.webp',
+          alt3:'SHUSH wool duffle bag in Camel — the word logo',
+          label3:'The word',
+          image4:'assets/shush-wool-duffle-camel-3.webp',
+          alt4:'SHUSH wool duffle bag in Camel — the face logo with the brass padlock and keys beside it',
+          label4:'With the lock',
+          caption:'Camel wool · Orange face · Leather handles · Brass lock',
+          lede:'The one that started the wool collection — camel monogram wool, the orange face, leather and brass.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Camel, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in orange. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-burgundy':{
+          title:'SHUSH Wool Duffle — Burgundy',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Burgundy',
+          image:'assets/shush-wool-duffle-burgundy.webp',
+          alt:'SHUSH wool duffle bag in Burgundy — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in cream, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-burgundy.mp4',
+          alt2:'The SHUSH wool duffle in Burgundy, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Burgundy wool · Cream face · Leather handles · Brass lock',
+          lede:'Deep burgundy wool with the word in cream — quiet, rich, unmistakable.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Burgundy, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in cream. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-blackred':{
+          title:'SHUSH Wool Duffle — Black / Red',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Black / Red',
+          image:'assets/shush-wool-duffle-blackred.webp',
+          alt:'SHUSH wool duffle bag in Black / Red — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in red, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-blackred.mp4',
+          alt2:'The SHUSH wool duffle in Black / Red, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Black / Red wool · Red face · Leather handles · Brass lock',
+          lede:'Black wool, the word in dripping red — the darkest colorway in the collection.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Black / Red, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in red. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-charcoal':{
+          title:'SHUSH Wool Duffle — Charcoal',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Charcoal',
+          image:'assets/shush-wool-duffle-charcoal.webp',
+          alt:'SHUSH wool duffle bag in Charcoal — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in orange, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-charcoal.mp4',
+          alt2:'The SHUSH wool duffle in Charcoal, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          image3:'assets/shush-wool-duffle-charcoal-2.webp',
+          alt3:'SHUSH wool duffle bag in Charcoal — the word logo',
+          label3:'The word',
+          image4:'assets/shush-wool-duffle-charcoal-3.webp',
+          alt4:'SHUSH wool duffle bag in Charcoal — the face logo with the brass padlock and keys beside it',
+          label4:'With the lock',
+          caption:'Charcoal wool · Orange face · Leather handles · Brass lock',
+          lede:'Charcoal wool with the face in orange — smoke outside, fire on the front.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Charcoal, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in orange. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-cream':{
+          title:'SHUSH Wool Duffle — Cream',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Cream',
+          image:'assets/shush-wool-duffle-cream.webp',
+          alt:'SHUSH wool duffle bag in Cream — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in black, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-cream.mp4',
+          alt2:'The SHUSH wool duffle in Cream, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Cream wool · Black face · Leather handles · Brass lock',
+          lede:'Cream wool with the word in black — the cleanest duffle in the collection.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Cream, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in black. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-navy':{
+          title:'SHUSH Wool Duffle — Navy',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Navy',
+          image:'assets/shush-wool-duffle-navy.webp',
+          alt:'SHUSH wool duffle bag in Navy — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in white, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-navy.mp4',
+          alt2:'The SHUSH wool duffle in Navy, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Navy wool · White face · Leather handles · Brass lock',
+          lede:'Navy wool with the word in white — deep water, bright signature.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Navy, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in white. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-brightgreen':{
+          title:'SHUSH Wool Duffle — Bright Green',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Bright Green',
+          image:'assets/shush-wool-duffle-brightgreen.webp',
+          alt:'SHUSH wool duffle bag in Bright Green — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in orange, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-brightgreen.mp4',
+          alt2:'The SHUSH wool duffle in Bright Green, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Bright Green wool · Orange face · Leather handles · Brass lock',
+          lede:'Bright green wool with purple handles and the word in orange — the one nobody misses.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Bright Green, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in orange. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-greenpurple':{
+          title:'SHUSH Wool Duffle — Green / Purple',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Green / Purple',
+          image:'assets/shush-wool-duffle-greenpurple.webp',
+          alt:'SHUSH wool duffle bag in Green / Purple — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in purple, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-greenpurple.mp4',
+          alt2:'The SHUSH wool duffle in Green / Purple, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Green / Purple wool · Purple face · Leather handles · Brass lock',
+          lede:'Green wool, purple handles, the word in purple — the two-tone from the spin.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Green / Purple, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in purple. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-purple':{
+          title:'SHUSH Wool Duffle — Purple',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Purple',
+          image:'assets/shush-wool-duffle-purple.webp',
+          alt:'SHUSH wool duffle bag in Purple — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in orange, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-purple.mp4',
+          alt2:'The SHUSH wool duffle in Purple, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          image3:'assets/shush-wool-duffle-purple-2.webp',
+          alt3:'SHUSH wool duffle bag in Purple — the word logo',
+          label3:'The word',
+          caption:'Purple wool · Orange face · Leather handles · Brass lock',
+          lede:'Purple wool with the face in orange — royalty with a loud streak.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Purple, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in orange. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-purplegold':{
+          title:'SHUSH Wool Duffle — Purple / Gold',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Purple / Gold',
+          image:'assets/shush-wool-duffle-purplegold.webp',
+          alt:'SHUSH wool duffle bag in Purple / Gold — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in gold, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-purplegold.mp4',
+          alt2:'The SHUSH wool duffle in Purple / Gold, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Purple / Gold wool · Gold face · Leather handles · Brass lock',
+          lede:'Purple wool with green handles and the word in gold — the crown of the purple run.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Purple / Gold, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in gold. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-purplegreen':{
+          title:'SHUSH Wool Duffle — Purple / Green',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Purple / Green',
+          image:'assets/shush-wool-duffle-purplegreen.webp',
+          alt:'SHUSH wool duffle bag in Purple / Green — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in green, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-purplegreen.mp4',
+          alt2:'The SHUSH wool duffle in Purple / Green, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Purple / Green wool · Green face · Leather handles · Brass lock',
+          lede:'Purple wool with green handles and the word in green — the garden colorway.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Purple / Green, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in green. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-wool-duffle-purpleorange':{
+          title:'SHUSH Wool Duffle — Purple / Orange',
+          price:'$400',
+          kicker:'SHUSH Wool Collection · Duffle — Purple / Orange',
+          image:'assets/shush-wool-duffle-purpleorange.webp',
+          alt:'SHUSH wool duffle bag in Purple / Orange — wool felt embossed with the tonal skull pattern, the SHUSH face embroidered in orange, leather handles and brass padlock',
+          video2:'assets/shush-wool-duffle-purpleorange.mp4',
+          alt2:'The SHUSH wool duffle in Purple / Orange, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Purple / Orange wool · Orange face · Leather handles · Brass lock',
+          lede:'Purple wool with green handles and the word in orange — sunset over the garden.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool','The face','Built to travel','Part of the drop'],
+          story:['The duffle is cut from wool felt in Purple / Orange, embossed all over with the tonal SHUSH skull pattern. Leather handles, leather corner guards and a brass padlock — a weekender built the way luggage used to be built.','Across the front, the SHUSH face — dripping letters, crying eyes, the zipper mouth — embroidered big in orange. The loudest piece in the wool collection, on purpose.','Structured to hold its shape empty or full: a zip top, an interior that swallows a weekend, and hardware that feels like it means it. Carry it by the handles or throw it over the shoulder.','The wool duffles are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-burgundy-cream':{
+          title:'SHUSH Zipper Cap — Burgundy / Cream',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Burgundy / Cream',
+          image:'assets/shush-zip-cap-burgundy-cream.webp',
+          alt:'SHUSH wool zipper cap in Burgundy / Cream — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in cream above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-burgundy-cream.mp4',
+          alt2:'The SHUSH zipper cap in Burgundy / Cream, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Burgundy / Cream wool · Dripping word in cream · Front zipper · Leather strap',
+          lede:'Burgundy wool, a cream brim and the word in cream — the first colorway he sent, and the one on the card.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Burgundy / Cream — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in cream.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-burgundy-full':{
+          title:'SHUSH Zipper Cap — Burgundy',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Burgundy',
+          image:'assets/shush-zip-cap-burgundy-full.webp',
+          alt:'SHUSH wool zipper cap in Burgundy — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in cream above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-burgundy-full.mp4',
+          alt2:'The SHUSH zipper cap in Burgundy, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Burgundy wool · Dripping word in cream · Front zipper · Leather strap',
+          lede:'Burgundy all the way through — crown, brim and cream letters.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Burgundy — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in cream.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-black-redbrim':{
+          title:'SHUSH Zipper Cap — Black / Red Brim',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Black / Red Brim',
+          image:'assets/shush-zip-cap-black-redbrim.webp',
+          alt:'SHUSH wool zipper cap in Black / Red Brim — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in red above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-black-redbrim.mp4',
+          alt2:'The SHUSH zipper cap in Black / Red Brim, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Black / Red Brim wool · Dripping word in red · Front zipper · Leather strap',
+          lede:'Black crown, red brim, the word in red — two hits of the same fire.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Black / Red Brim — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in red.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-black-red':{
+          title:'SHUSH Zipper Cap — Black / Red',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Black / Red',
+          image:'assets/shush-zip-cap-black-red.webp',
+          alt:'SHUSH wool zipper cap in Black / Red — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in red above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-black-red.mp4',
+          alt2:'The SHUSH zipper cap in Black / Red, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Black / Red wool · Dripping word in red · Front zipper · Leather strap',
+          lede:'Black on black with the word in dripping red — the midnight colorway.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Black / Red — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in red.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-cream-black':{
+          title:'SHUSH Zipper Cap — Cream / Black',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Cream / Black',
+          image:'assets/shush-zip-cap-cream-black.webp',
+          alt:'SHUSH wool zipper cap in Cream / Black — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in black above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-cream-black.mp4',
+          alt2:'The SHUSH zipper cap in Cream / Black, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Cream / Black wool · Dripping word in black · Front zipper · Leather strap',
+          lede:'Cream wool with the word in black — the cleanest cap in the run.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Cream / Black — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in black.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-navy-white':{
+          title:'SHUSH Zipper Cap — Navy / White',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Navy / White',
+          image:'assets/shush-zip-cap-navy-white.webp',
+          alt:'SHUSH wool zipper cap in Navy / White — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in white above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-navy-white.mp4',
+          alt2:'The SHUSH zipper cap in Navy / White, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Navy / White wool · Dripping word in white · Front zipper · Leather strap',
+          lede:'Navy wool with the word in white — deep, sharp, easy.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Navy / White — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in white.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-tan-black':{
+          title:'SHUSH Zipper Cap — Tan / Black',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Tan / Black',
+          image:'assets/shush-zip-cap-tan-black.webp',
+          alt:'SHUSH wool zipper cap in Tan / Black — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in black above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-tan-black.mp4',
+          alt2:'The SHUSH zipper cap in Tan / Black, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Tan / Black wool · Dripping word in black · Front zipper · Leather strap',
+          lede:'Tan wool with the word in black — the neutral that goes with everything.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Tan / Black — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in black.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-gray-orange':{
+          title:'SHUSH Zipper Cap — Gray / Orange',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Gray / Orange',
+          image:'assets/shush-zip-cap-gray-orange.webp',
+          alt:'SHUSH wool zipper cap in Gray / Orange — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in orange above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-gray-orange.mp4',
+          alt2:'The SHUSH zipper cap in Gray / Orange, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Gray / Orange wool · Dripping word in orange · Front zipper · Leather strap',
+          lede:'Gray wool with the word in orange — concrete with a spark.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Gray / Orange — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in orange.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-purple-green':{
+          title:'SHUSH Zipper Cap — Purple / Green',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Purple / Green',
+          image:'assets/shush-zip-cap-purple-green.webp',
+          alt:'SHUSH wool zipper cap in Purple / Green — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in green above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-purple-green.mp4',
+          alt2:'The SHUSH zipper cap in Purple / Green, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Purple / Green wool · Dripping word in green · Front zipper · Leather strap',
+          lede:'Purple wool with the word in green — the garden, on a cap.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Purple / Green — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in green.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-zip-cap-green-purple':{
+          title:'SHUSH Zipper Cap — Green / Purple',
+          price:'$29.99',
+          kicker:'SHUSH Wool Collection · Zipper Cap — Green / Purple',
+          image:'assets/shush-zip-cap-green-purple.webp',
+          alt:'SHUSH wool zipper cap in Green / Purple — wool felt embossed with the tonal skull pattern, the dripping SHUSH word embroidered in purple above a working front zipper, leather strap and brim trim',
+          video2:'assets/shush-zip-cap-green-purple.mp4',
+          alt2:'The SHUSH zipper cap in Green / Purple, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Green / Purple wool · Dripping word in purple · Front zipper · Leather strap',
+          lede:'Green wool with the word in purple — the garden, flipped.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The wool cap','The zipper','The strap','Part of the drop'],
+          story:['A six-panel cap in wool felt — Green / Purple — embossed all over with the tonal SHUSH skull pattern, the dripping SHUSH word embroidered across the front in purple.','Under the word runs a working metal zipper — the signature, zipped shut across the front of the cap. It opens. What you keep in it is your business.','A leather strap with a brass buckle closes the back, and leather trim finishes the brim. Structured crown, clean lines — a cap that dresses up as easy as it dresses down.','The zipper caps are made in small batches for this drop — not print-on-demand. The list hears it first when the drop opens.']
+        },
+        'shush-backpack-black':{
+          title:'SHUSH Backpack — Black',
+          price:'Price at drop',
+          kicker:'SHUSH Wool Collection · Backpack — Black',
+          image:'assets/shush-backpack-black.webp',
+          alt:'SHUSH backpack in Black — the SHUSH monogram repeated all over, the SHUSH word in orange on the front pocket',
+          video2:'assets/shush-backpack-black.mp4',
+          alt2:'The SHUSH backpack in Black, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Black monogram · Front-pocket word · Padded straps',
+          lede:'The monogram backpack in Black — the pattern does the talking, the pocket says the name.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The monogram','The front pocket','Built to carry','Part of the drop'],
+          story:['The backpack is wrapped in the SHUSH monogram in Black — the mark repeated until it becomes a pattern, the way the houses do it.','The front pocket carries the SHUSH word big in orange — the one loud note on a bag that otherwise lets the pattern talk.','Padded straps, a structured body, and room for the daily carry — laptop, gym clothes, studio gear. Built to be used every day, not kept in a box.','The backpacks are made in small batches for this drop — not print-on-demand. The price lands when the drop opens — and the list hears it first.']
+        },
+        'shush-backpack-burgundy':{
+          title:'SHUSH Backpack — Burgundy',
+          price:'Price at drop',
+          kicker:'SHUSH Wool Collection · Backpack — Burgundy',
+          image:'assets/shush-backpack-burgundy.webp',
+          alt:'SHUSH backpack in Burgundy — the SHUSH monogram repeated all over, the SHUSH word in white on the front pocket',
+          video2:'assets/shush-backpack-burgundy.mp4',
+          alt2:'The SHUSH backpack in Burgundy, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Burgundy monogram · Front-pocket word · Padded straps',
+          lede:'The monogram backpack in Burgundy — the pattern does the talking, the pocket says the name.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The monogram','The front pocket','Built to carry','Part of the drop'],
+          story:['The backpack is wrapped in the SHUSH monogram in Burgundy — the mark repeated until it becomes a pattern, the way the houses do it.','The front pocket carries the SHUSH word big in white — the one loud note on a bag that otherwise lets the pattern talk.','Padded straps, a structured body, and room for the daily carry — laptop, gym clothes, studio gear. Built to be used every day, not kept in a box.','The backpacks are made in small batches for this drop — not print-on-demand. The price lands when the drop opens — and the list hears it first.']
+        },
+        'shush-backpack-cream':{
+          title:'SHUSH Backpack — Cream',
+          price:'Price at drop',
+          kicker:'SHUSH Wool Collection · Backpack — Cream',
+          image:'assets/shush-backpack-cream.webp',
+          alt:'SHUSH backpack in Cream — the SHUSH monogram repeated all over, the SHUSH word in black on the front pocket',
+          video2:'assets/shush-backpack-cream.mp4',
+          alt2:'The SHUSH backpack in Cream, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Cream monogram · Front-pocket word · Padded straps',
+          lede:'The monogram backpack in Cream — the pattern does the talking, the pocket says the name.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The monogram','The front pocket','Built to carry','Part of the drop'],
+          story:['The backpack is wrapped in the SHUSH monogram in Cream — the mark repeated until it becomes a pattern, the way the houses do it.','The front pocket carries the SHUSH word big in black — the one loud note on a bag that otherwise lets the pattern talk.','Padded straps, a structured body, and room for the daily carry — laptop, gym clothes, studio gear. Built to be used every day, not kept in a box.','The backpacks are made in small batches for this drop — not print-on-demand. The price lands when the drop opens — and the list hears it first.']
+        },
+        'shush-backpack-navy':{
+          title:'SHUSH Backpack — Navy',
+          price:'Price at drop',
+          kicker:'SHUSH Wool Collection · Backpack — Navy',
+          image:'assets/shush-backpack-navy.webp',
+          alt:'SHUSH backpack in Navy — the SHUSH monogram repeated all over, the SHUSH word in white on the front pocket',
+          video2:'assets/shush-backpack-navy.mp4',
+          alt2:'The SHUSH backpack in Navy, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Navy monogram · Front-pocket word · Padded straps',
+          lede:'The monogram backpack in Navy — the pattern does the talking, the pocket says the name.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The monogram','The front pocket','Built to carry','Part of the drop'],
+          story:['The backpack is wrapped in the SHUSH monogram in Navy — the mark repeated until it becomes a pattern, the way the houses do it.','The front pocket carries the SHUSH word big in white — the one loud note on a bag that otherwise lets the pattern talk.','Padded straps, a structured body, and room for the daily carry — laptop, gym clothes, studio gear. Built to be used every day, not kept in a box.','The backpacks are made in small batches for this drop — not print-on-demand. The price lands when the drop opens — and the list hears it first.']
+        },
+        'shush-backpack-purple':{
+          title:'SHUSH Backpack — Purple',
+          price:'Price at drop',
+          kicker:'SHUSH Wool Collection · Backpack — Purple',
+          image:'assets/shush-backpack-purple.webp',
+          alt:'SHUSH backpack in Purple — the SHUSH monogram repeated all over, the SHUSH word in gold on the front pocket',
+          video2:'assets/shush-backpack-purple.mp4',
+          alt2:'The SHUSH backpack in Purple, spinning — a full 360° turn',
+          label2:'The spin — 360°',
+          caption:'Purple monogram · Front-pocket word · Padded straps',
+          lede:'The monogram backpack in Purple — the pattern does the talking, the pocket says the name.',
+          badge:'Coming Soon',
+          comingSoon:true,
+          art:'',
+          headings:['The monogram','The front pocket','Built to carry','Part of the drop'],
+          story:['The backpack is wrapped in the SHUSH monogram in Purple — the mark repeated until it becomes a pattern, the way the houses do it.','The front pocket carries the SHUSH word big in gold — the one loud note on a bag that otherwise lets the pattern talk.','Padded straps, a structured body, and room for the daily carry — laptop, gym clothes, studio gear. Built to be used every day, not kept in a box.','The backpacks are made in small batches for this drop — not print-on-demand. The price lands when the drop opens — and the list hears it first.']
         }
       };
-      var productGroups={
-        'shush-fitted':{
-          label:'SHUSH Fitted Hat',
+            var productGroups={
+        'shush-fur-bucket':{
+          label:'SHUSH Fur Bucket Hat',
           variants:[
-            {key:'shush-fitted-black',name:'Black',color:'#080808'},
-            {key:'shush-fitted-dark-grey',name:'Dark Grey',color:'#4a4a48'},
-            {key:'shush-fitted-white',name:'White',color:'#f4f4f0'},
-            {key:'shush-fitted-forest-green',name:'Forest Green',color:'#183d2d'}
+            {key:'shush-fur-bucket-black',name:'Black',color:'#0a0a0a'},
+            {key:'shush-fur-bucket-cream',name:'Cream',color:'#e8ddc8'},
+            {key:'shush-fur-bucket-pink',name:'Pink',color:'#e5a7bd'},
+            {key:'shush-fur-bucket-leopard',name:'Leopard',color:'#b98a4e'}
           ]
         },
-        'wear-music-tee':{
-          label:'Wear The Music Tee',
+        'shush-gem-shorts':{
+          label:'SHUSH Gem Shorts',
           variants:[
-            {key:'wear-music-tee-black',name:'Black',color:'#080808'},
-            {key:'wear-music-tee-dark-green',name:'Dark Green',color:'#183d2d'},
-            {key:'wear-music-tee-white',name:'White',color:'#f4f4f0'}
+            {key:'shush-gem-shorts-sunset',name:'Sunset Ombré',color:'#f2789f'},
+            {key:'shush-gem-shorts-aqua',name:'Aqua Marble',color:'#2e7f86'},
+            {key:'shush-gem-shorts-acid',name:'Acid Black',color:'#26221f'}
           ]
         },
-        'wear-music-hoodie':{
-          label:'Wear The Music Hoodie',
+        'shush-fur-jacket':{
+          label:'SHUSH Cropped Fur Jacket',
           variants:[
-            {key:'wear-music-hoodie-black',name:'Black',color:'#080808'},
-            {key:'wear-music-hoodie-dark-green',name:'Dark Green',color:'#183d2d'},
-            {key:'wear-music-hoodie-white',name:'White',color:'#f4f4f0'}
+            {key:'shush-fur-jacket-black',name:'Black',color:'#0a0a0a'},
+            {key:'shush-fur-jacket-white',name:'White',color:'#f4f4f0'},
+            {key:'shush-fur-jacket-darkgray',name:'Dark Gray',color:'#3a3a3c'}
+          ]
+        },
+        'shush-hipsters':{
+          label:'SHUSH Hipster',
+          variants:[
+            {key:'shush-hipster-pink',name:'Pink',color:'#f2b8c6'},
+            {key:'shush-hipster-black',name:'Black',color:'#17130f'},
+            {key:'shush-hipster-white',name:'White',color:'#f5f2ec'},
+            {key:'shush-hipster-gray',name:'Gray',color:'#8a8a86'},
+            {key:'shush-hipster-lightgray',name:'Light Gray',color:'#c9c9c7'},
+            {key:'shush-hipster-green',name:'Green',color:'#7fae7a'},
+            {key:'shush-hipster-darkgreen',name:'Dark Green',color:'#1f4d2e'},
+            {key:'shush-hipster-armygreen',name:'Army Green',color:'#5b6236'},
+            {key:'shush-hipster-darkblue',name:'Dark Blue',color:'#274b73'},
+            {key:'shush-hipster-navy',name:'Navy',color:'#1d2a4a'},
+            {key:'shush-hipster-purple',name:'Purple',color:'#6d3b8a'},
+            {key:'shush-hipster-brown',name:'Brown',color:'#6b4a2f'}
+          ]
+        },
+        'shush-zip-hoodies':{
+          label:'SHUSH Zip Hoodie',
+          variants:[
+            {key:'shush-zip-hoodie-black',name:'Black',color:'#17130f'},
+            {key:'shush-zip-hoodie-white',name:'White',color:'#f5f2ec'},
+            {key:'shush-zip-hoodie-darkgray',name:'Dark Gray',color:'#3a3a38'},
+            {key:'shush-zip-hoodie-lightgray',name:'Light Gray',color:'#c9c9c7'},
+            {key:'shush-zip-hoodie-darkbrown',name:'Dark Brown',color:'#3b2417'},
+            {key:'shush-zip-hoodie-cream',name:'Cream',color:'#efe3cc'}
+          ]
+        },
+        'shush-wool-duffle':{
+          label:'SHUSH Wool Duffle',
+          variants:[
+            {key:'shush-wool-duffle-camel',name:'Camel',color:'#b98d5f'},
+            {key:'shush-wool-duffle-burgundy',name:'Burgundy',color:'#571d26'},
+            {key:'shush-wool-duffle-blackred',name:'Black / Red',color:'#17130f'},
+            {key:'shush-wool-duffle-charcoal',name:'Charcoal',color:'#3a3a3c'},
+            {key:'shush-wool-duffle-cream',name:'Cream',color:'#ece2cc'},
+            {key:'shush-wool-duffle-navy',name:'Navy',color:'#1d2a4a'},
+            {key:'shush-wool-duffle-brightgreen',name:'Bright Green',color:'#3fae4e'},
+            {key:'shush-wool-duffle-greenpurple',name:'Green / Purple',color:'#2e8f3e'},
+            {key:'shush-wool-duffle-purple',name:'Purple',color:'#5b2d8e'},
+            {key:'shush-wool-duffle-purplegold',name:'Purple / Gold',color:'#6a3aa0'},
+            {key:'shush-wool-duffle-purplegreen',name:'Purple / Green',color:'#532a86'},
+            {key:'shush-wool-duffle-purpleorange',name:'Purple / Orange',color:'#623096'}
+          ]
+        },
+        'shush-zip-cap':{
+          label:'SHUSH Zipper Cap',
+          variants:[
+            {key:'shush-zip-cap-burgundy-cream',name:'Burgundy / Cream',color:'#6e2432'},
+            {key:'shush-zip-cap-burgundy-full',name:'Burgundy',color:'#571d26'},
+            {key:'shush-zip-cap-black-redbrim',name:'Black / Red Brim',color:'#26221f'},
+            {key:'shush-zip-cap-black-red',name:'Black / Red',color:'#17130f'},
+            {key:'shush-zip-cap-cream-black',name:'Cream / Black',color:'#e8ddc8'},
+            {key:'shush-zip-cap-navy-white',name:'Navy / White',color:'#1d2a4a'},
+            {key:'shush-zip-cap-tan-black',name:'Tan / Black',color:'#c2a173'},
+            {key:'shush-zip-cap-gray-orange',name:'Gray / Orange',color:'#55534f'},
+            {key:'shush-zip-cap-purple-green',name:'Purple / Green',color:'#5b2d8e'},
+            {key:'shush-zip-cap-green-purple',name:'Green / Purple',color:'#3fae4e'}
+          ]
+        },
+        'shush-backpack':{
+          label:'SHUSH Backpack',
+          variants:[
+            {key:'shush-backpack-black',name:'Black',color:'#17130f'},
+            {key:'shush-backpack-burgundy',name:'Burgundy',color:'#571d26'},
+            {key:'shush-backpack-cream',name:'Cream',color:'#ece2cc'},
+            {key:'shush-backpack-navy',name:'Navy',color:'#1d2a4a'},
+            {key:'shush-backpack-purple',name:'Purple',color:'#5b2d8e'}
           ]
         }
       };
@@ -799,6 +1458,30 @@
       var smokeTargetSelector='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[role="button"],[role="link"],[role="slider"],[tabindex]:not([tabindex="-1"]),video[controls],audio[controls]';
       ambientAudio.volume=.15;tapAudio.volume=.5;
       Object.keys(tracks).forEach(function(key){tracks[key].media.volume=.88});
+      var detailMedia4=document.getElementById('detailMedia4'),detailImage4=document.getElementById('detailImage4'),detailCaption2=document.getElementById('detailCaption2'),detailCaption3=document.getElementById('detailCaption3'),detailCaption4=document.getElementById('detailCaption4'),slideshowUi=document.getElementById('slideshowUi'),slideshowLabel=document.getElementById('slideshowLabel'),slideshowDots=document.getElementById('slideshowDots'),slideFigures=[],slideIndex=0;
+      var detailVideo=document.getElementById('detailVideo'),detailVideo2=document.getElementById('detailVideo2'),detailVideo3=document.getElementById('detailVideo3'),detailVideo4=document.getElementById('detailVideo4');
+      function visibleSlideFigures(){return slideFigures.filter(function(f){return !f.hidden})}
+      function showSlide(i){var vis=visibleSlideFigures();if(!vis.length)return;slideIndex=((i%vis.length)+vis.length)%vis.length;slideFigures.forEach(function(f){f.classList.toggle('active',f===vis[slideIndex])});syncSlideVideos();slideshowLabel.textContent=vis[slideIndex].dataset.label||'';Array.prototype.forEach.call(slideshowDots.children,function(d,j){d.classList.toggle('active',j===slideIndex)})}
+      function resetSlideshow(product){slideFigures=[detailMedia,detailMedia2,detailMedia3,detailMedia4];var labels=[product.label||'The piece',product.label2||'Back view',product.label3||'The keepsake case',product.label4||'The keepsake case'];slideFigures.forEach(function(f,j){f.dataset.label=labels[j]});detailCaption2.textContent=labels[1];detailCaption3.textContent=labels[2];detailCaption4.textContent=labels[3];slideshowDots.replaceChildren();var vis=visibleSlideFigures();vis.forEach(function(f,j){var d=document.createElement('button');d.type='button';d.className='slideshow-dot tap-sound';d.setAttribute('aria-label','Show image '+(j+1));d.addEventListener('click',function(){playTap();showSlide(j)});slideshowDots.appendChild(d)});slideshowUi.hidden=vis.length<2;showSlide(0)}
+      document.getElementById('slideshowPrev').addEventListener('click',function(){playTap();showSlide(slideIndex-1)});
+      document.getElementById('slideshowNext').addEventListener('click',function(){playTap();showSlide(slideIndex+1)});
+      (function(){var sx=null,ss=document.getElementById('detailSlideshow');ss.addEventListener('pointerdown',function(e){sx=e.clientX});ss.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)showSlide(slideIndex+(dx<0?1:-1))})})();
+      function paintSlide(fig,img,vid,image,video,alt,poster){
+        if(video){
+          fig.hidden=false;img.hidden=true;img.removeAttribute('src');img.alt='';
+          vid.hidden=false;
+          if(vid.getAttribute('src')!==video)vid.src=video;
+          if(poster||image)vid.poster=poster||image;else vid.removeAttribute('poster');
+          vid.setAttribute('aria-label',alt||'');
+        }else if(image){
+          fig.hidden=false;vid.hidden=true;vid.pause();vid.removeAttribute('src');vid.load();
+          img.hidden=false;img.src=image;img.alt=alt||'';
+        }else{
+          fig.hidden=true;img.hidden=true;img.removeAttribute('src');img.alt='';
+          vid.hidden=true;vid.pause();vid.removeAttribute('src');vid.load();
+        }
+      }
+      function syncSlideVideos(){slideFigures.forEach(function(f){var v=f.querySelector('video');if(!v)return;if(f.classList.contains('active')&&!f.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})}
       function paintProduct(product){
         detailTitle.textContent=product.title;
         detailPrice.textContent=product.price;
@@ -807,11 +1490,16 @@
         detailCaption.textContent=product.caption;
         detailBadge.textContent=product.badge;
         detailBadge.hidden=!product.badge;
-        detailMedia.classList.toggle('no-image',!product.image);
-        if(product.image){detailImage.src=product.image;detailImage.alt=product.alt}else{detailImage.removeAttribute('src');detailImage.alt=''}
+        detailMedia.classList.toggle('no-image',!product.image&&!product.video);
+        paintSlide(detailMedia,detailImage,detailVideo,product.image,product.video,product.alt);
+        paintSlide(detailMedia2,detailImage2,detailVideo2,product.image2,product.video2,product.alt2,product.image);
+        paintSlide(detailMedia3,detailImage3,detailVideo3,product.image3,product.video3,product.alt3,product.image);
+        paintSlide(detailMedia4,detailImage4,detailVideo4,product.image4,product.video4,product.alt4,product.image);
+        resetSlideshow(product);
         detailArt.textContent=product.art||product.title;
         for(var i=0;i<4;i++){detailHeadings[i].textContent=product.headings[i];detailStories[i].textContent=product.story[i]}
-        detailInquire.href='mailto:salutemyproduct@gmail.com?subject='+encodeURIComponent('Product inquiry: '+product.title);
+        if(product.comingSoon){detailStore.hidden=true;detailInquire.textContent='Join the drop list →';detailInquire.href='#subscribe'}
+        else{detailStore.hidden=false;detailInquire.textContent='Ask about this piece →';detailInquire.href='mailto:salutemyproduct@gmail.com?subject='+encodeURIComponent('Product inquiry: '+product.title)}
         document.title=product.title+' — Youry';
       }
       function selectVariant(groupKey,variantKey){
@@ -853,6 +1541,7 @@
         catalogPage.hidden=!showCatalog;
         shopPage.hidden=!showShop;
         productPage.hidden=!showProduct;
+        if(!showProduct){document.querySelectorAll('#detailSlideshow video').forEach(function(v){v.pause()})}
         playPage.hidden=!showPlay;
         kidsPage.hidden=!showKids;
         document.body.classList.toggle('in-play',showPlay);
@@ -1048,6 +1737,26 @@
           return navigator.serviceWorker.register('assets/service-worker.js');
         }).catch(function(){});
       });
+    })();
+  </script>
+  <script>
+    (function(){
+      var form=document.getElementById('subscribeForm');
+      var emailInput=document.getElementById('subscribeEmail');
+      var msg=document.getElementById('subscribeMsg');
+      var btn=document.getElementById('subscribeBtn');
+      if(form){
+        form.addEventListener('submit',function(e){
+          e.preventDefault();
+          var email=emailInput.value.trim();
+          if(!email||!email.includes('@')){msg.textContent='Please enter a valid email.';return}
+          btn.disabled=true;btn.textContent='...';
+          fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){return r.json()}).then(function(d){
+            if(d.success){msg.textContent='You\'re in. Welcome to the family.';emailInput.value=''}
+            else{msg.textContent=d.error||'Something went wrong. Try again.'}
+          }).catch(function(){msg.textContent='Something went wrong. Try again.'}).finally(function(){btn.disabled=false;btn.textContent='Subscribe'});
+        });
+      }
     })();
   </script>
 </body>
