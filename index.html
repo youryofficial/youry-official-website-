@@ -45,6 +45,12 @@
     .dl-kids{left:40.5%;width:12%}
     .dl-booking{left:52.5%;width:16.5%}
     .dl-crystal{left:69%;width:24.5%}
+    .door-stage{container-type:inline-size}
+    .door-nav{position:absolute;top:auto;mix-blend-mode:normal;left:0;right:0;bottom:0;height:7.8%;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.72) 34%,rgba(0,0,0,.97) 58%,#000)}
+    .door-nav .door-link{position:static;left:auto;width:auto;height:auto;display:flex;align-items:center;text-decoration:none}
+    .door-label{font-family:Georgia,"Times New Roman",serif;font-size:3.15cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.85)}
+    .door-nav .door-link:hover{background:none;box-shadow:none}
+    .door-nav .door-link:hover .door-label{color:var(--gold-hi)}
     nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px max(20px,4vw);color:#fff;mix-blend-mode:difference}
     .logo{text-decoration:none;font-family:"Archivo",sans-serif;font-weight:900;font-size:14px;letter-spacing:.35em}
     .nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,38px)}
@@ -265,11 +271,13 @@
   <div class="door" id="enter" role="region" aria-label="Youry — Salute My Product. The front door: a lone microphone under a single spotlight. Choose where to enter.">
     <div class="door-stage" id="doorStage" title="Tap to enter">
       <img class="door-img" src="assets/spotlight-mic-door.jpg" alt="A lone microphone on a stand under a single spotlight beam on a dark stage. YOURY — Salute My Product." fetchpriority="high">
-      <a class="door-link dl-music tap-sound" href="#featured" aria-label="Music — enter at the music"><span class="sr-only">Music</span></a>
-      <a class="door-link dl-shop tap-sound" href="#shop" aria-label="Shop — enter at the shop"><span class="sr-only">Shop</span></a>
-      <a class="door-link dl-kids tap-sound" href="#kids" aria-label="Kids — enter at the kids room"><span class="sr-only">Kids</span></a>
-      <a class="door-link dl-booking tap-sound" href="#booking" aria-label="Booking — enter at booking and contact"><span class="sr-only">Booking</span></a>
-      <a class="door-link dl-crystal tap-sound" href="#play" aria-label="Crystal Road — enter at SHUSH Crystal Road"><span class="sr-only">Crystal Road</span></a>
+      <nav class="door-nav" aria-label="Door sections">
+        <a class="door-link dl-music tap-sound" href="#featured" aria-label="Music — enter at the music"><span class="door-label">Music</span></a>
+        <a class="door-link dl-shop tap-sound" href="#shop" aria-label="Shop — enter at the shop"><span class="door-label">Shop</span></a>
+        <a class="door-link dl-kids tap-sound" href="#kids" aria-label="Kids — enter at the kids room"><span class="door-label">Kids</span></a>
+        <a class="door-link dl-booking tap-sound" href="#booking" aria-label="Booking — enter at booking and contact"><span class="door-label">Booking</span></a>
+        <a class="door-link dl-crystal tap-sound" href="#play" aria-label="Crystal Road — enter at SHUSH Crystal Road"><span class="door-label">Crystal Road</span></a>
+      </nav>
     </div>
     <p class="sr-only">Tap Music, Shop, Kids, Booking or Crystal Road along the bottom of the door to enter there, or tap the stage to enter the site. Sound starts when you enter.</p>
   </div>
