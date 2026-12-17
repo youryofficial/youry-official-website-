@@ -58,8 +58,8 @@
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.04) 35%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.93) 100%)}
     .hero-copy{position:relative;z-index:2;width:100%;padding:0 max(20px,4vw) clamp(44px,8vh,90px);text-align:center}
     .origin{margin:0 0 14px;color:var(--sepia);text-transform:uppercase;font-size:10px;letter-spacing:.5em}
-    h1{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;font-size:clamp(84px,23vw,330px);line-height:.7;letter-spacing:-.085em;text-indent:-.06em;text-shadow:0 2px 70px rgba(0,0,0,.4)}
-    h1 .outline{color:transparent;-webkit-text-stroke:clamp(1px,.14vw,2.5px) var(--gold)}
+    h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,8vw,104px);line-height:1.05;letter-spacing:.22em;text-indent:.22em;text-shadow:0 2px 70px rgba(0,0,0,.4)}
+    h1 .outline{color:inherit;-webkit-text-stroke:0}
     .tagline{margin:30px auto 0;max-width:700px;font-size:clamp(18px,2.4vw,30px);font-weight:300;line-height:1.3}
     .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
     .btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;font-family:"Archivo",sans-serif;font-weight:750;font-size:11px;letter-spacing:.17em;padding:0 25px;border:1px solid var(--gold);transition:background .2s,color .2s}
@@ -76,11 +76,11 @@
     section{padding:clamp(74px,12vw,170px) max(20px,5vw);border-bottom:1px solid var(--line)}
     .section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;margin-bottom:clamp(36px,6vw,76px)}
     .eyebrow{margin:0 0 13px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.43em}
-    h2{margin:0;font-family:"Archivo",sans-serif;font-stretch:condensed;font-weight:900;font-size:clamp(48px,10vw,150px);letter-spacing:-.065em;text-transform:uppercase;line-height:.82}
-    h2 .outline{color:transparent;-webkit-text-stroke:1.4px var(--gold)}
+    h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5vw,58px);letter-spacing:.16em;text-transform:uppercase;line-height:1.15}
+    h2 .outline{color:inherit;-webkit-text-stroke:0}
     .section-no{font-family:"Archivo",sans-serif;font-size:clamp(38px,6vw,88px);font-weight:200;color:var(--muted);line-height:1}
     .cause-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(300px,1.25fr);gap:clamp(30px,8vw,120px);align-items:start}
-    .promise{font-family:"Archivo",sans-serif;font-size:clamp(30px,4.2vw,65px);font-weight:800;line-height:.98;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+    .promise{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,3vw,40px);font-weight:400;line-height:1.25;letter-spacing:.02em;margin:0}
     .story{max-width:710px;font-size:clamp(17px,1.6vw,23px);line-height:1.65;margin:0;color:var(--muted)}
     .story strong{color:var(--ink)}
     .player{margin-top:36px;border-top:2px solid var(--gold);border-bottom:1px solid var(--line);padding:23px 0;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:17px}
@@ -207,7 +207,8 @@
     .play-back{color:var(--ivory);margin-bottom:6px}
     .play-head{margin-top:clamp(16px,3vw,30px)}
     .play-eyebrow{color:var(--sepia)}
-    .play-title{font-size:clamp(42px,7.5vw,104px);line-height:.84;letter-spacing:-.05em}
+    .play-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5vw,58px);line-height:1.15;letter-spacing:.16em;text-transform:uppercase}
+    .play-title .outline{color:inherit;-webkit-text-stroke:0}
     .play-title .outline{color:transparent;-webkit-text-stroke:1.4px var(--gold)}
     .play-invite{margin:20px 0 0;max-width:600px;color:rgba(243,233,210,.78);font-size:clamp(16px,1.7vw,21px);line-height:1.55;font-weight:300}
     .play-stage{margin-top:clamp(26px,4vw,44px);border:1px solid rgba(216,178,106,.35);background:#000}
@@ -294,7 +295,7 @@
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="origin">Salute My Product · Philadelphia</p>
-        <h1>YO<span class="outline">URY</span></h1>
+        <h1>YOURY</h1>
         <p class="tagline">For anyone who's ever felt alone</p>
         <div class="hero-actions">
           <a class="btn primary tap-sound" href="#cause">Listen to Cause I Care</a>
@@ -304,14 +305,11 @@
       <span class="scroll-mark">Scroll</span>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span><span>If I Fall</span><span class="outline">Cause I Care</span><span>Share The Love</span><span class="outline">You Wonder</span></div></div>
-
     <section id="cause">
       <header class="section-head"><div><p class="eyebrow">The promise song</p><h2>Cause I <span class="outline">Care</span></h2></div><span class="section-no">01</span></header>
       <div class="cause-layout">
         <p class="promise">A promise to be there through it all.</p>
         <div>
-          <p class="story">Written for his wife of <strong>18 years</strong>, “Cause I Care” began as an answer to a painful question: <em>do you still care?</em> The record is his promise to stay present through the distance, the pressure and everything life brings.</p>
           <div class="player">
             <button class="round-play" id="causePlay" aria-label="Play Cause I Care">
               <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
